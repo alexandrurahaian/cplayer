@@ -1,0 +1,46 @@
+#ifndef VLC_HANDLER_HPP
+#define VLC_HANDLER_HPP
+
+#include <string>
+#include <stdint.h>
+#include <QString>
+#include <QObject>
+#include <vlc/vlc.h>
+struct libvlc_instance_t;
+struct libvlc_media_player_t;
+
+class vlc_player : public QObject
+{
+    Q_OBJECT
+public:
+    vlc_player(QObject *parent = nullptr);
+    ~vlc_player();
+
+    void load(const std::string& file_path);
+    void play();
+    void pause();
+    void stop();
+    void toggle_pause();
+    bool is_paused();
+    void set_volume(int volume);
+    void set_mute(bool mute);
+    void set_playback_speed(float rate);
+    float get_playback_speed() const;
+    const int get_volume();
+    const bool is_muted();
+
+    int64_t get_music_length();
+    double get_current_positon();
+    void set_new_position(double new_val);
+private:
+    libvlc_instance_t *vlc_instance;
+    libvlc_media_player_t *vlc_media_player;
+    libvlc_event_manager_t *event_manager = nullptr;
+    static void on_vlc_event(const libvlc_event_t *event, void *o);
+    bool paused = false;
+
+signals:
+    void track_ended();
+};
+
+#endif // VLC_HANDLER_HPP

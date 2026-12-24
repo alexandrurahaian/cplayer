@@ -1,0 +1,1533 @@
+#include "main_window.h"
+#include "playlist_handler_window.h"
+#include "./ui_main_window.h"
+#include "track_editor_window.h"
+#include "add_tracks_window.h"
+#include "add_playlist_window.h"
+#include "preferences_window.h"
+#include "playlist_select_window.h"
+#include "database_handler.hpp"
+#include "statistics_handler.hpp"
+#include "statistics_window.h"
+#include "playlist.hpp"
+#include "track.hpp"
+#include "backup_handler.h"
+#include <thread>
+#include <chrono>
+#include <vector>
+#include <QDebug>
+#include <QFileDialog>
+#include <QSortFilterProxyModel>
+#include "vlc_handler.hpp"
+#include <QMessageBox>
+#include <QRandomGenerator>
+#include <QSettings>
+#include <QStandardPaths>
+#include <QCloseEvent>
+#include "network_handler.hpp"
+#include "utility.hpp"
+// TODO: add updater and discord rich presence
+
+vlc_player *vlc_p;
+
+constexpr static int MAX_UI_WIDTH = 1150, MAX_UI_HEIGHT = 320, MIN_UI_WIDTH = 770, MIN_UI_HEIGHT = 320;
+constexpr static int TITLE_DISPLAY_CHARL = 46;
+
+static bool is_playlist_hidden = false;
+static bool is_updating_status_text = false;
+static bool editing_playlists = false;
+static bool editing_tracks = false;
+static bool adding_tracks = false;
+static bool creating_playlist = false;
+static bool repeat_current = false;
+static bool repeat_all = true;
+static bool shuffled = false;
+static bool added_play_for_playlist = false;
+static bool muted = false;
+
+static bool user_wants_paused = false;
+static bool incremented_current = false;
+
+static int TITLE_UPDATE_SPEED = 250; // in miliseconds
+
+static int selected_volume = 15;
+static float selected_playback_speed = 1.0;
+
+static std::vector<track> loaded_tracks, original_loaded_tracks;
+static playlist* loaded_playlist;
+static track *current_track = nullptr;
+static saved_settings settings;
+static statistics_handler *stat_handler = nullptr;
+
+QSortFilterProxyModel *sidebar_proxy;
+
+void MainWindow::start_title_updating()
+{
+    if (!current_track) return;
+
+    // Stop any previous thread before spawning a new one
+    stop_title_updating();
+
+    QString raw_title;
+    {
+        std::lock_guard<std::mutex> lock(title_mutex);
+        raw_title = QString::fromStdString(current_track->get_track_data().title).trimmed();
+    }
+    if (raw_title.isEmpty()) return;
+
+    const QString spacer = "    ";
+    const QString full_text = spacer + raw_title + spacer;
+    const int len = static_cast<int>(full_text.length());
+    const int visible_len = std::max(1, TITLE_DISPLAY_CHARL);
+
+    is_updating_title.store(true);
+
+    title_thread = std::thread([this, full_text, len, visible_len]() {
+        int offset = 0;
+
+        while (is_updating_title.load()) {
+            QString window;
+            window.reserve(visible_len);
+            for (int i = 0; i < visible_len; ++i) {
+                window += full_text[(offset + i) % len];
+            }
+            offset = (offset + 1) % len;
+
+            set_title_text_by_thread.store(true);
+            QMetaObject::invokeMethod(
+                this,
+                [this, window]() {
+                    if (!ui || !is_updating_title.load()) return;
+                    ui->title_box->setText(window);
+                },
+                Qt::QueuedConnection
+                );
+
+            std::this_thread::sleep_for(std::chrono::milliseconds(TITLE_UPDATE_SPEED));
+        }
+    });
+}
+
+void MainWindow::stop_title_updating()
+{
+    is_updating_title.store(false);
+    if (title_thread.joinable()) {
+        title_thread.join();
+    }
+}
+
+void MainWindow::increment_play()
+{
+    if (current_track == nullptr) return;
+    bool found = false;
+
+    const track_data& data = current_track->get_track_data();
+    for (int i = 0; i < loaded_tracks.size(); i++)
+    {
+        track& fetched_track = loaded_tracks[i];
+        track_data& fetched_data = const_cast<track_data&>(fetched_track.get_track_data());
+
+        if (data.title == fetched_data.title && data.song_path == fetched_data.song_path)
+        {
+            found = true;
+            fetched_data.track_plays++;
+            current_track->edit_track_data(fetched_data);
+            increment_track_plays(fetched_data.song_path, fetched_data.track_plays);
+            incremented_current = true;
+            ui->media_plays->setText(QString::number(fetched_data.track_plays) + " plays");
+            break;
+        }
+    }
+
+    if (!found)
+        QMessageBox::warning(this, "Couldn't increment track plays!", "Could not increment track plays for: " + QString::fromStdString(data.title));
+
+}
+
+void MainWindow::update_selected_sidebar_list_item(int index, bool all_off)
+{
+    QFont dosFont("Modern DOS 8x16");
+
+    for (int i = 0; i < sidebar_model->rowCount(); i++)
+    {
+        QStandardItem* item = sidebar_model->item(i, 0);
+        if (!item) continue;
+
+        const bool isActive = (!all_off && i == index);
+        item->setFont(dosFont);
+
+        if (isActive)
+        {
+            item->setForeground(QBrush(QColor(255, 255, 255)));
+            item->setBackground(QBrush(QColor(42, 75, 124)));
+        }
+        else
+        {
+            item->setForeground(QBrush(QColor(192, 192, 192)));
+            item->setBackground(QBrush(Qt::transparent));
+        }
+    }
+}
+
+void MainWindow::load_playlist(playlist playlist_to_load)
+{
+    loaded_playlist = &playlist_to_load;
+    loaded_tracks = loaded_playlist->get_tracks();
+    added_play_for_playlist = false;
+    for (const track& _track : loaded_tracks)
+    {
+        const track_data& data = _track.get_track_data();
+        QStandardItem *item = new QStandardItem(QString::fromStdString(data.title));
+        item->setData(QString::fromStdString(data.song_path), Qt::UserRole);
+        sidebar_model->appendRow(item);
+    }
+}
+
+void MainWindow::set_track_info(const track& track)
+{
+    const track_data& data = track.get_track_data();
+    ui->title_box->setText(QString::fromStdString(data.title));
+    ui->artist_box->setText(QString::fromStdString(data.artist));
+    ui->media_plays->setText(QString::number(data.track_plays) + " plays");
+}
+
+void MainWindow::set_status(QString new_status)
+{
+    ui->player_status_display->setText(new_status);
+    this->setWindowTitle("cplayer | " + new_status);
+}
+
+void MainWindow::start_seekbar_updating()
+{
+    if (is_updating_seekbar) return;
+    is_updating_seekbar = true;
+
+    seekbar_thread = std::thread([this]()
+    {
+        while (is_updating_seekbar)
+        {
+            double current_time = vlc_p->get_current_positon();
+            int64_t total_time = vlc_p->get_music_length();
+
+            if (ui->total_track_length->text() == "99:59" && total_time > 0)
+            {
+                const int64_t current_sec_total = (current_time > 0) ? (current_time / 1000) : 0;
+                const int current_minutes = static_cast<int>(current_sec_total / 60);
+                const int current_seconds = static_cast<int>(current_sec_total % 60);
+
+                const int64_t total_sec_total = (total_time > 0) ? (total_time / 1000) : 0;
+                const int total_minutes = static_cast<int>(total_sec_total / 60);
+                const int total_seconds = static_cast<int>(total_sec_total % 60);
+
+                QMetaObject::invokeMethod(this, [this, total_minutes, total_seconds]()
+                {
+                    QString text = QString::number(total_minutes);
+                    if (total_minutes < 10) text = '0' + text;
+                    text += ':';
+                    text = text + (total_seconds < 10 ? ('0' + QString::number(total_seconds)) : QString::number(total_seconds));
+
+                    ui->total_track_length->setText(text);
+                });
+                qDebug() << total_minutes << ':' << total_seconds;
+            }
+
+            current_time = vlc_p->get_current_positon();
+            QMetaObject::invokeMethod(this, [this, current_time, total_time]()
+            {
+                if (!ui->seek_slider->isSliderDown() && current_time >= 0.0 && total_time > 0)
+                {
+                    double ratio = current_time;
+                    if (ratio < 0.0) ratio = 0.0;
+                    else if (ratio > 1.0) ratio = 1.0;
+
+                    const int min_val = ui->seek_slider->minimum();
+                    const int max_val = ui->seek_slider->maximum();
+                    int seek_bar_value = min_val + static_cast<int>(ratio * (max_val - min_val));
+
+                    ui->seek_slider->setValue(seek_bar_value);
+                }
+
+                double clamped = current_time;
+                if (clamped < 0.0) clamped = 0.0;
+                else if (clamped > 1.0) clamped = 1.0;
+
+                const int64_t elapsed_ms = static_cast<int64_t>(clamped * static_cast<double>(total_time));
+                const int total_seconds = static_cast<int>(elapsed_ms / 1000);
+                const int minutes = total_seconds / 60;
+                const int seconds = total_seconds % 60;
+
+                QString text = QString::number(minutes) + ':';
+                if (minutes < 10) text = '0' + text;
+                if (seconds < 10) text += '0' + QString::number(seconds);
+                else text += QString::number(seconds);
+
+                ui->current_track_pos->setText(text);
+            });
+
+            std::this_thread::sleep_for(std::chrono::milliseconds(500));
+        }
+    });
+}
+
+void MainWindow::stop_seekbar_updating()
+{
+    if (!is_updating_seekbar || !seekbar_thread.joinable()) return;
+    is_updating_seekbar = false;
+    seekbar_thread.join();
+}
+
+std::string db_get_path(QWidget* mw)
+{
+    QSettings q_settings;
+    const QString key = QStringLiteral("db/path");
+
+    if (q_settings.contains(key))
+    {
+        const QString saved_path = q_settings.value(key).toString().trimmed();
+        if (!saved_path.isEmpty())
+        {
+            const QFileInfo info(saved_path);
+            const QFileInfo parentInfo(info.absolutePath());
+            const bool parentOk = parentInfo.exists() && parentInfo.isDir()
+                                  && parentInfo.isReadable() && parentInfo.isWritable();
+            const bool dbExistsAndWritable = info.exists() && info.isFile() && info.isWritable();
+
+            if (parentOk && dbExistsAndWritable)
+                return QDir::cleanPath(saved_path).toStdString();
+        }
+    }
+
+    const QString defaultDir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    const QString defaultFile = QDir(defaultDir).filePath(QStringLiteral("media.db"));
+
+    const QFileInfo defaultInfo(defaultFile);
+    if (defaultInfo.exists() && defaultInfo.isFile() && defaultInfo.isWritable()) {
+        q_settings.setValue(key, defaultFile);
+        q_settings.sync();
+        return QDir::cleanPath(defaultFile).toStdString();
+    }
+
+    const QString chosenPath = QFileDialog::getSaveFileName(
+        mw,
+        QObject::tr("Select Database Location"),
+        defaultFile,
+        QObject::tr("SQLite Database (*.sqlite *.db);;All Files (*)")
+        );
+
+    if (chosenPath.isEmpty())
+        return {};
+
+    const QFileInfo chosenInfo(chosenPath);
+    QDir().mkpath(chosenInfo.absolutePath());
+    q_settings.setValue(key, chosenPath);
+    q_settings.sync();
+    return QDir::cleanPath(chosenPath).toStdString();
+}
+
+void MainWindow::refresh_settings()
+{
+    if (!std::filesystem::exists(settings.backup_dir_path))
+    {
+        QFileDialog dialog(this, "Select a valid directory to save your backups to...");
+        dialog.setFileMode(QFileDialog::Directory);
+        dialog.setOption(QFileDialog::ShowDirsOnly, true);
+        dialog.setAcceptMode(QFileDialog::AcceptOpen);
+
+        if (dialog.exec() != QDialog::Accepted || dialog.selectedFiles().isEmpty())
+        {
+            QMessageBox ebox(this);
+            ebox.setText("No backup folder selected!");
+            ebox.setInformativeText("Without a backup folder selected, no backups can be made! The backup folder path can be changed in preferences");
+            ebox.setIcon(QMessageBox::Warning);
+            ebox.setStandardButtons(QMessageBox::Ok);
+            ebox.setDefaultButton(QMessageBox::Ok);
+            ebox.exec();
+        }
+        else
+        {
+            settings.backup_dir_path = dialog.selectedFiles().at(0).toStdString();
+            bool success = save_settings(settings);
+            if (!success)
+                QMessageBox::warning(this, "Failed to set backup folder path!", "Could not save the selected backup folder path because of a database error!");
+        }
+    }
+
+    if (settings.sidebar_minimized) on_playlist_display_btn_clicked(true);
+    vlc_p = new vlc_player(this);
+    connect(vlc_p, &vlc_player::track_ended, this, &MainWindow::on_track_ended);
+    update_selected_sidebar_list_item(-1, true);
+    vlc_p->set_volume(selected_volume);
+    ui->view_statistics->setEnabled(settings.track_statistics);
+    if (settings.track_statistics)
+    {
+        stat_handler = new statistics_handler(get_statistics());
+        if (stat_handler) stat_handler->begin_tracking();
+    }
+
+    if (settings.check_for_updates_on_startup)
+    {
+        get_latest_version_nr(this, [this](std::string new_ver) {
+            if (new_ver == CURRENT_APPLICATION_VERSION || new_ver == "?.?.?") return;
+            QMessageBox box(this);
+            box.setText("Version " + QString::fromStdString(new_ver));
+            box.setInformativeText("Found a new cplayer version: " + QString::fromStdString(new_ver) + "\n(you can disable this notification from settings)");
+            newest_version_str = std::move(new_ver);
+            box.setIcon(QMessageBox::Information);
+            box.exec();
+        });
+    }
+
+    if (settings.auto_remove_old_backups)
+    {
+        bool success = clean_old_backups(settings.backup_dir_path, settings.backup_remove_time);
+        if (!success)
+            QMessageBox::warning(this, "Failed to auto delete backups!", "Atleast 1 backup deletion has failed!");
+    }
+}
+
+bool MainWindow::isDarkThemeActive() const
+{
+    return palette().color(QPalette::Window).lightness() < 128;
+}
+
+void MainWindow::updateMuteIcon()
+{
+    if (!ui || !ui->mute_unmute_btn) {
+        return;
+    }
+
+    const bool muted = vlc_p ? vlc_p->is_muted() : false;
+    const bool dark = isDarkThemeActive();
+
+    QString path;
+    if (dark) {
+        path = muted ? QStringLiteral(":/icons/Icons/speaker_crossed_white.png")
+                     : QStringLiteral(":/icons/Icons/speaker_white.png");
+    } else {
+        path = muted ? QStringLiteral(":/icons/Icons/speaker_crossed.png")
+                     : QStringLiteral(":/icons/Icons/speaker.png");
+    }
+
+    ui->mute_unmute_btn->setIcon(QIcon(path));
+}
+
+MainWindow::MainWindow(QWidget *parent)
+    : QMainWindow(parent)
+    , ui(new Ui::MainWindow)
+{
+    ui->setupUi(this);
+    setWindowFlag(Qt::CustomizeWindowHint, true);
+    setWindowFlag(Qt::WindowMaximizeButtonHint, false);
+
+
+    /*QSettings q_settings;
+    q_settings.remove(QStringLiteral("db/path"));
+    q_settings.sync();*/
+
+
+    std::string db_path = db_get_path(this);
+    if (db_path.empty()) {
+        const QString fallback = QDir(
+                                     QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
+                                     ).filePath(QStringLiteral("media.db"));
+        QDir().mkpath(QFileInfo(fallback).absolutePath());
+        db_path = QDir::cleanPath(fallback).toStdString();
+    }
+
+    set_db_name(db_path);
+    initialise();
+
+    sidebar_proxy = new QSortFilterProxyModel(this);
+    sidebar_proxy->setSourceModel(sidebar_model);
+    sidebar_proxy->setFilterCaseSensitivity(Qt::CaseInsensitive);
+    ui->sidebar_list->setModel(sidebar_proxy);
+    settings = get_settings();
+    refresh_settings();
+
+    ui->loop_status_display->setVisible(true);
+    ui->loop_status_display2->setVisible(true);
+    ui->shuffle_status_display->setVisible(false);
+    updateMuteIcon();
+}
+
+bool MainWindow::save_all()
+{
+    bool failed = false;
+    if (stat_handler)
+    {
+        stat_handler->stop_tracking_listening_time();
+        stat_handler->stop_tracking();
+    }
+
+    if (!save_settings(settings))
+    {
+        QMessageBox box(this);
+        box.setInformativeText("Couldn't save settings, backup may contain outdated information!");
+        box.setText("Failed to save settings!");
+        failed = true;
+    }
+
+    if (!loaded_tracks.empty()) failed = !update_tracks(loaded_tracks);
+    if (loaded_playlist) failed = !update_playlist(loaded_playlist->p_name(), *loaded_playlist);
+
+    return !failed;
+}
+
+void MainWindow::closeEvent(QCloseEvent *event)
+{
+    if (stat_handler) stat_handler->stop_tracking_listening_time();
+
+    stop_seekbar_updating();
+    stop_title_updating();
+
+    if (!save_settings(settings))
+    {
+        QMessageBox box(this);
+        box.setInformativeText("Couldn't save settings, are you sure you want to quit?");
+        box.setText("Failed to save settings!");
+        box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
+        box.setDefaultButton(QMessageBox::Cancel);
+        if (box.exec() != QMessageBox::Ok) {
+            event->ignore();
+            return;
+        }
+    }
+
+    if (stat_handler) {
+        stat_handler->stop_tracking();
+    }
+
+    if (!loaded_tracks.empty()) update_tracks(loaded_tracks);
+    if (loaded_playlist) update_playlist(loaded_playlist->p_name(), *loaded_playlist);
+
+    event->accept();
+}
+
+MainWindow::~MainWindow()
+{
+    delete stat_handler;
+    stat_handler = nullptr;
+    current_track = nullptr;
+    delete ui;
+}
+
+void MainWindow::on_playlist_display_btn_clicked(bool checked)
+{
+    if (!is_playlist_hidden)
+    {
+        this->resize(MIN_UI_WIDTH, MAX_UI_HEIGHT);
+        ui->playlist_display_btn->move(750, 200);
+        ui->playlist_display_btn->setText("▶");
+    }
+    else
+    {
+        this->resize(MAX_UI_WIDTH, MAX_UI_HEIGHT);
+        ui->playlist_display_btn->move(776, 200);
+        ui->playlist_display_btn->setText("◀");
+    }
+
+    is_playlist_hidden = !is_playlist_hidden;
+}
+
+void MainWindow::on_import_backup_mbtn_triggered()
+{
+    QString open_p = (std::filesystem::is_directory(settings.backup_dir_path) ? QString::fromStdString(settings.backup_dir_path) : QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation));
+
+    std::string path = QFileDialog::getOpenFileName(this,
+                                                "Choose a valid backup file...",
+                                                open_p,
+                                                tr("COMPLETE BACKUP FILE (*.cpb);;PLAYLIST BACKUP FILE (*.cpbp);;STATISTICS BACKUP FILE (*.cpbs);;SETTINGS BACKUP FILE (*.cpbss);;TRACKS BACKUP FILE (*.cpbt)")).toStdString();
+    if (!std::filesystem::exists(path))
+    {
+        //QMessageBox::warning(this, "Backup file not found!", "Path: " + QString::fromStdString(path) + " does not exist!");
+        return;
+    }
+
+    QMessageBox box(this);
+    box.setInformativeText("IF you continue, data will be set to the equivalent data that is contained in the backup");
+    box.setText("Importing backup...");
+    box.setIcon(QMessageBox::Warning);
+    box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
+    if (box.exec() != QMessageBox::Ok) return;
+
+    backup gotten = get_backup(path);
+
+    if (gotten.type == SETTINGS || gotten.type == FULL)
+    {
+        bool saved = save_settings(gotten.settings);
+        if (!saved) qDebug() << "failed to save imported settings!";
+        settings = std::move(gotten.settings);
+    }
+    if (gotten.type == STATISTICS || gotten.type == FULL)
+    {
+        bool saved = save_statistics(gotten.stats);
+        if (!saved) qDebug() << "failed to save imported statistics!";
+    }
+    if (gotten.type == TRACKS || gotten.type == FULL)
+    {
+        bool saved = save_tracks(gotten.tracks, true);
+        if (!saved) qDebug() << "Failed to save imported tracks!";
+    }
+    if (gotten.type == PLAYLISTS || gotten.type == FULL)
+    {
+        delete_playlists();
+        bool saved = true;
+
+        for (const playlist& p : gotten.playlists)
+        {
+            saved = save_playlist(p) && saved;
+        }
+        if (!saved) qDebug() << "Failed to save atleast 1 imported playlist!";
+    }
+    refresh_settings();
+    QMessageBox b(this);
+    b.setInformativeText("Backup applied. App restart recommended!");
+    b.setText("Succssfully applied backup!");
+    b.setIcon(QMessageBox::Information);
+    b.exec();
+}
+
+void MainWindow::on_create_backup_mbtn_triggered()
+{
+    QMessageBox box(this);
+    box.setInformativeText("Are you sure you want to create a FULL backup in: " + QString::fromStdString(settings.backup_dir_path) + "?");
+    box.setText("Creating FULL backup...");
+    box.setIcon(QMessageBox::Question);
+    box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
+    if (box.exec() != QMessageBox::Ok) return;
+
+    bool saved = save_all();
+    if (!saved)
+    {
+        QMessageBox box(this);
+        box.setInformativeText("Failed to save current states! Continuing can cause outdated data to be saved into the backup file! Continue?");
+        box.setText("Failed to save current data!");
+        box.setIcon(QMessageBox::Critical);
+        box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
+        if (box.exec() != QMessageBox::Ok) return;
+    }
+
+    bool success = create_full_backup(settings.backup_dir_path);
+    if (!success)
+        QMessageBox::warning(this, "Failed to create FULL backup!", "Could not make FULL backup due to backup handler error!");
+    else
+    {
+        QMessageBox b(this);
+        b.setInformativeText("Successfully created a FULL backup of the current database in: " + QString::fromStdString(settings.backup_dir_path) + "!");
+        b.setText("Successfully created FULL backup!");
+        b.setIcon(QMessageBox::Information);
+        b.setStandardButtons(QMessageBox::Ok);
+        b.setDefaultButton(QMessageBox::Ok);
+        b.exec();
+    }
+}
+
+void MainWindow::on_create_track_backup_mbtn_triggered()
+{
+    QMessageBox box(this);
+    box.setInformativeText("Are you sure you want to create a TRACKS backup in: " + QString::fromStdString(settings.backup_dir_path) + "?");
+    box.setText("Creating TRACKS backup...");
+    box.setIcon(QMessageBox::Question);
+    box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
+    if (box.exec() != QMessageBox::Ok) return;
+
+    bool saved = save_all();
+    if (!saved)
+    {
+        QMessageBox box(this);
+        box.setInformativeText("Failed to save current states! Continuing can cause outdated data to be saved into the backup file! Continue?");
+        box.setText("Failed to save current data!");
+        box.setIcon(QMessageBox::Critical);
+        box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
+        if (box.exec() != QMessageBox::Ok) return;
+    }
+
+    bool success = create_tracks_backup(settings.backup_dir_path);
+    if (!success)
+        QMessageBox::warning(this, "Failed to create TRACKS backup!", "Could not make TRACKS backup due to backup handler error!");
+    else
+    {
+        QMessageBox b(this);
+        b.setInformativeText("Successfully created a TRACKS backup of the current database in: " + QString::fromStdString(settings.backup_dir_path) + "!");
+        b.setText("Successfully created TRACKS backup!");
+        b.setIcon(QMessageBox::Information);
+        b.setStandardButtons(QMessageBox::Ok);
+        b.setDefaultButton(QMessageBox::Ok);
+        b.exec();
+    }
+}
+
+void MainWindow::on_create_playlist_backup_mbtn_triggered()
+{
+    QMessageBox box(this);
+    box.setInformativeText("Are you sure you want to create a PLAYLISTS backup in: " + QString::fromStdString(settings.backup_dir_path) + "?");
+    box.setText("Creating TRACKS backup...");
+    box.setIcon(QMessageBox::Question);
+    box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
+    if (box.exec() != QMessageBox::Ok) return;
+
+    bool saved = save_all();
+    if (!saved)
+    {
+        QMessageBox box(this);
+        box.setInformativeText("Failed to save current states! Continuing can cause outdated data to be saved into the backup file! Continue?");
+        box.setText("Failed to save current data!");
+        box.setIcon(QMessageBox::Critical);
+        box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
+        if (box.exec() != QMessageBox::Ok) return;
+    }
+
+    bool success = create_playlists_backup(settings.backup_dir_path);
+    if (!success)
+        QMessageBox::warning(this, "Failed to create PLAYLISTS backup!", "Could not make PLAYLISTS backup due to backup handler error!");
+    else
+    {
+        QMessageBox b(this);
+        b.setInformativeText("Successfully created a PLAYLISTS backup of the current database in: " + QString::fromStdString(settings.backup_dir_path) + "!");
+        b.setText("Successfully created PLAYLISTS backup!");
+        b.setIcon(QMessageBox::Information);
+        b.setStandardButtons(QMessageBox::Ok);
+        b.setDefaultButton(QMessageBox::Ok);
+        b.exec();
+    }
+}
+
+void MainWindow::on_create_statistics_backup_mbtn_triggered()
+{
+    QMessageBox box(this);
+    box.setInformativeText("Are you sure you want to create a STATISTICS backup in: " + QString::fromStdString(settings.backup_dir_path) + "?");
+    box.setText("Creating STATISTICS backup...");
+    box.setIcon(QMessageBox::Question);
+    box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
+    if (box.exec() != QMessageBox::Ok) return;
+
+    bool saved = save_all();
+    if (!saved)
+    {
+        QMessageBox box(this);
+        box.setInformativeText("Failed to save current states! Continuing can cause outdated data to be saved into the backup file! Continue?");
+        box.setText("Failed to save current data!");
+        box.setIcon(QMessageBox::Critical);
+        box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
+        if (box.exec() != QMessageBox::Ok) return;
+    }
+
+    bool success = create_statistics_backup(settings.backup_dir_path);
+    if (!success)
+        QMessageBox::warning(this, "Failed to create STATISTICS backup!", "Could not make STATISTICS backup due to backup handler error!");
+    else
+    {
+        QMessageBox b(this);
+        b.setInformativeText("Successfully created a STATISTICS backup of the current database in: " + QString::fromStdString(settings.backup_dir_path) + "!");
+        b.setText("Successfully created STATISTICS backup!");
+        b.setIcon(QMessageBox::Information);
+        b.setStandardButtons(QMessageBox::Ok);
+        b.setDefaultButton(QMessageBox::Ok);
+        b.exec();
+    }
+}
+
+void MainWindow::on_create_settings_backup_mbtn_triggered()
+{
+    QMessageBox box(this);
+    box.setInformativeText("Are you sure you want to create a SETTINGS backup in: " + QString::fromStdString(settings.backup_dir_path) + "?");
+    box.setText("Creating SETTINGS backup...");
+    box.setIcon(QMessageBox::Question);
+    box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
+    if (box.exec() != QMessageBox::Ok) return;
+
+    bool saved = save_all();
+    if (!saved)
+    {
+        QMessageBox box(this);
+        box.setInformativeText("Failed to save current states! Continuing can cause outdated data to be saved into the backup file! Continue?");
+        box.setText("Failed to save current data!");
+        box.setIcon(QMessageBox::Critical);
+        box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
+        if (box.exec() != QMessageBox::Ok) return;
+    }
+
+    bool success = create_settings_backup(settings.backup_dir_path);
+    if (!success)
+        QMessageBox::warning(this, "Failed to create SETTINGS backup!", "Could not make SETTINGS backup due to backup handler error!");
+    else
+    {
+        QMessageBox b(this);
+        b.setInformativeText("Successfully created a SETTINGS backup of the current database in: " + QString::fromStdString(settings.backup_dir_path) + "!");
+        b.setText("Successfully created SETTINGS backup!");
+        b.setIcon(QMessageBox::Information);
+        b.setStandardButtons(QMessageBox::Ok);
+        b.setDefaultButton(QMessageBox::Ok);
+        b.exec();
+    }
+}
+
+void MainWindow::on_new_playlist_triggered()
+{
+    if (!creating_playlist)
+    {
+        add_playlist_window *plw = new add_playlist_window();
+        plw->setAttribute(Qt::WA_DeleteOnClose);
+        plw->setWindowModality(Qt::ApplicationModal);
+        creating_playlist = true;
+        connect(plw, &QObject::destroyed, this, [this]()
+        {
+            creating_playlist = false;
+        });
+        plw->show();
+    }
+}
+
+void MainWindow::on_view_statistics_triggered()
+{
+    statistics_window *plw = new statistics_window(this, stat_handler);
+    plw->setAttribute(Qt::WA_DeleteOnClose);
+    plw->setWindowModality(Qt::ApplicationModal);
+    plw->setAttribute(Qt::WA_StyledBackground, true);
+    plw->setStyleSheet("background-color: #18181b;");
+    plw->show();
+}
+
+void MainWindow::on_edit_preferences_triggered()
+{
+    preferences_window *phw = new preferences_window();
+    phw->setAttribute(Qt::WA_DeleteOnClose);
+    phw->setWindowModality(Qt::ApplicationModal);
+    save_settings(settings);
+
+    connect(phw, &QObject::destroyed, this, [this]()
+    {
+        bool old_s_setting = settings.sidebar_minimized;
+        settings = get_settings();
+        if (settings.sidebar_minimized != old_s_setting) on_playlist_display_btn_clicked(true);
+        ui->view_statistics->setEnabled(settings.track_statistics);
+
+        if (settings.track_statistics)
+        {
+            if (stat_handler == nullptr) stat_handler = new statistics_handler(get_statistics());
+            stat_handler->begin_tracking();
+            if (vlc_p && !vlc_p->is_paused()) stat_handler->begin_tracking_listening_time();
+        }
+        else
+        {
+            if (stat_handler)
+            {
+                stat_handler->stop_tracking_listening_time();
+                stat_handler->stop_tracking();
+            }
+            delete stat_handler;
+            stat_handler = nullptr;
+        }
+    });
+    phw->show();
+}
+
+void MainWindow::on_view_playlists_mbtn_triggered()
+{
+    playlist_select_window dialog(this);
+    if (dialog.playlist_exists() && dialog.exec() == QDialog::Accepted)
+    {
+        load_playlist(std::move(dialog.selected_playlist));
+    }
+    else if (!dialog.playlist_exists())
+    {
+        QMessageBox::warning(this, "No playlists!", "No playlists found! Please create a playlist first before attempting to view them!");
+    }
+}
+
+void MainWindow::on_volume_dial_valueChanged(int value)
+{
+    ui->volume_bar->setValue(value);
+    selected_volume = value;
+    if (vlc_p && !muted) {
+        vlc_p->set_volume(value);
+        set_status("[ PLAYING AT: " + QString::number(value) + "% ]");
+    }
+}
+
+void MainWindow::on_edit_playlists_triggered()
+{
+    if (!editing_playlists)
+    {
+        PlaylistHandlerWindow *phw = new PlaylistHandlerWindow();
+        phw->setAttribute(Qt::WA_DeleteOnClose);
+        phw->setWindowModality(Qt::ApplicationModal);
+        editing_playlists = true;
+
+        connect(phw, &QObject::destroyed, this, [this]()
+        {
+            editing_playlists = false;
+        });
+        phw->show();
+    }
+}
+
+void MainWindow::on_add_tracks_triggered()
+{
+    if (!adding_tracks)
+    {
+        add_tracks_window *phw = new add_tracks_window();
+        phw->setAttribute(Qt::WA_DeleteOnClose);
+        phw->setWindowModality(Qt::ApplicationModal);
+        adding_tracks = true;
+
+        connect(phw, &QObject::destroyed, this, [this]()
+                {
+                    adding_tracks = false;
+                });
+        phw->show();
+    }
+}
+
+void MainWindow::on_edit_tracks_triggered()
+{
+    if (!editing_tracks)
+    {
+        TrackEditor *phw = new TrackEditor();
+        phw->setAttribute(Qt::WA_DeleteOnClose);
+        phw->setWindowModality(Qt::ApplicationModal);
+        editing_tracks = true;
+
+        connect(phw, &QObject::destroyed, this, [this]()
+                {
+                    editing_tracks = false;
+                });
+        phw->show();
+    }
+}
+
+void MainWindow::on_open_folder_triggered()
+{
+    QFileDialog dialog(this);
+    dialog.setFileMode(QFileDialog::Directory);
+    dialog.setAcceptMode(QFileDialog::AcceptOpen);
+    dialog.setOption(QFileDialog::ShowDirsOnly, true);
+
+    if (!dialog.exec()) return;
+    if (loaded_playlist)
+    {
+        bool suc = update_playlist(loaded_playlist->p_name(), *loaded_playlist);
+        if (!suc)
+        {
+            QMessageBox box(this);
+            box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
+            box.setInformativeText("Could not save the current playlist! If you continue, playlist play count will not be saved! Continue?");
+            box.setText("Failed to save playlist!");
+            box.setIcon(QMessageBox::Critical);
+            if (box.exec() != QMessageBox::Ok) return;
+        }
+        if (!loaded_tracks.empty())
+        {
+            bool suc2 = update_tracks(loaded_tracks);
+            if (!suc2)
+            {
+                QMessageBox box(this);
+                box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
+                box.setIcon(QMessageBox::Critical);
+                box.setInformativeText("Could not save tracks! If you continue, tracks play count will not be saved! Continue?");
+                box.setText("Could not save tracks!");
+                if (box.exec() != QMessageBox::Ok) return;
+            }
+        }
+
+        delete loaded_playlist;
+        loaded_playlist = nullptr;
+    }
+
+    QStringList selectedDirs = dialog.selectedFiles();
+
+    if (selectedDirs.isEmpty()) return;
+    sidebar_model->clear();
+
+    QString dirPath = selectedDirs.first();
+    QDir dir(dirPath);
+
+    QFileInfoList fileList = dir.entryInfoList(QDir::Files | QDir::NoDotAndDotDot);
+    int index = 0;
+    loaded_tracks.clear();
+    incremented_current = false;
+    current_track = nullptr;
+    ui->media_plays->setText("0 plays");
+    for (const QFileInfo &fileInfo : fileList) {
+        QString filePath = fileInfo.absoluteFilePath();
+        QString fileName = fileInfo.fileName();
+
+        QStandardItem* item = new QStandardItem(fileName);
+        item->setData(filePath, Qt::UserRole);
+
+        sidebar_model->appendRow(item);
+        track_data new_data;
+        new_data.id = index;
+        new_data.album = "unknown";
+        new_data.artist = "unknown";
+        new_data.song_path = filePath.toStdString();
+        new_data.title = fileName.toStdString();
+        track file_track(new_data);
+        loaded_tracks.push_back(file_track);
+
+        index++;
+    }
+    update_selected_sidebar_list_item(-1, true);
+}
+
+void MainWindow::on_open_files_triggered()
+{
+    QFileDialog dialog(this);
+    dialog.setFileMode(QFileDialog::ExistingFiles);
+    dialog.setAcceptMode(QFileDialog::AcceptOpen);
+    if (!dialog.exec()) return;
+
+    if (loaded_playlist)
+    {
+        bool suc = update_playlist(loaded_playlist->p_name(), *loaded_playlist);
+        if (!suc)
+        {
+            QMessageBox box(this);
+            box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
+            box.setInformativeText("Could not save the current playlist! If you continue, playlist play count will not be saved! Continue?");
+            box.setText("Failed to save playlist!");
+            box.setIcon(QMessageBox::Critical);
+            if (box.exec() != QMessageBox::Ok) return;
+        }
+        if (!loaded_tracks.empty())
+        {
+            bool suc2 = update_tracks(loaded_tracks);
+            if (!suc2)
+            {
+                QMessageBox box(this);
+                box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
+                box.setIcon(QMessageBox::Critical);
+                box.setInformativeText("Could not save tracks! If you continue, tracks play count will not be saved! Continue?");
+                box.setText("Could not save tracks!");
+                if (box.exec() != QMessageBox::Ok) return;
+            }
+        }
+
+        delete loaded_playlist;
+        loaded_playlist = nullptr;
+    }
+
+    QStringList selected_files = dialog.selectedFiles();
+    if (selected_files.empty()) return;
+    sidebar_model->clear();
+    loaded_tracks.clear();
+    current_track = nullptr;
+    ui->media_plays->setText("0 plays");
+    incremented_current = false;
+    int index = 0;
+    for (const QString &filePath : selected_files) {
+        QFileInfo fileInfo(filePath);
+        QString fileName = fileInfo.fileName();
+
+        QStandardItem *item = new QStandardItem(fileName);
+        item->setData(fileInfo.absoluteFilePath(), Qt::UserRole);
+
+        sidebar_model->appendRow(item);
+
+        track_data new_data;
+        new_data.id = index;
+        new_data.album = "unknown";
+        new_data.artist = "unknown";
+        new_data.song_path = filePath.toStdString();
+        new_data.title = fileName.toStdString();
+        track file_track(new_data);
+        loaded_tracks.push_back(file_track);
+
+        index++;
+    }
+    update_selected_sidebar_list_item(-1, true);
+}
+
+void MainWindow::on_quit_mbtn_triggered()
+{
+    QMessageBox box(this);
+    box.setInformativeText("Are you sure you wish to quit cplayer?");
+    box.setText("Quitting cplayer...");
+    box.setStandardButtons(QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel);
+    if (box.exec() != QMessageBox::Yes) return;
+    current_track = nullptr;
+    if (stat_handler)
+    {
+        stat_handler->stop_tracking_listening_time();
+        stat_handler->stop_tracking();
+    }
+    this->close();
+}
+
+void MainWindow::on_clear_opened_mbtn_triggered()
+{
+    if (loaded_playlist)
+    {
+        bool suc = update_playlist(loaded_playlist->p_name(), *loaded_playlist);
+        if (!suc)
+        {
+            QMessageBox box(this);
+            box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
+            box.setInformativeText("Could not save the current playlist! If you continue, playlist play count will not be saved! Continue?");
+            box.setText("Failed to save playlist!");
+            box.setIcon(QMessageBox::Critical);
+            if (box.exec() != QMessageBox::Ok) return;
+        }
+        if (!loaded_tracks.empty())
+        {
+            bool suc2 = update_tracks(loaded_tracks);
+            if (!suc2)
+            {
+                QMessageBox box(this);
+                box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
+                box.setIcon(QMessageBox::Critical);
+                box.setInformativeText("Could not save tracks! If you continue, tracks play count will not be saved! Continue?");
+                box.setText("Could not save tracks!");
+                if (box.exec() != QMessageBox::Ok) return;
+            }
+        }
+
+        delete loaded_playlist;
+        loaded_playlist = nullptr;
+    }
+
+    sidebar_model->clear();
+    loaded_tracks.clear();
+    current_track = nullptr;
+    ui->media_plays->setText("0 plays");
+    incremented_current = false;
+}
+
+void MainWindow::on_playback_speed_combo_currentIndexChanged(int index)
+{
+    selected_playback_speed = std::stof(ui->playback_speed_combo->currentText().mid(0, 4).toStdString());
+    vlc_p->set_playback_speed(selected_playback_speed);
+}
+
+
+void MainWindow::on_pause_play_btn_clicked()
+{
+    if (current_track == nullptr)
+    {
+        if (loaded_tracks.empty() || !sidebar_proxy || sidebar_proxy->rowCount() == 0)
+            return;
+
+        user_wants_paused = false;
+        on_sidebar_list_clicked(sidebar_proxy->index(0, 0));
+        start_seekbar_updating();
+        set_status("[ PLAYING AT : " + QString::number(selected_volume) + " % ]");
+        return;
+    }
+
+    user_wants_paused = !user_wants_paused;
+    vlc_p->toggle_pause();
+
+    if (!user_wants_paused)
+    {
+        if (!incremented_current) increment_play();
+        start_seekbar_updating();
+        set_status("[ PLAYING AT : " + QString::number(selected_volume) + " % ]");
+        if (stat_handler)
+            stat_handler->begin_tracking_listening_time();
+    }
+    else
+    {
+        stop_seekbar_updating();
+        set_status("[ P A U S E D ]");
+        if (stat_handler)
+            stat_handler->stop_tracking_listening_time();
+    }
+}
+
+
+void MainWindow::on_stop_btn_clicked()
+{
+    user_wants_paused = true;
+    vlc_p->stop();
+    if (stat_handler)
+        stat_handler->stop_tracking_listening_time();
+    stop_seekbar_updating();
+            set_status("[ S T O P P E D ]");
+    ui->total_track_length->setText("99:59");
+}
+
+
+void MainWindow::on_prev_btn_clicked()
+{
+    incremented_current = false;
+    ui->total_track_length->setText("99:59");
+    for (int i = 0; i < loaded_tracks.size() - 1; i++)
+    {
+        track& iterated_track = loaded_tracks[i];
+        const track& next_track = loaded_tracks[i+1];
+
+        const track_data& next_track_data = next_track.get_track_data();
+        const track_data& loaded_track_data = current_track->get_track_data();
+
+        if (loaded_track_data.title == next_track_data.title && loaded_track_data.song_path == next_track_data.song_path)
+        {
+            if (stat_handler) stat_handler->stop_tracking_listening_time();
+            current_track = &iterated_track;
+            set_track_info(iterated_track);
+            vlc_p->stop();
+            vlc_p->load(iterated_track.get_track_data().song_path);
+            update_selected_sidebar_list_item(i);
+            if (!user_wants_paused)
+            {
+                vlc_p->play();
+                increment_play();
+                ui->media_plays->setText(QString::number(iterated_track.get_track_data().track_plays + 1) + " plays");
+                if (stat_handler) stat_handler->begin_tracking_listening_time();
+            }
+            ui->media_plays->setText(QString::number(iterated_track.get_track_data().track_plays) + " plays");
+            return;
+        }
+    }
+}
+
+QStandardItem* active_bold_item = nullptr;
+
+void MainWindow::on_shuffle_btn_clicked()
+{
+    shuffled = !shuffled;
+    ui->shuffle_status_display->setVisible(shuffled);
+
+    std::string active_path;
+    std::string active_title;
+    if (current_track != nullptr)
+    {
+        const track_data& active_data = current_track->get_track_data();
+        active_path = active_data.song_path;
+        active_title = active_data.title;
+    }
+
+    if (shuffled)
+    {
+        if (loaded_tracks.size() <= 1) return;
+
+        original_loaded_tracks = loaded_tracks;
+        for (qsizetype i = loaded_tracks.size() - 1; i > 0; --i)
+        {
+            const qsizetype j = QRandomGenerator::global()->bounded(static_cast<int>(i + 1));
+            std::swap(loaded_tracks[i], loaded_tracks[j]);
+        }
+    }
+    else
+    {
+        if (!original_loaded_tracks.empty())
+        {
+            loaded_tracks = original_loaded_tracks;
+            original_loaded_tracks.clear();
+        }
+    }
+
+    sidebar_model->clear();
+    active_bold_item = nullptr;
+    current_track = nullptr;
+
+    int active_row = -1;
+    for (int row = 0; row < static_cast<int>(loaded_tracks.size()); ++row)
+    {
+        track& _track = loaded_tracks[row];
+        const track_data& data = _track.get_track_data();
+        QStandardItem* item = new QStandardItem(QString::fromStdString(data.title));
+        item->setData(QString::fromStdString(data.song_path), Qt::UserRole);
+
+        if (!active_path.empty() && data.song_path == active_path && data.title == active_title)
+        {
+            active_bold_item = item;
+            current_track = &_track;
+            active_row = row;
+        }
+
+        sidebar_model->appendRow(item);
+    }
+
+    update_selected_sidebar_list_item(active_row, false);
+}
+
+
+void MainWindow::on_repeat_btn_clicked()
+{
+    if (!repeat_all && repeat_current)
+    {
+        repeat_all = true;
+        repeat_current = false;
+        ui->loop_status_display->setVisible(true);
+        ui->loop_status_display2->setVisible(true);
+    }
+    else if (repeat_all)
+    {
+        repeat_all = false;
+        repeat_current = false;
+        ui->loop_status_display->setVisible(false);
+        ui->loop_status_display2->setVisible(false);
+    }
+    else if (!repeat_current)
+    {
+        repeat_all = false;
+        repeat_current = true;
+        ui->loop_status_display->setVisible(true);
+        ui->loop_status_display2->setVisible(false);
+    }
+}
+
+void MainWindow::on_skip_btn_clicked()
+{
+    if (loaded_tracks.empty()) return;
+
+    incremented_current = false;
+    vlc_p->stop();
+
+    const int track_nr = static_cast<int>(loaded_tracks.size());
+    int current_idx = -1;
+
+    if (current_track != nullptr) {
+        const track_data& loaded_data = current_track->get_track_data();
+        for (int i = 0; i < track_nr; ++i) {
+            const track_data& fetched_data = loaded_tracks[i].get_track_data();
+            if (fetched_data.title == loaded_data.title &&
+                fetched_data.song_path == loaded_data.song_path) {
+                current_idx = i;
+                break;
+            }
+        }
+    }
+
+    const int next_idx = (current_idx >= 0 && current_idx + 1 < track_nr)
+                             ? (current_idx + 1)
+                             : 0;
+
+    if (current_idx != 0 && next_idx == 0 && !repeat_all) return;
+
+    ui->total_track_length->setText("99:59");
+    track& next_track = loaded_tracks[next_idx];
+    const track_data& next_track_data = next_track.get_track_data();
+
+    current_track = &next_track;
+    vlc_p->load(next_track_data.song_path);
+    set_track_info(next_track);
+
+    if (!user_wants_paused) {
+        vlc_p->play();
+        increment_play();
+    }
+
+    update_selected_sidebar_list_item(next_idx);
+    if (stat_handler)
+    {
+        stat_handler->stop_tracking_listening_time();
+        stat_handler->begin_tracking_listening_time();
+    }
+}
+
+
+void MainWindow::on_track_ended()
+{
+    if (!repeat_current) on_skip_btn_clicked();
+    else
+    {
+        vlc_p->stop();
+        if (stat_handler)
+        {
+            stat_handler->stop_tracking_listening_time();
+            stat_handler->begin_tracking_listening_time();
+        }
+        vlc_p->load(current_track->get_track_data().song_path);
+        incremented_current = false;
+        vlc_p->play();
+        increment_play();
+    }
+}
+
+void MainWindow::on_search_btn_clicked()
+{
+    sidebar_proxy->setFilterFixedString(ui->search_line_edit->text());
+    ui->search_result_status->setVisible(true);
+    int found_count = sidebar_proxy->rowCount();
+    if (!ui->search_line_edit->text().isEmpty())
+    {
+        if (!vlc_p->is_paused())
+            ui->search_result_status->setText("Found " + QString::fromStdString(std::to_string(found_count)) + (found_count == 0 ? " results!" : (found_count > 1 ? " results!" : " result!")));
+    }
+    else if (ui->search_line_edit->text().isEmpty())
+        ui->search_result_status->setText("");
+}
+
+void MainWindow::on_search_line_edit_returnPressed()
+{
+    on_search_btn_clicked();
+}
+
+void MainWindow::on_search_line_edit_textChanged(const QString &arg1)
+{
+    if (ui->search_line_edit->text().isEmpty())
+    {
+        sidebar_proxy->setFilterFixedString("");
+        ui->search_result_status->setText("");
+    }
+}
+
+void MainWindow::on_sidebar_list_clicked(const QModelIndex &index)
+{
+    if (!index.isValid() || index.model() != sidebar_proxy) {
+        return;
+    }
+
+    const QModelIndex sourceIndex = sidebar_proxy->mapToSource(index);
+    if (!sourceIndex.isValid()) {
+        return;
+    }
+
+    const int sourceRow = sourceIndex.row();
+    QStandardItem* item = sidebar_model->item(sourceRow);
+
+    if (!item) return;
+
+    std::string track_title = item->text().toStdString();
+    std::string track_path = item->data(Qt::UserRole).toString().toStdString();
+    ui->seek_slider->setValue(0);
+    ui->current_track_pos->setText("00:00");
+    ui->total_track_length->setText("99:59");
+    int _index = 0;
+    for (track& _track : loaded_tracks)
+    {
+        const track_data& data = _track.get_track_data();
+
+        if (data.title == track_title && data.song_path == track_path)
+        {
+            if (active_bold_item != nullptr && active_bold_item != item)
+            {
+                active_bold_item->setForeground(QBrush(QColor(192, 192, 192)));
+                active_bold_item->setBackground(QBrush(Qt::transparent));
+            }
+
+            item->setForeground(QBrush(QColor(255, 255, 255)));
+            item->setBackground(QBrush(QColor(42, 75, 124)));
+            active_bold_item = item;
+
+            current_track = &_track;
+            incremented_current = false;
+            set_track_info(_track);
+            vlc_p->load(data.song_path);
+            if (!user_wants_paused)
+            {
+                ui->media_plays->setText(QString::number(data.track_plays + 1) + " plays");
+                vlc_p->play();
+                increment_play();
+                start_seekbar_updating();
+                set_status("[   PLAYING AT : " + QString::number(selected_volume) + " %");
+                if (stat_handler)
+                    stat_handler->begin_tracking_listening_time();
+            }
+            else
+            {
+                if (stat_handler)
+                    stat_handler->stop_tracking_listening_time();
+            }
+            ui->sidebar_list->clearSelection();
+            update_selected_sidebar_list_item(_index);
+            return;
+        }
+        _index++;
+    }
+}
+
+void MainWindow::on_title_box_textChanged(const QString &arg1)
+{
+    if (set_title_text_by_thread.exchange(false)) {
+        return;
+    }
+
+    if (arg1.length() >= TITLE_DISPLAY_CHARL) {
+        {
+            ui->title_box->setAlignment(Qt::AlignLeft);
+            start_title_updating();
+        }
+    } else {
+        ui->title_box->setAlignment(Qt::AlignCenter);
+        stop_title_updating();
+    }
+}
+
+void MainWindow::on_actionPlay_Pause_triggered()
+{
+    on_pause_play_btn_clicked();
+}
+
+void MainWindow::on_actionStop_triggered()
+{
+    on_stop_btn_clicked();
+}
+
+void MainWindow::on_actionNext_track_triggered()
+{
+    on_skip_btn_clicked();
+}
+
+void MainWindow::on_actionPrevious_Track_triggered()
+{
+    on_prev_btn_clicked();
+}
+
+void MainWindow::on_actionShuffle_triggered()
+{
+    on_shuffle_btn_clicked();
+}
+
+void MainWindow::on_actionall_triggerd()
+{
+    qDebug() << "actioned all";
+    repeat_current = false;
+    repeat_all = true;
+    ui->loop_status_display->setVisible(true);
+    ui->loop_status_display2->setVisible(true);
+}
+
+void MainWindow::on_actioncurrent_triggered()
+{
+    repeat_current = true;
+    repeat_all = false;
+    ui->loop_status_display->setVisible(true);
+    ui->loop_status_display2->setVisible(false);
+}
+
+void MainWindow::on_actionNone_triggered()
+{
+    repeat_current = false;
+    repeat_all = false;
+    ui->loop_status_display->setVisible(false);
+    ui->loop_status_display2->setVisible(false);
+}
+
+void MainWindow::on_seek_slider_sliderPressed()
+{
+    stop_seekbar_updating();
+    vlc_p->pause();
+}
+
+
+void MainWindow::on_seek_slider_sliderReleased()
+{
+    double value_scaled = (static_cast<double>(ui->seek_slider->value()) / ui ->seek_slider->maximum());
+    value_scaled = std::clamp(value_scaled, 0.0, 1.0);
+    vlc_p->set_new_position(value_scaled);
+    vlc_p->play();
+    start_seekbar_updating();
+}
+
+
+void MainWindow::on_mute_unmute_btn_clicked()
+{
+    muted = !muted;
+    if (muted)
+    {
+        ui->mute_unmute_btn->setIcon(QIcon(":/icons/Icons/speaker_crossed_white.png"));
+        ui->volume_bar->setEnabled(false);
+        set_status("[ MUTED ]");
+    }
+    else
+    {
+        ui->mute_unmute_btn->setIcon(QIcon(":/icons/Icons/speaker_white.png"));
+        ui->volume_bar->setEnabled(true);
+        set_status("[ PLAYING AT " + QString::number(ui->volume_bar->value()) + "% ]");
+        vlc_p->set_volume(ui->volume_bar->value());
+    }
+
+    vlc_p->set_mute(muted);
+}

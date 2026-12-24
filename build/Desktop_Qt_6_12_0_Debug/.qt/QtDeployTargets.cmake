@@ -1,0 +1,7 @@
+set(__QT_DEPLOY_TARGETS "sqlite3;SQLiteCpp;cplayer")
+set(__QT_DEPLOY_TARGET_sqlite3_FILE /home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/libsqlite3.a)
+set(__QT_DEPLOY_TARGET_sqlite3_TYPE STATIC_LIBRARY)
+set(__QT_DEPLOY_TARGET_SQLiteCpp_FILE /home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/libSQLiteCpp.a)
+set(__QT_DEPLOY_TARGET_SQLiteCpp_TYPE STATIC_LIBRARY)
+set(__QT_DEPLOY_TARGET_cplayer_FILE /home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/cplayer)
+set(__QT_DEPLOY_TARGET_cplayer_TYPE EXECUTABLE)

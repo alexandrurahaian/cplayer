@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/icons">
+        <file>Icons/speaker.png</file>
+        <file>Icons/speaker_crossed.png</file>
+        <file>Icons/speaker_crossed_white.png</file>
+        <file>Icons/speaker_white.png</file>
+        <file>Icons/icon.png</file>
+    </qresource>
+</RCC>
