@@ -1,7 +1,7 @@
 CMakeFiles/cplayer.dir/main.cpp.o: \
- /home/alex/Programming/Qt\ Projects/cplayer2/main.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/main.cpp \
  /usr/include/stdc-predef.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/main_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/main_window.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QMainWindow \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qmainwindow.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
@@ -408,7 +408,7 @@ CMakeFiles/cplayer.dir/main.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qabstractitemmodel.h \
  /usr/include/c++/14/thread /usr/include/c++/14/bits/std_thread.h \
  /usr/include/c++/14/bits/this_thread_sleep.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/database_handler.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/database_handler.hpp \
  /usr/include/c++/14/mutex /usr/include/c++/14/bits/std_mutex.h \
  /usr/include/c++/14/bits/unique_lock.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QApplication \

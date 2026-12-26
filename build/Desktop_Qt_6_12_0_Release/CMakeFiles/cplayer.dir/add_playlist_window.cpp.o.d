@@ -1,7 +1,7 @@
 CMakeFiles/cplayer.dir/add_playlist_window.cpp.o: \
- /home/alex/Programming/Qt\ Projects/cplayer2/add_playlist_window.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/add_playlist_window.cpp \
  /usr/include/stdc-predef.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/add_playlist_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/add_playlist_window.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QWidget \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qwidget.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
@@ -404,7 +404,7 @@ CMakeFiles/cplayer.dir/add_playlist_window.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/QStandardItemModel \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qstandarditemmodel.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qabstractitemmodel.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/include/ui_add_playlist_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/include/ui_add_playlist_window.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QVariant \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/QIcon \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QApplication \
@@ -462,9 +462,9 @@ CMakeFiles/cplayer.dir/add_playlist_window.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qpushbutton.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QVBoxLayout \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QWidget \
- /home/alex/Programming/Qt\ Projects/cplayer2/playlist.hpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/track.hpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/database_handler.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/playlist.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/track.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/database_handler.hpp \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/QStandardItem \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QFileDialog \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qfiledialog.h \
@@ -504,5 +504,5 @@ CMakeFiles/cplayer.dir/add_playlist_window.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QSortFilterProxyModel \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qsortfilterproxymodel.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qabstractproxymodel.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/backup_handler.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/statistics_handler.hpp
+ /home/alex/Programming/Qt\ Projects/cplayer/backup_handler.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/statistics_handler.hpp

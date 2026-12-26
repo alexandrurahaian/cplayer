@@ -110,7 +110,7 @@
 				{
 					"directoryIndex" : 1,
 					"id" : "SQLiteCpp::@962873412d7fadcc09ba",
-					"jsonFile" : "target-SQLiteCpp-Release-7fe682b1261f40073dfc.json",
+					"jsonFile" : "target-SQLiteCpp-Release-85c4b582b74d1c9cff15.json",
 					"name" : "SQLiteCpp",
 					"projectIndex" : 1
 				},
@@ -131,7 +131,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "cplayer::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-cplayer-Release-3beb7434bd720de8e86b.json",
+					"jsonFile" : "target-cplayer-Release-3c3db3fd68ceb4272f98.json",
 					"name" : "cplayer",
 					"projectIndex" : 0
 				},
@@ -152,7 +152,7 @@
 				{
 					"directoryIndex" : 2,
 					"id" : "sqlite3::@7bb24b3eac3ba40d74cd",
-					"jsonFile" : "target-sqlite3-Release-be70ab359925affd5ec5.json",
+					"jsonFile" : "target-sqlite3-Release-2e4159fc649bb21b5184.json",
 					"name" : "sqlite3",
 					"projectIndex" : 1
 				},
@@ -176,8 +176,8 @@
 	"kind" : "codemodel",
 	"paths" : 
 	{
-		"build" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Release",
-		"source" : "/home/alex/Programming/Qt Projects/cplayer2"
+		"build" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Release",
+		"source" : "/home/alex/Programming/Qt Projects/cplayer"
 	},
 	"version" : 
 	{

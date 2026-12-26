@@ -1,7 +1,7 @@
 CMakeFiles/cplayer.dir/main_window.cpp.o: \
- /home/alex/Programming/Qt\ Projects/cplayer2/main_window.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/main_window.cpp \
  /usr/include/stdc-predef.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/main_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/main_window.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QMainWindow \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qmainwindow.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
@@ -408,11 +408,11 @@ CMakeFiles/cplayer.dir/main_window.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qabstractitemmodel.h \
  /usr/include/c++/14/thread /usr/include/c++/14/bits/std_thread.h \
  /usr/include/c++/14/bits/this_thread_sleep.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/database_handler.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/database_handler.hpp \
  /usr/include/c++/14/mutex /usr/include/c++/14/bits/std_mutex.h \
  /usr/include/c++/14/bits/unique_lock.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/playlist_handler_window.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/include/./ui_main_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/playlist_handler_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/include/./ui_main_window.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QVariant \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/QAction \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/QIcon \
@@ -482,19 +482,19 @@ CMakeFiles/cplayer.dir/main_window.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QStatusBar \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qstatusbar.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QWidget \
- /home/alex/Programming/Qt\ Projects/cplayer2/track_editor_window.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/add_tracks_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/track_editor_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/add_tracks_window.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QWidget \
- /home/alex/Programming/Qt\ Projects/cplayer2/add_playlist_window.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/preferences_window.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/playlist_select_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/track.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/add_playlist_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/preferences_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/playlist_select_window.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QDialog \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qdialog.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/playlist.hpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/track.hpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/statistics_handler.hpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/statistics_window.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/backup_handler.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/playlist.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/statistics_handler.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/statistics_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/backup_handler.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QDebug \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QFileDialog \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qfiledialog.h \
@@ -530,7 +530,7 @@ CMakeFiles/cplayer.dir/main_window.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QSortFilterProxyModel \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qsortfilterproxymodel.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qabstractproxymodel.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/vlc_handler.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/vlc_handler.hpp \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QString \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QObject \
  /usr/include/vlc/vlc.h /usr/include/vlc/libvlc.h \
@@ -569,5 +569,5 @@ CMakeFiles/cplayer.dir/main_window.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QSizeF \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/QTransform \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qscreen_platform.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/network_handler.hpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/utility.hpp
+ /home/alex/Programming/Qt\ Projects/cplayer/network_handler.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/utility.hpp

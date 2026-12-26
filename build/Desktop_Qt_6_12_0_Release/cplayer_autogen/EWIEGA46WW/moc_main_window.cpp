@@ -114,7 +114,7 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
         // Slot 'on_quit_mbtn_triggered'
         QtMocHelpers::SlotData<void()>(12, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'on_clear_opened_mbtn_triggered'
-        QtMocHelpers::SlotData<void()>(13, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<bool()>(13, 2, QMC::AccessPrivate, QMetaType::Bool),
         // Slot 'on_playback_speed_combo_currentIndexChanged'
         QtMocHelpers::SlotData<void(int)>(14, 2, QMC::AccessPrivate, QMetaType::Void, {{
             { QMetaType::Int, 15 },
@@ -221,7 +221,8 @@ void MainWindow::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
         case 6: _t->on_new_playlist_triggered(); break;
         case 7: _t->on_open_files_triggered(); break;
         case 8: _t->on_quit_mbtn_triggered(); break;
-        case 9: _t->on_clear_opened_mbtn_triggered(); break;
+        case 9: { bool _r = _t->on_clear_opened_mbtn_triggered();
+            if (_a[0]) *reinterpret_cast<bool*>(_a[0]) = std::move(_r); }  break;
         case 10: _t->on_playback_speed_combo_currentIndexChanged((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
         case 11: _t->on_pause_play_btn_clicked(); break;
         case 12: _t->on_stop_btn_clicked(); break;

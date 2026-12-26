@@ -67,7 +67,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Release"
+			"value" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Release"
 		},
 		{
 			"name" : "CMAKE_CACHE_MAJOR_VERSION",
@@ -595,7 +595,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/CMakeFiles/pkgRedirects"
+			"value" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Release/CMakeFiles/pkgRedirects"
 		},
 		{
 			"name" : "CMAKE_GENERATOR",
@@ -667,7 +667,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "/home/alex/Programming/Qt Projects/cplayer2"
+			"value" : "/home/alex/Programming/Qt Projects/cplayer"
 		},
 		{
 			"name" : "CMAKE_INSTALL_BINDIR",
@@ -1179,7 +1179,7 @@
 				}
 			],
 			"type" : "FILEPATH",
-			"value" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/.qtcreator/cmake-helper/qtcreator-project.cmake"
+			"value" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Release/.qtcreator/cmake-helper/qtcreator-project.cmake"
 		},
 		{
 			"name" : "CMAKE_PROJECT_NAME",
@@ -1871,7 +1871,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/.qtcreator/cmake-helper"
+			"value" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Release/.qtcreator/cmake-helper"
 		},
 		{
 			"name" : "QT_ADDITIONAL_HOST_PACKAGES_PREFIX_PATH",
@@ -7907,7 +7907,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/SQLiteCpp"
+			"value" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Release/SQLiteCpp"
 		},
 		{
 			"name" : "SQLiteCpp_IS_TOP_LEVEL",
@@ -7931,7 +7931,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp"
+			"value" : "/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp"
 		},
 		{
 			"name" : "VLC_CFLAGS",
@@ -8547,7 +8547,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Release"
+			"value" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Release"
 		},
 		{
 			"name" : "cplayer_IS_TOP_LEVEL",
@@ -8571,7 +8571,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "/home/alex/Programming/Qt Projects/cplayer2"
+			"value" : "/home/alex/Programming/Qt Projects/cplayer"
 		},
 		{
 			"name" : "pkgcfg_lib_VLC_vlc",

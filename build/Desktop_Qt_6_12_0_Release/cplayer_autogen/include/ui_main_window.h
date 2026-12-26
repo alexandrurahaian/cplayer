@@ -212,6 +212,7 @@ public:
         sidebar_list = new QListView(centralwidget);
         sidebar_list->setObjectName("sidebar_list");
         sidebar_list->setGeometry(QRect(795, 0, 341, 191));
+        sidebar_list->setEditTriggers(QAbstractItemView::EditTrigger::NoEditTriggers);
         search_line_edit = new QLineEdit(centralwidget);
         search_line_edit->setObjectName("search_line_edit");
         search_line_edit->setGeometry(QRect(870, 200, 261, 23));
@@ -270,6 +271,11 @@ public:
         QFont font2;
         font2.setPointSize(25);
         prev_btn->setFont(font2);
+        prev_btn->setStyleSheet(QString::fromUtf8("border:none"));
+        QIcon icon1;
+        icon1.addFile(QString::fromUtf8(":/icons/Icons/previous.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        prev_btn->setIcon(icon1);
+        prev_btn->setIconSize(QSize(40, 40));
 
         horizontalLayout_2->addWidget(prev_btn);
 
@@ -277,6 +283,11 @@ public:
         stop_btn->setObjectName("stop_btn");
         stop_btn->setMaximumSize(QSize(40, 40));
         stop_btn->setFont(font2);
+        stop_btn->setStyleSheet(QString::fromUtf8("border:none"));
+        QIcon icon2;
+        icon2.addFile(QString::fromUtf8(":/icons/Icons/stop.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        stop_btn->setIcon(icon2);
+        stop_btn->setIconSize(QSize(40, 40));
 
         horizontalLayout_2->addWidget(stop_btn);
 
@@ -286,6 +297,11 @@ public:
         QFont font3;
         font3.setPointSize(35);
         pause_play_btn->setFont(font3);
+        pause_play_btn->setStyleSheet(QString::fromUtf8("border: none"));
+        QIcon icon3;
+        icon3.addFile(QString::fromUtf8(":/icons/Icons/play_pause.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        pause_play_btn->setIcon(icon3);
+        pause_play_btn->setIconSize(QSize(40, 40));
 
         horizontalLayout_2->addWidget(pause_play_btn);
 
@@ -293,6 +309,11 @@ public:
         skip_btn->setObjectName("skip_btn");
         skip_btn->setMaximumSize(QSize(40, 40));
         skip_btn->setFont(font2);
+        skip_btn->setStyleSheet(QString::fromUtf8("border:none"));
+        QIcon icon4;
+        icon4.addFile(QString::fromUtf8(":/icons/Icons/skip.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        skip_btn->setIcon(icon4);
+        skip_btn->setIconSize(QSize(40, 40));
 
         horizontalLayout_2->addWidget(skip_btn);
 
@@ -300,6 +321,11 @@ public:
         shuffle_btn->setObjectName("shuffle_btn");
         shuffle_btn->setMaximumSize(QSize(40, 40));
         shuffle_btn->setFont(font2);
+        shuffle_btn->setStyleSheet(QString::fromUtf8("border:none"));
+        QIcon icon5;
+        icon5.addFile(QString::fromUtf8(":/icons/Icons/shuffle.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        shuffle_btn->setIcon(icon5);
+        shuffle_btn->setIconSize(QSize(40, 40));
 
         horizontalLayout_2->addWidget(shuffle_btn);
 
@@ -307,6 +333,11 @@ public:
         repeat_btn->setObjectName("repeat_btn");
         repeat_btn->setMaximumSize(QSize(40, 40));
         repeat_btn->setFont(font2);
+        repeat_btn->setStyleSheet(QString::fromUtf8("border:none"));
+        QIcon icon6;
+        icon6.addFile(QString::fromUtf8(":/icons/Icons/repeat.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        repeat_btn->setIcon(icon6);
+        repeat_btn->setIconSize(QSize(40, 40));
 
         horizontalLayout_2->addWidget(repeat_btn);
 
@@ -351,9 +382,9 @@ public:
         mute_unmute_btn = new QPushButton(centralwidget);
         mute_unmute_btn->setObjectName("mute_unmute_btn");
         mute_unmute_btn->setGeometry(QRect(440, 250, 41, 23));
-        QIcon icon1;
-        icon1.addFile(QString::fromUtf8(":/icons/Icons/speaker_white.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        mute_unmute_btn->setIcon(icon1);
+        QIcon icon7;
+        icon7.addFile(QString::fromUtf8(":/icons/Icons/speaker_white.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        mute_unmute_btn->setIcon(icon7);
         MainWindow->setCentralWidget(centralwidget);
         menubar = new QMenuBar(MainWindow);
         menubar->setObjectName("menubar");
@@ -470,12 +501,27 @@ public:
         search_result_status->setText(QCoreApplication::translate("MainWindow", "TextLabel", nullptr));
         total_track_length->setText(QCoreApplication::translate("MainWindow", "99:59", nullptr));
         artist_box->setText(QCoreApplication::translate("MainWindow", "[ artist ]", nullptr));
-        prev_btn->setText(QCoreApplication::translate("MainWindow", "\342\217\252", nullptr));
-        stop_btn->setText(QCoreApplication::translate("MainWindow", "\342\217\271", nullptr));
-        pause_play_btn->setText(QCoreApplication::translate("MainWindow", "\342\217\257", nullptr));
-        skip_btn->setText(QCoreApplication::translate("MainWindow", "\342\217\251", nullptr));
-        shuffle_btn->setText(QCoreApplication::translate("MainWindow", "\360\237\224\200", nullptr));
-        repeat_btn->setText(QCoreApplication::translate("MainWindow", "\360\237\224\201", nullptr));
+        prev_btn->setText(QString());
+#if QT_CONFIG(shortcut)
+        prev_btn->setShortcut(QCoreApplication::translate("MainWindow", "Left", nullptr));
+#endif // QT_CONFIG(shortcut)
+        stop_btn->setText(QString());
+        pause_play_btn->setText(QString());
+#if QT_CONFIG(shortcut)
+        pause_play_btn->setShortcut(QCoreApplication::translate("MainWindow", "Space", nullptr));
+#endif // QT_CONFIG(shortcut)
+        skip_btn->setText(QString());
+#if QT_CONFIG(shortcut)
+        skip_btn->setShortcut(QCoreApplication::translate("MainWindow", "Right", nullptr));
+#endif // QT_CONFIG(shortcut)
+        shuffle_btn->setText(QString());
+#if QT_CONFIG(shortcut)
+        shuffle_btn->setShortcut(QCoreApplication::translate("MainWindow", "S", nullptr));
+#endif // QT_CONFIG(shortcut)
+        repeat_btn->setText(QString());
+#if QT_CONFIG(shortcut)
+        repeat_btn->setShortcut(QCoreApplication::translate("MainWindow", "R", nullptr));
+#endif // QT_CONFIG(shortcut)
         current_track_pos->setText(QCoreApplication::translate("MainWindow", "00:00", nullptr));
         player_status_display->setText(QString());
         title_box->setText(QString());

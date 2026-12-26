@@ -92,16 +92,16 @@
 			[
 				{
 					"backtrace" : 6,
-					"path" : "/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/include"
+					"path" : "/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/include"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/sqlite3"
+					"path" : "/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/sqlite3"
 				},
 				{
 					"backtrace" : 0,
 					"isSystem" : true,
-					"path" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/SQLiteCpp/SQLiteCpp_autogen/include"
+					"path" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Release/SQLiteCpp/SQLiteCpp_autogen/include"
 				}
 			],
 			"language" : "CXX",

@@ -1,5 +1,5 @@
 SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.o: \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/sqlite3/sqlite3.c \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/sqlite3/sqlite3.c \
  /usr/include/stdc-predef.h \
  /usr/lib/gcc/x86_64-linux-gnu/14/include/stdarg.h \
  /usr/lib/gcc/x86_64-linux-gnu/14/include/stdint.h /usr/include/stdint.h \

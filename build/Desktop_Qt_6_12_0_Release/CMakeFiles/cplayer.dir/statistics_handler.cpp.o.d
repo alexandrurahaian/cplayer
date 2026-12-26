@@ -1,7 +1,7 @@
 CMakeFiles/cplayer.dir/statistics_handler.cpp.o: \
- /home/alex/Programming/Qt\ Projects/cplayer2/statistics_handler.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/statistics_handler.cpp \
  /usr/include/stdc-predef.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/statistics_handler.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/statistics_handler.hpp \
  /usr/include/c++/14/string /usr/include/c++/14/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/14/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/14/bits/os_defines.h \
@@ -130,13 +130,13 @@ CMakeFiles/cplayer.dir/statistics_handler.cpp.o: \
  /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
  /usr/include/c++/14/bits/parse_numbers.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/database_handler.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/database_handler.hpp \
  /usr/include/c++/14/vector /usr/include/c++/14/bits/stl_uninitialized.h \
  /usr/include/c++/14/bits/stl_vector.h \
  /usr/include/c++/14/bits/stl_bvector.h \
  /usr/include/c++/14/bits/vector.tcc \
- /home/alex/Programming/Qt\ Projects/cplayer2/track.hpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/playlist.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/track.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/playlist.hpp \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QDebug \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qdebug.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qcompare.h \

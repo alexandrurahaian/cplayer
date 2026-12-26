@@ -1,7 +1,7 @@
 CMakeFiles/cplayer.dir/utility.cpp.o: \
- /home/alex/Programming/Qt\ Projects/cplayer2/utility.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/utility.cpp \
  /usr/include/stdc-predef.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/utility.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/utility.hpp \
  /usr/include/c++/14/string /usr/include/c++/14/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/14/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/14/bits/os_defines.h \
@@ -123,7 +123,7 @@ CMakeFiles/cplayer.dir/utility.cpp.o: \
  /usr/include/c++/14/bits/stl_vector.h \
  /usr/include/c++/14/bits/stl_bvector.h \
  /usr/include/c++/14/bits/vector.tcc \
- /home/alex/Programming/Qt\ Projects/cplayer2/track.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/track.hpp \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QDebug \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qdebug.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qcompare.h \

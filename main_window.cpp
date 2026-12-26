@@ -44,6 +44,7 @@ static bool repeat_all = true;
 static bool shuffled = false;
 static bool added_play_for_playlist = false;
 static bool muted = false;
+static bool opened_outside_playlist = false;
 
 static bool user_wants_paused = false;
 static bool incremented_current = false;
@@ -120,6 +121,12 @@ void MainWindow::stop_title_updating()
 void MainWindow::increment_play()
 {
     if (current_track == nullptr) return;
+    if (opened_outside_playlist)
+    {
+        ui->media_plays->setText("- plays");
+        return;
+    }
+
     bool found = false;
 
     const track_data& data = current_track->get_track_data();
@@ -180,6 +187,7 @@ void MainWindow::load_playlist(std::unique_ptr<playlist> playlist_to_load)
 
     loaded_tracks = loaded_playlist->get_tracks();
     added_play_for_playlist = false;
+    opened_outside_playlist = false;
 
     for (const track& _track : loaded_tracks)
     {
@@ -504,8 +512,8 @@ void MainWindow::closeEvent(QCloseEvent *event)
         stat_handler->stop_tracking();
     }
 
-    if (!loaded_tracks.empty()) update_tracks(loaded_tracks);
-    if (loaded_playlist) update_playlist(loaded_playlist->p_name(), *loaded_playlist);
+    if (!opened_outside_playlist && !loaded_tracks.empty()) update_tracks(loaded_tracks);
+    if (!opened_outside_playlist && loaded_playlist) update_playlist(loaded_playlist->p_name(), *loaded_playlist);
 
     event->accept();
 }
@@ -919,34 +927,8 @@ void MainWindow::on_open_folder_triggered()
     dialog.setOption(QFileDialog::ShowDirsOnly, true);
 
     if (!dialog.exec()) return;
-    if (loaded_playlist)
-    {
-        bool suc = update_playlist(loaded_playlist->p_name(), *loaded_playlist);
-        if (!suc)
-        {
-            QMessageBox box(this);
-            box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
-            box.setInformativeText("Could not save the current playlist! If you continue, playlist play count will not be saved! Continue?");
-            box.setText("Failed to save playlist!");
-            box.setIcon(QMessageBox::Critical);
-            if (box.exec() != QMessageBox::Ok) return;
-        }
-        if (!loaded_tracks.empty())
-        {
-            bool suc2 = update_tracks(loaded_tracks);
-            if (!suc2)
-            {
-                QMessageBox box(this);
-                box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
-                box.setIcon(QMessageBox::Critical);
-                box.setInformativeText("Could not save tracks! If you continue, tracks play count will not be saved! Continue?");
-                box.setText("Could not save tracks!");
-                if (box.exec() != QMessageBox::Ok) return;
-            }
-        }
-
-        loaded_playlist.reset();
-    }
+    if (!on_clear_opened_mbtn_triggered())
+        return;
 
     QStringList selectedDirs = dialog.selectedFiles();
 
@@ -960,6 +942,7 @@ void MainWindow::on_open_folder_triggered()
     int index = 0;
     loaded_tracks.clear();
     incremented_current = false;
+    opened_outside_playlist = true;
     current_track = nullptr;
     ui->media_plays->setText("0 plays");
     for (const QFileInfo &fileInfo : fileList) {
@@ -990,41 +973,15 @@ void MainWindow::on_open_files_triggered()
     dialog.setFileMode(QFileDialog::ExistingFiles);
     dialog.setAcceptMode(QFileDialog::AcceptOpen);
     if (!dialog.exec()) return;
-
-    if (loaded_playlist)
-    {
-        bool suc = update_playlist(loaded_playlist->p_name(), *loaded_playlist);
-        if (!suc)
-        {
-            QMessageBox box(this);
-            box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
-            box.setInformativeText("Could not save the current playlist! If you continue, playlist play count will not be saved! Continue?");
-            box.setText("Failed to save playlist!");
-            box.setIcon(QMessageBox::Critical);
-            if (box.exec() != QMessageBox::Ok) return;
-        }
-        if (!loaded_tracks.empty())
-        {
-            bool suc2 = update_tracks(loaded_tracks);
-            if (!suc2)
-            {
-                QMessageBox box(this);
-                box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
-                box.setIcon(QMessageBox::Critical);
-                box.setInformativeText("Could not save tracks! If you continue, tracks play count will not be saved! Continue?");
-                box.setText("Could not save tracks!");
-                if (box.exec() != QMessageBox::Ok) return;
-            }
-        }
-
-        loaded_playlist.reset();
-    }
+    if (!on_clear_opened_mbtn_triggered())
+        return;
 
     QStringList selected_files = dialog.selectedFiles();
     if (selected_files.empty()) return;
     sidebar_model->clear();
     loaded_tracks.clear();
     current_track = nullptr;
+    opened_outside_playlist = true;
     ui->media_plays->setText("0 plays");
     incremented_current = false;
     int index = 0;
@@ -1122,6 +1079,7 @@ void MainWindow::reset_for_db_change()
 {
     loaded_playlist.reset();
 
+    on_clear_opened_mbtn_triggered();
     stop_seekbar_updating();
     stop_title_updating();
     if (vlc_p) vlc_p->stop();
@@ -1133,6 +1091,7 @@ void MainWindow::reset_for_db_change()
     current_track = nullptr;
     added_play_for_playlist = false;
     incremented_current = false;
+    opened_outside_playlist = false;
 
     ui->sidebar_list->clearSelection();
     ui->title_box->clear();
@@ -1222,10 +1181,8 @@ void MainWindow::on_prev_btn_clicked()
             {
                 vlc_p->play();
                 increment_play();
-                ui->media_plays->setText(QString::number(iterated_track.get_track_data().track_plays + 1) + " plays");
                 if (stat_handler) stat_handler->begin_tracking_listening_time();
             }
-            ui->media_plays->setText(QString::number(iterated_track.get_track_data().track_plays) + " plays");
             return;
         }
     }
@@ -1456,7 +1413,6 @@ void MainWindow::on_sidebar_list_clicked(const QModelIndex &index)
             vlc_p->load(data.song_path);
             if (!user_wants_paused)
             {
-                ui->media_plays->setText(QString::number(data.track_plays + 1) + " plays");
                 vlc_p->play();
                 increment_play();
                 start_seekbar_updating();
@@ -1475,6 +1431,7 @@ void MainWindow::on_sidebar_list_clicked(const QModelIndex &index)
         }
         _index++;
     }
+
 }
 
 void MainWindow::on_title_box_textChanged(const QString &arg1)

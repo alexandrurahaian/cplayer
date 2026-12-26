@@ -1,7 +1,7 @@
 CMakeFiles/cplayer.dir/backup_handler.cpp.o: \
- /home/alex/Programming/Qt\ Projects/cplayer2/backup_handler.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/backup_handler.cpp \
  /usr/include/stdc-predef.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/backup_handler.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/backup_handler.h \
  /usr/include/c++/14/string_view /usr/include/c++/14/bits/version.h \
  /usr/include/x86_64-linux-gnu/c++/14/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/14/bits/os_defines.h \
@@ -55,7 +55,7 @@ CMakeFiles/cplayer.dir/backup_handler.cpp.o: \
  /usr/include/c++/14/bits/ostream_insert.h \
  /usr/include/c++/14/bits/cxxabi_forced.h \
  /usr/include/c++/14/bits/string_view.tcc \
- /home/alex/Programming/Qt\ Projects/cplayer2/database_handler.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/database_handler.hpp \
  /usr/include/c++/14/vector /usr/include/c++/14/bits/allocator.h \
  /usr/include/x86_64-linux-gnu/c++/14/bits/c++allocator.h \
  /usr/include/c++/14/bits/new_allocator.h /usr/include/c++/14/new \
@@ -121,9 +121,9 @@ CMakeFiles/cplayer.dir/backup_handler.cpp.o: \
  /usr/include/x86_64-linux-gnu/bits/types/error_t.h \
  /usr/include/c++/14/bits/charconv.h \
  /usr/include/c++/14/bits/basic_string.tcc \
- /home/alex/Programming/Qt\ Projects/cplayer2/playlist.hpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/track.hpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/statistics_handler.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/playlist.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/track.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/statistics_handler.hpp \
  /usr/include/c++/14/chrono /usr/include/c++/14/bits/chrono.h \
  /usr/include/c++/14/ratio /usr/include/c++/14/cstdint \
  /usr/lib/gcc/x86_64-linux-gnu/14/include/stdint.h /usr/include/stdint.h \

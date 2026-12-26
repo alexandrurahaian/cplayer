@@ -1,7 +1,7 @@
 CMakeFiles/cplayer.dir/vlc_handler.cpp.o: \
- /home/alex/Programming/Qt\ Projects/cplayer2/vlc_handler.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/vlc_handler.cpp \
  /usr/include/stdc-predef.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/vlc_handler.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/vlc_handler.hpp \
  /usr/include/c++/14/string /usr/include/c++/14/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/14/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/14/bits/os_defines.h \

@@ -1,7 +1,7 @@
 CMakeFiles/cplayer.dir/preferences_window.cpp.o: \
- /home/alex/Programming/Qt\ Projects/cplayer2/preferences_window.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/preferences_window.cpp \
  /usr/include/stdc-predef.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/preferences_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/preferences_window.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QWidget \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qwidget.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
@@ -401,7 +401,7 @@ CMakeFiles/cplayer.dir/preferences_window.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qsizepolicy.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qcursor.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qbitmap.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/include/ui_preferences_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/include/ui_preferences_window.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QVariant \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/QIcon \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QApplication \
@@ -448,7 +448,7 @@ CMakeFiles/cplayer.dir/preferences_window.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qregularexpression.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QVBoxLayout \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QWidget \
- /home/alex/Programming/Qt\ Projects/cplayer2/database_handler.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/database_handler.hpp \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QMessageBox \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qmessagebox.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qdialog.h \
@@ -488,7 +488,7 @@ CMakeFiles/cplayer.dir/preferences_window.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qsettings.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QStandardPaths \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qstandardpaths.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/backup_handler.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/playlist.hpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/track.hpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/statistics_handler.hpp
+ /home/alex/Programming/Qt\ Projects/cplayer/backup_handler.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/playlist.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/track.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/statistics_handler.hpp

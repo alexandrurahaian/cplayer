@@ -1,10 +1,10 @@
 SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Column.cpp.o: \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/src/Column.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/src/Column.cpp \
  /usr/include/stdc-predef.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Column.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/SQLiteCppExport.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Statement.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Exception.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Column.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/SQLiteCppExport.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Statement.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Exception.h \
  /usr/include/c++/14/stdexcept /usr/include/c++/14/exception \
  /usr/include/x86_64-linux-gnu/c++/14/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/14/bits/os_defines.h \
@@ -126,7 +126,7 @@ SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Column.cpp.o: \
  /usr/include/c++/14/bits/memory_resource.h /usr/include/c++/14/cstddef \
  /usr/include/c++/14/bits/uses_allocator.h \
  /usr/include/c++/14/bits/uses_allocator_args.h /usr/include/c++/14/tuple \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Utils.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Utils.h \
  /usr/include/c++/14/cstdint \
  /usr/lib/gcc/x86_64-linux-gnu/14/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
@@ -183,7 +183,7 @@ SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Column.cpp.o: \
  /usr/include/c++/14/backward/auto_ptr.h \
  /usr/include/c++/14/pstl/glue_memory_defs.h \
  /usr/include/c++/14/pstl/execution_defs.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/sqlite3/sqlite3.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/sqlite3/sqlite3.h \
  /usr/include/c++/14/iostream /usr/include/c++/14/ostream \
  /usr/include/c++/14/ios /usr/include/c++/14/bits/basic_ios.h \
  /usr/include/c++/14/bits/locale_facets.h /usr/include/c++/14/cwctype \

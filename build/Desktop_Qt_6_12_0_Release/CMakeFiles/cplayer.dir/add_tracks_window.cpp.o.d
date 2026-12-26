@@ -1,7 +1,7 @@
 CMakeFiles/cplayer.dir/add_tracks_window.cpp.o: \
- /home/alex/Programming/Qt\ Projects/cplayer2/add_tracks_window.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/add_tracks_window.cpp \
  /usr/include/stdc-predef.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/add_tracks_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/add_tracks_window.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QWidget \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qwidget.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
@@ -404,8 +404,9 @@ CMakeFiles/cplayer.dir/add_tracks_window.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/QStandardItemModel \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qstandarditemmodel.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qabstractitemmodel.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/database_handler.hpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/include/ui_add_tracks_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/track.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/database_handler.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/include/ui_add_tracks_window.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QVariant \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/QIcon \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QApplication \
@@ -489,7 +490,7 @@ CMakeFiles/cplayer.dir/add_tracks_window.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qfileinfo.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtimezone.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qdialog.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/main_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/main_window.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QMainWindow \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qmainwindow.h \
  /usr/include/c++/14/thread /usr/include/c++/14/bits/std_thread.h \
@@ -510,7 +511,10 @@ CMakeFiles/cplayer.dir/add_tracks_window.cpp.o: \
  /usr/include/vlc/libvlc_media_discoverer.h \
  /usr/include/vlc/libvlc_events.h /usr/include/vlc/libvlc_dialog.h \
  /usr/include/vlc/libvlc_vlm.h /usr/include/vlc/deprecated.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/track.hpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/backup_handler.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/playlist.hpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/statistics_handler.hpp
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QTimer \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtimer.h \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QPointer \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qpointer.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/backup_handler.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/playlist.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/statistics_handler.hpp
