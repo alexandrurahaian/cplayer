@@ -53,10 +53,10 @@ RM = /home/alex/Qt/Tools/CMake/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = "/home/alex/Programming/Qt Projects/cplayer2"
+CMAKE_SOURCE_DIR = "/home/alex/Programming/Qt Projects/cplayer"
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug"
+CMAKE_BINARY_DIR = "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug"
 
 # Include any dependencies generated for this target.
 include SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/depend.make
@@ -72,30 +72,30 @@ include SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/flags.make
 SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.o: SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/flags.make
 SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.o: SQLiteCpp/sqlite3/sqlite3_autogen/mocs_compilation.cpp
 SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.o: SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.o"
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3" && /bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.o -MF CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.o.d -o CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/sqlite3_autogen/mocs_compilation.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.o"
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3" && /bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.o -MF CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.o.d -o CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/sqlite3_autogen/mocs_compilation.cpp"
 
 SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.i"
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3" && /bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/sqlite3_autogen/mocs_compilation.cpp" > CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.i
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3" && /bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/sqlite3_autogen/mocs_compilation.cpp" > CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.i
 
 SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.s"
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3" && /bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/sqlite3_autogen/mocs_compilation.cpp" -o CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.s
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3" && /bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/sqlite3_autogen/mocs_compilation.cpp" -o CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.s
 
 SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.o: SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/flags.make
-SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.o: /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/sqlite3/sqlite3.c
+SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.o: /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/sqlite3/sqlite3.c
 SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.o: SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Building C object SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.o"
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3" && /bin/gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.o -MF CMakeFiles/sqlite3.dir/sqlite3.c.o.d -o CMakeFiles/sqlite3.dir/sqlite3.c.o -c "/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/sqlite3/sqlite3.c"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Building C object SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.o"
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3" && /bin/gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.o -MF CMakeFiles/sqlite3.dir/sqlite3.c.o.d -o CMakeFiles/sqlite3.dir/sqlite3.c.o -c "/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/sqlite3/sqlite3.c"
 
 SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/sqlite3.dir/sqlite3.c.i"
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3" && /bin/gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/sqlite3/sqlite3.c" > CMakeFiles/sqlite3.dir/sqlite3.c.i
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3" && /bin/gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/sqlite3/sqlite3.c" > CMakeFiles/sqlite3.dir/sqlite3.c.i
 
 SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/sqlite3.dir/sqlite3.c.s"
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3" && /bin/gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/sqlite3/sqlite3.c" -o CMakeFiles/sqlite3.dir/sqlite3.c.s
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3" && /bin/gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/sqlite3/sqlite3.c" -o CMakeFiles/sqlite3.dir/sqlite3.c.s
 
 # Object files for target sqlite3
 sqlite3_OBJECTS = \
@@ -109,19 +109,19 @@ SQLiteCpp/sqlite3/libsqlite3.a: SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3
 SQLiteCpp/sqlite3/libsqlite3.a: SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.o
 SQLiteCpp/sqlite3/libsqlite3.a: SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/build.make
 SQLiteCpp/sqlite3/libsqlite3.a: SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX static library libsqlite3.a"
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3" && $(CMAKE_COMMAND) -P CMakeFiles/sqlite3.dir/cmake_clean_target.cmake
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3" && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/sqlite3.dir/link.txt --verbose=$(VERBOSE)
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX static library libsqlite3.a"
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3" && $(CMAKE_COMMAND) -P CMakeFiles/sqlite3.dir/cmake_clean_target.cmake
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3" && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/sqlite3.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
 SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/build: SQLiteCpp/sqlite3/libsqlite3.a
 .PHONY : SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/build
 
 SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/clean:
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3" && $(CMAKE_COMMAND) -P CMakeFiles/sqlite3.dir/cmake_clean.cmake
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3" && $(CMAKE_COMMAND) -P CMakeFiles/sqlite3.dir/cmake_clean.cmake
 .PHONY : SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/clean
 
 SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/depend:
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" "/home/alex/Programming/Qt Projects/cplayer2" "/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/sqlite3" "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3" "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/DependInfo.cmake" "--color=$(COLOR)"
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" "/home/alex/Programming/Qt Projects/cplayer" "/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/sqlite3" "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3" "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/DependInfo.cmake" "--color=$(COLOR)"
 .PHONY : SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/depend
 

@@ -1,0 +1,181 @@
+{
+	"AUTOGEN_COMMAND_LINE_LENGTH_MAX" : 32000,
+	"BUILD_DIR" : "Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Release/SQLiteCpp/SQLiteCpp_autogen",
+	"CMAKE_BINARY_DIR" : "Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Release",
+	"CMAKE_CURRENT_BINARY_DIR" : "Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Release/SQLiteCpp",
+	"CMAKE_CURRENT_SOURCE_DIR" : "Z:/cplayer/SQLiteCpp",
+	"CMAKE_EXECUTABLE" : "C:/Qt/Tools/CMake_64/bin/cmake.exe",
+	"CMAKE_LIST_FILES" : 
+	[
+		"Z:/cplayer/SQLiteCpp/CMakeLists.txt",
+		"Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Release/.qtcreator/cmake-helper/qtcreator-project.cmake",
+		"Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Release/.qtcreator/cmake-helper/package-manager.cmake",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/GNUInstallDirs.cmake",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakePackageConfigHelpers.cmake",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/WriteBasicConfigVersionFile.cmake",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/BasicConfigVersion-AnyNewerVersion.cmake.in",
+		"Z:/cplayer/SQLiteCpp/cmake/SQLiteCppConfig.cmake.in",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindPython.cmake",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindPython/Support.cmake",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindPackageHandleStandardArgs.cmake",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindPackageMessage.cmake",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindPython/Support.cmake",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindPackageHandleStandardArgs.cmake",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindPackageMessage.cmake",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindPython.cmake",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindPython/Support.cmake",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindPackageHandleStandardArgs.cmake",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindPackageMessage.cmake",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindPython/Support.cmake",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindPackageHandleStandardArgs.cmake",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindPackageMessage.cmake"
+	],
+	"CMAKE_SOURCE_DIR" : "Z:/cplayer",
+	"CROSS_CONFIG" : false,
+	"DEP_FILE" : "Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Release/SQLiteCpp/SQLiteCpp_autogen/deps",
+	"DEP_FILE_RULE_NAME" : "SQLiteCpp_autogen/timestamp",
+	"HEADERS" : 
+	[
+		[
+			"Z:/cplayer/SQLiteCpp/cmake/SQLiteCppConfig.cmake.in",
+			"MU",
+			"C3AU2SSDEK/moc_SQLiteCppConfig.cmake.cpp",
+			null
+		],
+		[
+			"Z:/cplayer/SQLiteCpp/include/SQLiteCpp/Assertion.h",
+			"MU",
+			"T6ZYMMZZT5/moc_Assertion.cpp",
+			null
+		],
+		[
+			"Z:/cplayer/SQLiteCpp/include/SQLiteCpp/Backup.h",
+			"MU",
+			"T6ZYMMZZT5/moc_Backup.cpp",
+			null
+		],
+		[
+			"Z:/cplayer/SQLiteCpp/include/SQLiteCpp/Column.h",
+			"MU",
+			"T6ZYMMZZT5/moc_Column.cpp",
+			null
+		],
+		[
+			"Z:/cplayer/SQLiteCpp/include/SQLiteCpp/Database.h",
+			"MU",
+			"T6ZYMMZZT5/moc_Database.cpp",
+			null
+		],
+		[
+			"Z:/cplayer/SQLiteCpp/include/SQLiteCpp/Exception.h",
+			"MU",
+			"T6ZYMMZZT5/moc_Exception.cpp",
+			null
+		],
+		[
+			"Z:/cplayer/SQLiteCpp/include/SQLiteCpp/ExecuteMany.h",
+			"MU",
+			"T6ZYMMZZT5/moc_ExecuteMany.cpp",
+			null
+		],
+		[
+			"Z:/cplayer/SQLiteCpp/include/SQLiteCpp/SQLiteCpp.h",
+			"MU",
+			"T6ZYMMZZT5/moc_SQLiteCpp.cpp",
+			null
+		],
+		[
+			"Z:/cplayer/SQLiteCpp/include/SQLiteCpp/Savepoint.h",
+			"MU",
+			"T6ZYMMZZT5/moc_Savepoint.cpp",
+			null
+		],
+		[
+			"Z:/cplayer/SQLiteCpp/include/SQLiteCpp/Statement.h",
+			"MU",
+			"T6ZYMMZZT5/moc_Statement.cpp",
+			null
+		],
+		[
+			"Z:/cplayer/SQLiteCpp/include/SQLiteCpp/Transaction.h",
+			"MU",
+			"T6ZYMMZZT5/moc_Transaction.cpp",
+			null
+		],
+		[
+			"Z:/cplayer/SQLiteCpp/include/SQLiteCpp/VariadicBind.h",
+			"MU",
+			"T6ZYMMZZT5/moc_VariadicBind.cpp",
+			null
+		]
+	],
+	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
+	"INCLUDE_DIR" : "Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Release/SQLiteCpp/SQLiteCpp_autogen/include",
+	"MOC_COMPILATION_FILE" : "Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Release/SQLiteCpp/SQLiteCpp_autogen/mocs_compilation.cpp",
+	"MOC_DEFINITIONS" : [ "SQLITE_ENABLE_COLUMN_METADATA" ],
+	"MOC_DEPEND_FILTERS" : 
+	[
+		[
+			"Q_PLUGIN_METADATA",
+			"[\n][ \t]*Q_PLUGIN_METADATA[ \t]*\\([^\\)]*FILE[ \t]*\"([^\"]+)\""
+		]
+	],
+	"MOC_INCLUDES" : 
+	[
+		"Z:/cplayer/SQLiteCpp/include",
+		"Z:/cplayer/SQLiteCpp/sqlite3",
+		"C:/Qt/Tools/mingw1510_64/lib/gcc/x86_64-w64-mingw32/15.1.0/include/c++",
+		"C:/Qt/Tools/mingw1510_64/lib/gcc/x86_64-w64-mingw32/15.1.0/include/c++/x86_64-w64-mingw32",
+		"C:/Qt/Tools/mingw1510_64/lib/gcc/x86_64-w64-mingw32/15.1.0/include/c++/backward",
+		"C:/Qt/Tools/mingw1510_64/lib/gcc/x86_64-w64-mingw32/15.1.0/include",
+		"C:/Qt/Tools/mingw1510_64/lib/gcc/x86_64-w64-mingw32/15.1.0/include-fixed",
+		"C:/Qt/Tools/mingw1510_64/x86_64-w64-mingw32/include"
+	],
+	"MOC_MACRO_NAMES" : 
+	[
+		"Q_OBJECT",
+		"Q_GADGET",
+		"Q_NAMESPACE",
+		"Q_NAMESPACE_EXPORT",
+		"Q_GADGET_EXPORT",
+		"Q_ENUM_NS"
+	],
+	"MOC_OPTIONS" : [],
+	"MOC_PATH_PREFIX" : false,
+	"MOC_PREDEFS_CMD" : 
+	[
+		"C:/Qt/Tools/mingw1510_64/bin/g++.exe",
+		"-std=gnu++17",
+		"-dM",
+		"-E",
+		"-c",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeCXXCompilerABI.cpp"
+	],
+	"MOC_PREDEFS_FILE" : "Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Release/SQLiteCpp/SQLiteCpp_autogen/moc_predefs.h",
+	"MOC_RELAXED_MODE" : false,
+	"MOC_SKIP" : [],
+	"MULTI_CONFIG" : false,
+	"PARALLEL" : 1,
+	"PARSE_CACHE_FILE" : "Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Release/SQLiteCpp/CMakeFiles/SQLiteCpp_autogen.dir/ParseCache.txt",
+	"QT_MOC_EXECUTABLE" : "C:/Qt/6.12.1/mingw_64/bin/moc.exe",
+	"QT_UIC_EXECUTABLE" : "C:/Qt/6.12.1/mingw_64/bin/uic.exe",
+	"QT_VERSION_MAJOR" : 6,
+	"QT_VERSION_MINOR" : 12,
+	"SETTINGS_FILE" : "Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Release/SQLiteCpp/CMakeFiles/SQLiteCpp_autogen.dir/AutogenUsed.txt",
+	"SOURCES" : 
+	[
+		[ "Z:/cplayer/SQLiteCpp/src/Backup.cpp", "MU", null ],
+		[ "Z:/cplayer/SQLiteCpp/src/Column.cpp", "MU", null ],
+		[ "Z:/cplayer/SQLiteCpp/src/Database.cpp", "MU", null ],
+		[ "Z:/cplayer/SQLiteCpp/src/Exception.cpp", "MU", null ],
+		[ "Z:/cplayer/SQLiteCpp/src/Savepoint.cpp", "MU", null ],
+		[ "Z:/cplayer/SQLiteCpp/src/Statement.cpp", "MU", null ],
+		[ "Z:/cplayer/SQLiteCpp/src/Transaction.cpp", "MU", null ]
+	],
+	"UIC_OPTIONS" : [],
+	"UIC_SEARCH_PATHS" : [],
+	"UIC_SKIP" : [],
+	"UIC_UI_FILES" : [],
+	"USE_BETTER_GRAPH" : true,
+	"VERBOSITY" : 0
+}

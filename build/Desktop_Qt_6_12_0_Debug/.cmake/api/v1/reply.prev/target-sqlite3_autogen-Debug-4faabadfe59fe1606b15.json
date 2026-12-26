@@ -1,0 +1,71 @@
+{
+	"backtrace" : 0,
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : 
+		[
+			"SQLiteCpp/sqlite3/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			}
+		]
+	},
+	"dependencies" : 
+	[
+		{
+			"id" : "sqlite3_autogen_timestamp_deps::@7bb24b3eac3ba40d74cd"
+		}
+	],
+	"id" : "sqlite3_autogen::@7bb24b3eac3ba40d74cd",
+	"isGeneratorProvided" : true,
+	"name" : "sqlite3_autogen",
+	"paths" : 
+	{
+		"build" : "SQLiteCpp/sqlite3",
+		"source" : "SQLiteCpp/sqlite3"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "",
+			"sourceIndexes" : 
+			[
+				0
+			]
+		},
+		{
+			"name" : "CMake Rules",
+			"sourceIndexes" : 
+			[
+				1,
+				2
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen.rule",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/sqlite3_autogen/timestamp.rule",
+			"sourceGroupIndex" : 1
+		}
+	],
+	"type" : "UTILITY"
+}

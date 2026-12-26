@@ -54,10 +54,11 @@ static int selected_volume = 15;
 static float selected_playback_speed = 1.0;
 
 static std::vector<track> loaded_tracks, original_loaded_tracks;
-static playlist* loaded_playlist;
+static std::unique_ptr<playlist> loaded_playlist;
 static track *current_track = nullptr;
 static saved_settings settings;
 static statistics_handler *stat_handler = nullptr;
+QStandardItem* active_bold_item = nullptr;
 
 QSortFilterProxyModel *sidebar_proxy;
 
@@ -169,15 +170,21 @@ void MainWindow::update_selected_sidebar_list_item(int index, bool all_off)
     }
 }
 
-void MainWindow::load_playlist(playlist playlist_to_load)
+void MainWindow::load_playlist(std::unique_ptr<playlist> playlist_to_load)
 {
-    loaded_playlist = &playlist_to_load;
+    bool r = on_clear_opened_mbtn_triggered();
+    if (!r) return;
+    loaded_playlist = std::move(playlist_to_load);
+    if (!loaded_playlist)
+        return;
+
     loaded_tracks = loaded_playlist->get_tracks();
     added_play_for_playlist = false;
+
     for (const track& _track : loaded_tracks)
     {
         const track_data& data = _track.get_track_data();
-        QStandardItem *item = new QStandardItem(QString::fromStdString(data.title));
+        QStandardItem* item = new QStandardItem(QString::fromStdString(data.title));
         item->setData(QString::fromStdString(data.song_path), Qt::UserRole);
         sidebar_model->appendRow(item);
     }
@@ -794,8 +801,8 @@ void MainWindow::on_edit_preferences_triggered()
     phw->setAttribute(Qt::WA_DeleteOnClose);
     phw->setWindowModality(Qt::ApplicationModal);
     save_settings(settings);
-
-    connect(phw, &QObject::destroyed, this, [this]()
+    std::string current_db_path = get_db_path();
+    connect(phw, &QObject::destroyed, this, [this, current_db_path]()
     {
         bool old_s_setting = settings.sidebar_minimized;
         settings = get_settings();
@@ -818,6 +825,8 @@ void MainWindow::on_edit_preferences_triggered()
             delete stat_handler;
             stat_handler = nullptr;
         }
+        std::string new_db_path = get_db_path();
+        if (current_db_path != new_db_path) reset_for_db_change();
     });
     phw->show();
 }
@@ -825,13 +834,19 @@ void MainWindow::on_edit_preferences_triggered()
 void MainWindow::on_view_playlists_mbtn_triggered()
 {
     playlist_select_window dialog(this);
-    if (dialog.playlist_exists() && dialog.exec() == QDialog::Accepted)
+    if (!dialog.playlist_exists())
     {
-        load_playlist(std::move(dialog.selected_playlist));
+        QMessageBox::warning(
+            this,
+            "No playlists!",
+            "No playlists found! Please create a playlist first before attempting to view them!"
+            );
+        return;
     }
-    else if (!dialog.playlist_exists())
+
+    if (dialog.exec() == QDialog::Accepted)
     {
-        QMessageBox::warning(this, "No playlists!", "No playlists found! Please create a playlist first before attempting to view them!");
+        load_playlist(std::make_unique<playlist>(std::move(dialog.selected_playlist)));
     }
 }
 
@@ -930,8 +945,7 @@ void MainWindow::on_open_folder_triggered()
             }
         }
 
-        delete loaded_playlist;
-        loaded_playlist = nullptr;
+        loaded_playlist.reset();
     }
 
     QStringList selectedDirs = dialog.selectedFiles();
@@ -1003,8 +1017,7 @@ void MainWindow::on_open_files_triggered()
             }
         }
 
-        delete loaded_playlist;
-        loaded_playlist = nullptr;
+        loaded_playlist.reset();
     }
 
     QStringList selected_files = dialog.selectedFiles();
@@ -1054,11 +1067,11 @@ void MainWindow::on_quit_mbtn_triggered()
     this->close();
 }
 
-void MainWindow::on_clear_opened_mbtn_triggered()
+bool MainWindow::on_clear_opened_mbtn_triggered()
 {
     if (loaded_playlist)
     {
-        bool suc = update_playlist(loaded_playlist->p_name(), *loaded_playlist);
+        const bool suc = update_playlist(loaded_playlist->p_name(), *loaded_playlist);
         if (!suc)
         {
             QMessageBox box(this);
@@ -1066,11 +1079,11 @@ void MainWindow::on_clear_opened_mbtn_triggered()
             box.setInformativeText("Could not save the current playlist! If you continue, playlist play count will not be saved! Continue?");
             box.setText("Failed to save playlist!");
             box.setIcon(QMessageBox::Critical);
-            if (box.exec() != QMessageBox::Ok) return;
+            if (box.exec() != QMessageBox::Ok) return false;
         }
         if (!loaded_tracks.empty())
         {
-            bool suc2 = update_tracks(loaded_tracks);
+            const bool suc2 = update_tracks(loaded_tracks);
             if (!suc2)
             {
                 QMessageBox box(this);
@@ -1078,19 +1091,55 @@ void MainWindow::on_clear_opened_mbtn_triggered()
                 box.setIcon(QMessageBox::Critical);
                 box.setInformativeText("Could not save tracks! If you continue, tracks play count will not be saved! Continue?");
                 box.setText("Could not save tracks!");
-                if (box.exec() != QMessageBox::Ok) return;
+                if (box.exec() != QMessageBox::Ok) return false;
             }
         }
 
-        delete loaded_playlist;
-        loaded_playlist = nullptr;
+        loaded_playlist.reset();
     }
+
+    stop_seekbar_updating();
+    stop_title_updating();
+    if (vlc_p) vlc_p->stop();
 
     sidebar_model->clear();
     loaded_tracks.clear();
+    original_loaded_tracks.clear();
+    active_bold_item = nullptr;
     current_track = nullptr;
-    ui->media_plays->setText("0 plays");
     incremented_current = false;
+
+    ui->sidebar_list->clearSelection();
+    ui->title_box->clear();
+    ui->artist_box->clear();
+    ui->media_plays->setText("0 plays");
+    ui->current_track_pos->setText("00:00");
+    ui->total_track_length->setText("99:59");
+    return true;
+}
+
+void MainWindow::reset_for_db_change()
+{
+    loaded_playlist.reset();
+
+    stop_seekbar_updating();
+    stop_title_updating();
+    if (vlc_p) vlc_p->stop();
+
+    sidebar_model->clear();
+    loaded_tracks.clear();
+    original_loaded_tracks.clear();
+    active_bold_item = nullptr;
+    current_track = nullptr;
+    added_play_for_playlist = false;
+    incremented_current = false;
+
+    ui->sidebar_list->clearSelection();
+    ui->title_box->clear();
+    ui->artist_box->clear();
+    ui->media_plays->setText("0 plays");
+    ui->current_track_pos->setText("00:00");
+    ui->total_track_length->setText("99:59");
 }
 
 void MainWindow::on_playback_speed_combo_currentIndexChanged(int index)
@@ -1151,6 +1200,8 @@ void MainWindow::on_prev_btn_clicked()
 {
     incremented_current = false;
     ui->total_track_length->setText("99:59");
+    if (loaded_tracks.empty() || !current_track) return;
+
     for (int i = 0; i < loaded_tracks.size() - 1; i++)
     {
         track& iterated_track = loaded_tracks[i];
@@ -1179,8 +1230,6 @@ void MainWindow::on_prev_btn_clicked()
         }
     }
 }
-
-QStandardItem* active_bold_item = nullptr;
 
 void MainWindow::on_shuffle_btn_clicked()
 {
@@ -1498,7 +1547,6 @@ void MainWindow::on_actionNone_triggered()
 void MainWindow::on_seek_slider_sliderPressed()
 {
     stop_seekbar_updating();
-    vlc_p->pause();
 }
 
 
@@ -1507,8 +1555,11 @@ void MainWindow::on_seek_slider_sliderReleased()
     double value_scaled = (static_cast<double>(ui->seek_slider->value()) / ui ->seek_slider->maximum());
     value_scaled = std::clamp(value_scaled, 0.0, 1.0);
     vlc_p->set_new_position(value_scaled);
-    vlc_p->play();
-    start_seekbar_updating();
+    if (!user_wants_paused)
+    {
+        vlc_p->play();
+        start_seekbar_updating();
+    }
 }
 
 

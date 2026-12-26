@@ -5,13 +5,13 @@
 # compile CXX with /bin/g++
 C_DEFINES = -DQT_QML_DEBUG -DSQLITE_ENABLE_COLUMN_METADATA
 
-C_INCLUDES = -I"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/sqlite3" -isystem "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/sqlite3_autogen/include"
+C_INCLUDES = -I"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/sqlite3" -isystem "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/sqlite3_autogen/include"
 
 C_FLAGS = -g -fdiagnostics-color=always -fPIC -fstack-protector -ffunction-sections -Wimplicit-fallthrough=0 -Wno-cast-function-type
 
 CXX_DEFINES = -DQT_QML_DEBUG -DSQLITE_ENABLE_COLUMN_METADATA
 
-CXX_INCLUDES = -I"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/sqlite3" -isystem "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/sqlite3_autogen/include"
+CXX_INCLUDES = -I"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/sqlite3" -isystem "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/sqlite3_autogen/include"
 
 CXX_FLAGS =  -Wall -Wextra -Wpedantic -Wswitch-enum -Wshadow -Wno-long-long -g -std=gnu++17 -fdiagnostics-color=always -fPIC -fstack-protector -ffunction-sections -Wimplicit-fallthrough=0 -Wno-cast-function-type
 

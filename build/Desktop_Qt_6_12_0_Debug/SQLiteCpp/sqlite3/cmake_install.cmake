@@ -1,4 +1,4 @@
-# Install script for directory: /home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/sqlite3
+# Install script for directory: /home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/sqlite3
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -43,10 +43,10 @@ if(NOT DEFINED CMAKE_OBJDUMP)
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "libraries" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE STATIC_LIBRARY FILES "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/libsqlite3.a")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE STATIC_LIBRARY FILES "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/libsqlite3.a")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "headers" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/include" TYPE FILE FILES "/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/sqlite3/sqlite3.h")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/include" TYPE FILE FILES "/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/sqlite3/sqlite3.h")
 endif()
 

@@ -1,0 +1,36 @@
+SQLiteCpp_autogen/timestamp: \
+	/home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/CMakeLists.txt \
+	/home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/cmake/SQLiteCppConfig.cmake.in \
+	/home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Assertion.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Backup.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Column.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Database.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Exception.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/ExecuteMany.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/SQLiteCpp.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Savepoint.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Statement.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Transaction.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/VariadicBind.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/src/Backup.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/src/Column.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/src/Database.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/src/Exception.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/src/Savepoint.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/src/Statement.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/src/Transaction.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/.qtcreator/cmake-helper/package-manager.cmake \
+	/home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/.qtcreator/cmake-helper/qtcreator-project.cmake \
+	/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/BasicConfigVersion-AnyNewerVersion.cmake.in \
+	/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/CMakePackageConfigHelpers.cmake \
+	/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/CheckCSourceCompiles.cmake \
+	/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/CheckIncludeFile.cmake \
+	/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/CheckLibraryExists.cmake \
+	/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/FindPackageHandleStandardArgs.cmake \
+	/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/FindPackageMessage.cmake \
+	/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/FindPython.cmake \
+	/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/FindPython/Support.cmake \
+	/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/FindThreads.cmake \
+	/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/GNUInstallDirs.cmake \
+	/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/WriteBasicConfigVersionFile.cmake \
+	/home/alex/Qt/Tools/CMake/bin/cmake

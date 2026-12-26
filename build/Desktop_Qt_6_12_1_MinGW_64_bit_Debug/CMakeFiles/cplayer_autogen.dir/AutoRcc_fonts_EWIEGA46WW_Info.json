@@ -1,0 +1,22 @@
+{
+	"BUILD_DIR" : "Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/cplayer_autogen",
+	"CMAKE_BINARY_DIR" : "Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug",
+	"CMAKE_CURRENT_BINARY_DIR" : "Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug",
+	"CMAKE_CURRENT_SOURCE_DIR" : "Z:/cplayer",
+	"CMAKE_SOURCE_DIR" : "Z:/cplayer",
+	"CROSS_CONFIG" : false,
+	"GENERATOR" : "Ninja",
+	"INCLUDE_DIR" : "Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/cplayer_autogen/include",
+	"INPUTS" : [ "Z:/cplayer/Fonts/ModernDOS8x16.ttf" ],
+	"LOCK_FILE" : "Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/CMakeFiles/cplayer_autogen.dir/AutoRcc_fonts_EWIEGA46WW_Lock.lock",
+	"MULTI_CONFIG" : false,
+	"OPTIONS" : [ "--no-zstd", "-name", "fonts" ],
+	"OUTPUT_CHECKSUM" : "EWIEGA46WW",
+	"OUTPUT_NAME" : "qrc_fonts.cpp",
+	"RCC_EXECUTABLE" : "C:/Qt/6.12.1/mingw_64/bin/rcc.exe",
+	"RCC_LIST_OPTIONS" : [ "--list" ],
+	"SETTINGS_FILE" : "Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/CMakeFiles/cplayer_autogen.dir/AutoRcc_fonts_EWIEGA46WW_Used.txt",
+	"SOURCE" : "Z:/cplayer/fonts.qrc",
+	"USE_BETTER_GRAPH" : true,
+	"VERBOSITY" : 0
+}

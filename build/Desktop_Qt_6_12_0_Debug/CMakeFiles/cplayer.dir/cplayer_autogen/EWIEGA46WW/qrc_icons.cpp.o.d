@@ -1,0 +1,3 @@
+CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.o: \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp \
+ /usr/include/stdc-predef.h

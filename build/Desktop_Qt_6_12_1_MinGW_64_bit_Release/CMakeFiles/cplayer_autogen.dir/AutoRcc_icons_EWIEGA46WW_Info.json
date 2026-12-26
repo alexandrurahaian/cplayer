@@ -1,0 +1,29 @@
+{
+	"BUILD_DIR" : "Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Release/cplayer_autogen",
+	"CMAKE_BINARY_DIR" : "Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Release",
+	"CMAKE_CURRENT_BINARY_DIR" : "Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Release",
+	"CMAKE_CURRENT_SOURCE_DIR" : "Z:/cplayer",
+	"CMAKE_SOURCE_DIR" : "Z:/cplayer",
+	"CROSS_CONFIG" : false,
+	"GENERATOR" : "Ninja",
+	"INCLUDE_DIR" : "Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Release/cplayer_autogen/include",
+	"INPUTS" : 
+	[
+		"Z:/cplayer/Icons/speaker.png",
+		"Z:/cplayer/Icons/speaker_white.png",
+		"Z:/cplayer/Icons/speaker_crossed.png",
+		"Z:/cplayer/Icons/icon.png",
+		"Z:/cplayer/Icons/speaker_crossed_white.png"
+	],
+	"LOCK_FILE" : "Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Release/CMakeFiles/cplayer_autogen.dir/AutoRcc_icons_EWIEGA46WW_Lock.lock",
+	"MULTI_CONFIG" : false,
+	"OPTIONS" : [ "--no-zstd", "-name", "icons" ],
+	"OUTPUT_CHECKSUM" : "EWIEGA46WW",
+	"OUTPUT_NAME" : "qrc_icons.cpp",
+	"RCC_EXECUTABLE" : "C:/Qt/6.12.1/mingw_64/bin/rcc.exe",
+	"RCC_LIST_OPTIONS" : [ "--list" ],
+	"SETTINGS_FILE" : "Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Release/CMakeFiles/cplayer_autogen.dir/AutoRcc_icons_EWIEGA46WW_Used.txt",
+	"SOURCE" : "Z:/cplayer/icons.qrc",
+	"USE_BETTER_GRAPH" : true,
+	"VERBOSITY" : 0
+}

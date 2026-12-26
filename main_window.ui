@@ -178,6 +178,9 @@
       <height>191</height>
      </rect>
     </property>
+    <property name="editTriggers">
+     <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+    </property>
    </widget>
    <widget class="QLineEdit" name="search_line_edit">
     <property name="geometry">
@@ -359,8 +362,24 @@
           <pointsize>25</pointsize>
          </font>
         </property>
+        <property name="styleSheet">
+         <string notr="true">border:none</string>
+        </property>
         <property name="text">
-         <string>⏪</string>
+         <string/>
+        </property>
+        <property name="icon">
+         <iconset resource="icons.qrc">
+          <normaloff>:/icons/Icons/previous.png</normaloff>:/icons/Icons/previous.png</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>40</width>
+          <height>40</height>
+         </size>
+        </property>
+        <property name="shortcut">
+         <string>Left</string>
         </property>
        </widget>
       </item>
@@ -377,8 +396,21 @@
           <pointsize>25</pointsize>
          </font>
         </property>
+        <property name="styleSheet">
+         <string notr="true">border:none</string>
+        </property>
         <property name="text">
-         <string>⏹</string>
+         <string/>
+        </property>
+        <property name="icon">
+         <iconset resource="icons.qrc">
+          <normaloff>:/icons/Icons/stop.png</normaloff>:/icons/Icons/stop.png</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>40</width>
+          <height>40</height>
+         </size>
         </property>
        </widget>
       </item>
@@ -395,8 +427,24 @@
           <pointsize>35</pointsize>
          </font>
         </property>
+        <property name="styleSheet">
+         <string notr="true">border: none</string>
+        </property>
         <property name="text">
-         <string>⏯</string>
+         <string/>
+        </property>
+        <property name="icon">
+         <iconset resource="icons.qrc">
+          <normaloff>:/icons/Icons/play_pause.png</normaloff>:/icons/Icons/play_pause.png</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>40</width>
+          <height>40</height>
+         </size>
+        </property>
+        <property name="shortcut">
+         <string>Space</string>
         </property>
        </widget>
       </item>
@@ -413,8 +461,24 @@
           <pointsize>25</pointsize>
          </font>
         </property>
+        <property name="styleSheet">
+         <string notr="true">border:none</string>
+        </property>
         <property name="text">
-         <string>⏩</string>
+         <string/>
+        </property>
+        <property name="icon">
+         <iconset resource="icons.qrc">
+          <normaloff>:/icons/Icons/skip.png</normaloff>:/icons/Icons/skip.png</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>40</width>
+          <height>40</height>
+         </size>
+        </property>
+        <property name="shortcut">
+         <string>Right</string>
         </property>
        </widget>
       </item>
@@ -431,8 +495,24 @@
           <pointsize>25</pointsize>
          </font>
         </property>
+        <property name="styleSheet">
+         <string notr="true">border:none</string>
+        </property>
         <property name="text">
-         <string>🔀</string>
+         <string/>
+        </property>
+        <property name="icon">
+         <iconset resource="icons.qrc">
+          <normaloff>:/icons/Icons/shuffle.png</normaloff>:/icons/Icons/shuffle.png</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>40</width>
+          <height>40</height>
+         </size>
+        </property>
+        <property name="shortcut">
+         <string>S</string>
         </property>
        </widget>
       </item>
@@ -449,8 +529,24 @@
           <pointsize>25</pointsize>
          </font>
         </property>
+        <property name="styleSheet">
+         <string notr="true">border:none</string>
+        </property>
         <property name="text">
-         <string>🔁</string>
+         <string/>
+        </property>
+        <property name="icon">
+         <iconset resource="icons.qrc">
+          <normaloff>:/icons/Icons/repeat.png</normaloff>:/icons/Icons/repeat.png</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>40</width>
+          <height>40</height>
+         </size>
+        </property>
+        <property name="shortcut">
+         <string>R</string>
         </property>
        </widget>
       </item>

@@ -53,10 +53,10 @@ RM = /home/alex/Qt/Tools/CMake/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = "/home/alex/Programming/Qt Projects/cplayer2"
+CMAKE_SOURCE_DIR = "/home/alex/Programming/Qt Projects/cplayer"
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug"
+CMAKE_BINARY_DIR = "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug"
 
 # Include any dependencies generated for this target.
 include CMakeFiles/cplayer.dir/depend.make
@@ -72,295 +72,301 @@ include CMakeFiles/cplayer.dir/flags.make
 cplayer_autogen/timestamp: /home/alex/Qt/6.12.0/gcc_64/libexec/moc
 cplayer_autogen/timestamp: /home/alex/Qt/6.12.0/gcc_64/libexec/uic
 cplayer_autogen/timestamp: CMakeFiles/cplayer.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Automatic MOC and UIC for target cplayer"
-	/home/alex/Qt/Tools/CMake/bin/cmake -E cmake_autogen "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles/cplayer_autogen.dir/AutogenInfo.json" Debug
-	/home/alex/Qt/Tools/CMake/bin/cmake -E touch "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/cplayer_autogen/timestamp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Automatic MOC and UIC for target cplayer"
+	/home/alex/Qt/Tools/CMake/bin/cmake -E cmake_autogen "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles/cplayer_autogen.dir/AutogenInfo.json" Debug
+	/home/alex/Qt/Tools/CMake/bin/cmake -E touch "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/cplayer_autogen/timestamp"
 
-cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer2/icons.qrc
+cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/icons.qrc
 cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: CMakeFiles/cplayer_autogen.dir/AutoRcc_icons_EWIEGA46WW_Info.json
-cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer2/Icons/speaker.png
-cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer2/Icons/speaker_white.png
-cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer2/Icons/speaker_crossed.png
-cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer2/Icons/icon.png
-cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer2/Icons/speaker_crossed_white.png
+cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Icons/speaker.png
+cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Icons/stop.png
+cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Icons/repeat.png
+cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Icons/previous.png
+cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Icons/skip.png
+cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Icons/play_pause.png
+cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Icons/shuffle.png
+cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Icons/speaker_white.png
+cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Icons/speaker_crossed.png
+cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Icons/icon.png
+cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Icons/speaker_crossed_white.png
 cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Qt/6.12.0/gcc_64/libexec/rcc
 cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Qt/6.12.0/gcc_64/libexec/rcc
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Automatic RCC for icons.qrc"
-	/home/alex/Qt/Tools/CMake/bin/cmake -E cmake_autorcc /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles/cplayer_autogen.dir/AutoRcc_icons_EWIEGA46WW_Info.json Debug
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Automatic RCC for icons.qrc"
+	/home/alex/Qt/Tools/CMake/bin/cmake -E cmake_autorcc /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles/cplayer_autogen.dir/AutoRcc_icons_EWIEGA46WW_Info.json Debug
 
-cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp: /home/alex/Programming/Qt\ Projects/cplayer2/fonts.qrc
+cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp: /home/alex/Programming/Qt\ Projects/cplayer/fonts.qrc
 cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp: CMakeFiles/cplayer_autogen.dir/AutoRcc_fonts_EWIEGA46WW_Info.json
-cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp: /home/alex/Programming/Qt\ Projects/cplayer2/Fonts/ModernDOS8x16.ttf
+cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Fonts/ModernDOS8x16.ttf
 cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp: /home/alex/Qt/6.12.0/gcc_64/libexec/rcc
 cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp: /home/alex/Qt/6.12.0/gcc_64/libexec/rcc
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Automatic RCC for fonts.qrc"
-	/home/alex/Qt/Tools/CMake/bin/cmake -E cmake_autorcc /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles/cplayer_autogen.dir/AutoRcc_fonts_EWIEGA46WW_Info.json Debug
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Automatic RCC for fonts.qrc"
+	/home/alex/Qt/Tools/CMake/bin/cmake -E cmake_autorcc /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles/cplayer_autogen.dir/AutoRcc_fonts_EWIEGA46WW_Info.json Debug
 
 CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.o: CMakeFiles/cplayer.dir/flags.make
 CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.o: cplayer_autogen/mocs_compilation.cpp
 CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.o: CMakeFiles/cplayer.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.o"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.o -MF CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.o.d -o CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/cplayer_autogen/mocs_compilation.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.o"
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.o -MF CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.o.d -o CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/cplayer_autogen/mocs_compilation.cpp"
 
 CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.i"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/cplayer_autogen/mocs_compilation.cpp" > CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.i
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/cplayer_autogen/mocs_compilation.cpp" > CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.i
 
 CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.s"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/cplayer_autogen/mocs_compilation.cpp" -o CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.s
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/cplayer_autogen/mocs_compilation.cpp" -o CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.s
 
 CMakeFiles/cplayer.dir/main.cpp.o: CMakeFiles/cplayer.dir/flags.make
-CMakeFiles/cplayer.dir/main.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer2/main.cpp
+CMakeFiles/cplayer.dir/main.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer/main.cpp
 CMakeFiles/cplayer.dir/main.cpp.o: CMakeFiles/cplayer.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/cplayer.dir/main.cpp.o"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/main.cpp.o -MF CMakeFiles/cplayer.dir/main.cpp.o.d -o CMakeFiles/cplayer.dir/main.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer2/main.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/cplayer.dir/main.cpp.o"
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/main.cpp.o -MF CMakeFiles/cplayer.dir/main.cpp.o.d -o CMakeFiles/cplayer.dir/main.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer/main.cpp"
 
 CMakeFiles/cplayer.dir/main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/cplayer.dir/main.cpp.i"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer2/main.cpp" > CMakeFiles/cplayer.dir/main.cpp.i
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer/main.cpp" > CMakeFiles/cplayer.dir/main.cpp.i
 
 CMakeFiles/cplayer.dir/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/cplayer.dir/main.cpp.s"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer2/main.cpp" -o CMakeFiles/cplayer.dir/main.cpp.s
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer/main.cpp" -o CMakeFiles/cplayer.dir/main.cpp.s
 
 CMakeFiles/cplayer.dir/main_window.cpp.o: CMakeFiles/cplayer.dir/flags.make
-CMakeFiles/cplayer.dir/main_window.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer2/main_window.cpp
+CMakeFiles/cplayer.dir/main_window.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer/main_window.cpp
 CMakeFiles/cplayer.dir/main_window.cpp.o: CMakeFiles/cplayer.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/cplayer.dir/main_window.cpp.o"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/main_window.cpp.o -MF CMakeFiles/cplayer.dir/main_window.cpp.o.d -o CMakeFiles/cplayer.dir/main_window.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer2/main_window.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/cplayer.dir/main_window.cpp.o"
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/main_window.cpp.o -MF CMakeFiles/cplayer.dir/main_window.cpp.o.d -o CMakeFiles/cplayer.dir/main_window.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer/main_window.cpp"
 
 CMakeFiles/cplayer.dir/main_window.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/cplayer.dir/main_window.cpp.i"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer2/main_window.cpp" > CMakeFiles/cplayer.dir/main_window.cpp.i
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer/main_window.cpp" > CMakeFiles/cplayer.dir/main_window.cpp.i
 
 CMakeFiles/cplayer.dir/main_window.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/cplayer.dir/main_window.cpp.s"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer2/main_window.cpp" -o CMakeFiles/cplayer.dir/main_window.cpp.s
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer/main_window.cpp" -o CMakeFiles/cplayer.dir/main_window.cpp.s
 
 CMakeFiles/cplayer.dir/playlist_handler_window.cpp.o: CMakeFiles/cplayer.dir/flags.make
-CMakeFiles/cplayer.dir/playlist_handler_window.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer2/playlist_handler_window.cpp
+CMakeFiles/cplayer.dir/playlist_handler_window.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer/playlist_handler_window.cpp
 CMakeFiles/cplayer.dir/playlist_handler_window.cpp.o: CMakeFiles/cplayer.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/cplayer.dir/playlist_handler_window.cpp.o"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/playlist_handler_window.cpp.o -MF CMakeFiles/cplayer.dir/playlist_handler_window.cpp.o.d -o CMakeFiles/cplayer.dir/playlist_handler_window.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer2/playlist_handler_window.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/cplayer.dir/playlist_handler_window.cpp.o"
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/playlist_handler_window.cpp.o -MF CMakeFiles/cplayer.dir/playlist_handler_window.cpp.o.d -o CMakeFiles/cplayer.dir/playlist_handler_window.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer/playlist_handler_window.cpp"
 
 CMakeFiles/cplayer.dir/playlist_handler_window.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/cplayer.dir/playlist_handler_window.cpp.i"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer2/playlist_handler_window.cpp" > CMakeFiles/cplayer.dir/playlist_handler_window.cpp.i
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer/playlist_handler_window.cpp" > CMakeFiles/cplayer.dir/playlist_handler_window.cpp.i
 
 CMakeFiles/cplayer.dir/playlist_handler_window.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/cplayer.dir/playlist_handler_window.cpp.s"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer2/playlist_handler_window.cpp" -o CMakeFiles/cplayer.dir/playlist_handler_window.cpp.s
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer/playlist_handler_window.cpp" -o CMakeFiles/cplayer.dir/playlist_handler_window.cpp.s
 
 CMakeFiles/cplayer.dir/database_handler.cpp.o: CMakeFiles/cplayer.dir/flags.make
-CMakeFiles/cplayer.dir/database_handler.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer2/database_handler.cpp
+CMakeFiles/cplayer.dir/database_handler.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer/database_handler.cpp
 CMakeFiles/cplayer.dir/database_handler.cpp.o: CMakeFiles/cplayer.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/cplayer.dir/database_handler.cpp.o"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/database_handler.cpp.o -MF CMakeFiles/cplayer.dir/database_handler.cpp.o.d -o CMakeFiles/cplayer.dir/database_handler.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer2/database_handler.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/cplayer.dir/database_handler.cpp.o"
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/database_handler.cpp.o -MF CMakeFiles/cplayer.dir/database_handler.cpp.o.d -o CMakeFiles/cplayer.dir/database_handler.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer/database_handler.cpp"
 
 CMakeFiles/cplayer.dir/database_handler.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/cplayer.dir/database_handler.cpp.i"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer2/database_handler.cpp" > CMakeFiles/cplayer.dir/database_handler.cpp.i
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer/database_handler.cpp" > CMakeFiles/cplayer.dir/database_handler.cpp.i
 
 CMakeFiles/cplayer.dir/database_handler.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/cplayer.dir/database_handler.cpp.s"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer2/database_handler.cpp" -o CMakeFiles/cplayer.dir/database_handler.cpp.s
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer/database_handler.cpp" -o CMakeFiles/cplayer.dir/database_handler.cpp.s
 
 CMakeFiles/cplayer.dir/track_editor_window.cpp.o: CMakeFiles/cplayer.dir/flags.make
-CMakeFiles/cplayer.dir/track_editor_window.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer2/track_editor_window.cpp
+CMakeFiles/cplayer.dir/track_editor_window.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer/track_editor_window.cpp
 CMakeFiles/cplayer.dir/track_editor_window.cpp.o: CMakeFiles/cplayer.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/cplayer.dir/track_editor_window.cpp.o"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/track_editor_window.cpp.o -MF CMakeFiles/cplayer.dir/track_editor_window.cpp.o.d -o CMakeFiles/cplayer.dir/track_editor_window.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer2/track_editor_window.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/cplayer.dir/track_editor_window.cpp.o"
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/track_editor_window.cpp.o -MF CMakeFiles/cplayer.dir/track_editor_window.cpp.o.d -o CMakeFiles/cplayer.dir/track_editor_window.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer/track_editor_window.cpp"
 
 CMakeFiles/cplayer.dir/track_editor_window.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/cplayer.dir/track_editor_window.cpp.i"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer2/track_editor_window.cpp" > CMakeFiles/cplayer.dir/track_editor_window.cpp.i
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer/track_editor_window.cpp" > CMakeFiles/cplayer.dir/track_editor_window.cpp.i
 
 CMakeFiles/cplayer.dir/track_editor_window.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/cplayer.dir/track_editor_window.cpp.s"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer2/track_editor_window.cpp" -o CMakeFiles/cplayer.dir/track_editor_window.cpp.s
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer/track_editor_window.cpp" -o CMakeFiles/cplayer.dir/track_editor_window.cpp.s
 
 CMakeFiles/cplayer.dir/album_art_display.cpp.o: CMakeFiles/cplayer.dir/flags.make
-CMakeFiles/cplayer.dir/album_art_display.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer2/album_art_display.cpp
+CMakeFiles/cplayer.dir/album_art_display.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer/album_art_display.cpp
 CMakeFiles/cplayer.dir/album_art_display.cpp.o: CMakeFiles/cplayer.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/cplayer.dir/album_art_display.cpp.o"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/album_art_display.cpp.o -MF CMakeFiles/cplayer.dir/album_art_display.cpp.o.d -o CMakeFiles/cplayer.dir/album_art_display.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer2/album_art_display.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/cplayer.dir/album_art_display.cpp.o"
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/album_art_display.cpp.o -MF CMakeFiles/cplayer.dir/album_art_display.cpp.o.d -o CMakeFiles/cplayer.dir/album_art_display.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer/album_art_display.cpp"
 
 CMakeFiles/cplayer.dir/album_art_display.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/cplayer.dir/album_art_display.cpp.i"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer2/album_art_display.cpp" > CMakeFiles/cplayer.dir/album_art_display.cpp.i
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer/album_art_display.cpp" > CMakeFiles/cplayer.dir/album_art_display.cpp.i
 
 CMakeFiles/cplayer.dir/album_art_display.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/cplayer.dir/album_art_display.cpp.s"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer2/album_art_display.cpp" -o CMakeFiles/cplayer.dir/album_art_display.cpp.s
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer/album_art_display.cpp" -o CMakeFiles/cplayer.dir/album_art_display.cpp.s
 
 CMakeFiles/cplayer.dir/add_tracks_window.cpp.o: CMakeFiles/cplayer.dir/flags.make
-CMakeFiles/cplayer.dir/add_tracks_window.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer2/add_tracks_window.cpp
+CMakeFiles/cplayer.dir/add_tracks_window.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer/add_tracks_window.cpp
 CMakeFiles/cplayer.dir/add_tracks_window.cpp.o: CMakeFiles/cplayer.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/cplayer.dir/add_tracks_window.cpp.o"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/add_tracks_window.cpp.o -MF CMakeFiles/cplayer.dir/add_tracks_window.cpp.o.d -o CMakeFiles/cplayer.dir/add_tracks_window.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer2/add_tracks_window.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/cplayer.dir/add_tracks_window.cpp.o"
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/add_tracks_window.cpp.o -MF CMakeFiles/cplayer.dir/add_tracks_window.cpp.o.d -o CMakeFiles/cplayer.dir/add_tracks_window.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer/add_tracks_window.cpp"
 
 CMakeFiles/cplayer.dir/add_tracks_window.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/cplayer.dir/add_tracks_window.cpp.i"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer2/add_tracks_window.cpp" > CMakeFiles/cplayer.dir/add_tracks_window.cpp.i
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer/add_tracks_window.cpp" > CMakeFiles/cplayer.dir/add_tracks_window.cpp.i
 
 CMakeFiles/cplayer.dir/add_tracks_window.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/cplayer.dir/add_tracks_window.cpp.s"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer2/add_tracks_window.cpp" -o CMakeFiles/cplayer.dir/add_tracks_window.cpp.s
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer/add_tracks_window.cpp" -o CMakeFiles/cplayer.dir/add_tracks_window.cpp.s
 
 CMakeFiles/cplayer.dir/vlc_handler.cpp.o: CMakeFiles/cplayer.dir/flags.make
-CMakeFiles/cplayer.dir/vlc_handler.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer2/vlc_handler.cpp
+CMakeFiles/cplayer.dir/vlc_handler.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer/vlc_handler.cpp
 CMakeFiles/cplayer.dir/vlc_handler.cpp.o: CMakeFiles/cplayer.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/cplayer.dir/vlc_handler.cpp.o"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/vlc_handler.cpp.o -MF CMakeFiles/cplayer.dir/vlc_handler.cpp.o.d -o CMakeFiles/cplayer.dir/vlc_handler.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer2/vlc_handler.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/cplayer.dir/vlc_handler.cpp.o"
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/vlc_handler.cpp.o -MF CMakeFiles/cplayer.dir/vlc_handler.cpp.o.d -o CMakeFiles/cplayer.dir/vlc_handler.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer/vlc_handler.cpp"
 
 CMakeFiles/cplayer.dir/vlc_handler.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/cplayer.dir/vlc_handler.cpp.i"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer2/vlc_handler.cpp" > CMakeFiles/cplayer.dir/vlc_handler.cpp.i
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer/vlc_handler.cpp" > CMakeFiles/cplayer.dir/vlc_handler.cpp.i
 
 CMakeFiles/cplayer.dir/vlc_handler.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/cplayer.dir/vlc_handler.cpp.s"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer2/vlc_handler.cpp" -o CMakeFiles/cplayer.dir/vlc_handler.cpp.s
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer/vlc_handler.cpp" -o CMakeFiles/cplayer.dir/vlc_handler.cpp.s
 
 CMakeFiles/cplayer.dir/utility.cpp.o: CMakeFiles/cplayer.dir/flags.make
-CMakeFiles/cplayer.dir/utility.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer2/utility.cpp
+CMakeFiles/cplayer.dir/utility.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer/utility.cpp
 CMakeFiles/cplayer.dir/utility.cpp.o: CMakeFiles/cplayer.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/cplayer.dir/utility.cpp.o"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/utility.cpp.o -MF CMakeFiles/cplayer.dir/utility.cpp.o.d -o CMakeFiles/cplayer.dir/utility.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer2/utility.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/cplayer.dir/utility.cpp.o"
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/utility.cpp.o -MF CMakeFiles/cplayer.dir/utility.cpp.o.d -o CMakeFiles/cplayer.dir/utility.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer/utility.cpp"
 
 CMakeFiles/cplayer.dir/utility.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/cplayer.dir/utility.cpp.i"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer2/utility.cpp" > CMakeFiles/cplayer.dir/utility.cpp.i
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer/utility.cpp" > CMakeFiles/cplayer.dir/utility.cpp.i
 
 CMakeFiles/cplayer.dir/utility.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/cplayer.dir/utility.cpp.s"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer2/utility.cpp" -o CMakeFiles/cplayer.dir/utility.cpp.s
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer/utility.cpp" -o CMakeFiles/cplayer.dir/utility.cpp.s
 
 CMakeFiles/cplayer.dir/add_playlist_window.cpp.o: CMakeFiles/cplayer.dir/flags.make
-CMakeFiles/cplayer.dir/add_playlist_window.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer2/add_playlist_window.cpp
+CMakeFiles/cplayer.dir/add_playlist_window.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer/add_playlist_window.cpp
 CMakeFiles/cplayer.dir/add_playlist_window.cpp.o: CMakeFiles/cplayer.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/cplayer.dir/add_playlist_window.cpp.o"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/add_playlist_window.cpp.o -MF CMakeFiles/cplayer.dir/add_playlist_window.cpp.o.d -o CMakeFiles/cplayer.dir/add_playlist_window.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer2/add_playlist_window.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/cplayer.dir/add_playlist_window.cpp.o"
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/add_playlist_window.cpp.o -MF CMakeFiles/cplayer.dir/add_playlist_window.cpp.o.d -o CMakeFiles/cplayer.dir/add_playlist_window.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer/add_playlist_window.cpp"
 
 CMakeFiles/cplayer.dir/add_playlist_window.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/cplayer.dir/add_playlist_window.cpp.i"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer2/add_playlist_window.cpp" > CMakeFiles/cplayer.dir/add_playlist_window.cpp.i
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer/add_playlist_window.cpp" > CMakeFiles/cplayer.dir/add_playlist_window.cpp.i
 
 CMakeFiles/cplayer.dir/add_playlist_window.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/cplayer.dir/add_playlist_window.cpp.s"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer2/add_playlist_window.cpp" -o CMakeFiles/cplayer.dir/add_playlist_window.cpp.s
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer/add_playlist_window.cpp" -o CMakeFiles/cplayer.dir/add_playlist_window.cpp.s
 
 CMakeFiles/cplayer.dir/preferences_window.cpp.o: CMakeFiles/cplayer.dir/flags.make
-CMakeFiles/cplayer.dir/preferences_window.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer2/preferences_window.cpp
+CMakeFiles/cplayer.dir/preferences_window.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer/preferences_window.cpp
 CMakeFiles/cplayer.dir/preferences_window.cpp.o: CMakeFiles/cplayer.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/cplayer.dir/preferences_window.cpp.o"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/preferences_window.cpp.o -MF CMakeFiles/cplayer.dir/preferences_window.cpp.o.d -o CMakeFiles/cplayer.dir/preferences_window.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer2/preferences_window.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/cplayer.dir/preferences_window.cpp.o"
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/preferences_window.cpp.o -MF CMakeFiles/cplayer.dir/preferences_window.cpp.o.d -o CMakeFiles/cplayer.dir/preferences_window.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer/preferences_window.cpp"
 
 CMakeFiles/cplayer.dir/preferences_window.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/cplayer.dir/preferences_window.cpp.i"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer2/preferences_window.cpp" > CMakeFiles/cplayer.dir/preferences_window.cpp.i
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer/preferences_window.cpp" > CMakeFiles/cplayer.dir/preferences_window.cpp.i
 
 CMakeFiles/cplayer.dir/preferences_window.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/cplayer.dir/preferences_window.cpp.s"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer2/preferences_window.cpp" -o CMakeFiles/cplayer.dir/preferences_window.cpp.s
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer/preferences_window.cpp" -o CMakeFiles/cplayer.dir/preferences_window.cpp.s
 
 CMakeFiles/cplayer.dir/playlist_select_window.cpp.o: CMakeFiles/cplayer.dir/flags.make
-CMakeFiles/cplayer.dir/playlist_select_window.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer2/playlist_select_window.cpp
+CMakeFiles/cplayer.dir/playlist_select_window.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer/playlist_select_window.cpp
 CMakeFiles/cplayer.dir/playlist_select_window.cpp.o: CMakeFiles/cplayer.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/cplayer.dir/playlist_select_window.cpp.o"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/playlist_select_window.cpp.o -MF CMakeFiles/cplayer.dir/playlist_select_window.cpp.o.d -o CMakeFiles/cplayer.dir/playlist_select_window.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer2/playlist_select_window.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/cplayer.dir/playlist_select_window.cpp.o"
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/playlist_select_window.cpp.o -MF CMakeFiles/cplayer.dir/playlist_select_window.cpp.o.d -o CMakeFiles/cplayer.dir/playlist_select_window.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer/playlist_select_window.cpp"
 
 CMakeFiles/cplayer.dir/playlist_select_window.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/cplayer.dir/playlist_select_window.cpp.i"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer2/playlist_select_window.cpp" > CMakeFiles/cplayer.dir/playlist_select_window.cpp.i
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer/playlist_select_window.cpp" > CMakeFiles/cplayer.dir/playlist_select_window.cpp.i
 
 CMakeFiles/cplayer.dir/playlist_select_window.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/cplayer.dir/playlist_select_window.cpp.s"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer2/playlist_select_window.cpp" -o CMakeFiles/cplayer.dir/playlist_select_window.cpp.s
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer/playlist_select_window.cpp" -o CMakeFiles/cplayer.dir/playlist_select_window.cpp.s
 
 CMakeFiles/cplayer.dir/statistics_window.cpp.o: CMakeFiles/cplayer.dir/flags.make
-CMakeFiles/cplayer.dir/statistics_window.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer2/statistics_window.cpp
+CMakeFiles/cplayer.dir/statistics_window.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer/statistics_window.cpp
 CMakeFiles/cplayer.dir/statistics_window.cpp.o: CMakeFiles/cplayer.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/cplayer.dir/statistics_window.cpp.o"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/statistics_window.cpp.o -MF CMakeFiles/cplayer.dir/statistics_window.cpp.o.d -o CMakeFiles/cplayer.dir/statistics_window.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer2/statistics_window.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/cplayer.dir/statistics_window.cpp.o"
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/statistics_window.cpp.o -MF CMakeFiles/cplayer.dir/statistics_window.cpp.o.d -o CMakeFiles/cplayer.dir/statistics_window.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer/statistics_window.cpp"
 
 CMakeFiles/cplayer.dir/statistics_window.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/cplayer.dir/statistics_window.cpp.i"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer2/statistics_window.cpp" > CMakeFiles/cplayer.dir/statistics_window.cpp.i
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer/statistics_window.cpp" > CMakeFiles/cplayer.dir/statistics_window.cpp.i
 
 CMakeFiles/cplayer.dir/statistics_window.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/cplayer.dir/statistics_window.cpp.s"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer2/statistics_window.cpp" -o CMakeFiles/cplayer.dir/statistics_window.cpp.s
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer/statistics_window.cpp" -o CMakeFiles/cplayer.dir/statistics_window.cpp.s
 
 CMakeFiles/cplayer.dir/statistics_handler.cpp.o: CMakeFiles/cplayer.dir/flags.make
-CMakeFiles/cplayer.dir/statistics_handler.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer2/statistics_handler.cpp
+CMakeFiles/cplayer.dir/statistics_handler.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer/statistics_handler.cpp
 CMakeFiles/cplayer.dir/statistics_handler.cpp.o: CMakeFiles/cplayer.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/cplayer.dir/statistics_handler.cpp.o"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/statistics_handler.cpp.o -MF CMakeFiles/cplayer.dir/statistics_handler.cpp.o.d -o CMakeFiles/cplayer.dir/statistics_handler.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer2/statistics_handler.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/cplayer.dir/statistics_handler.cpp.o"
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/statistics_handler.cpp.o -MF CMakeFiles/cplayer.dir/statistics_handler.cpp.o.d -o CMakeFiles/cplayer.dir/statistics_handler.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer/statistics_handler.cpp"
 
 CMakeFiles/cplayer.dir/statistics_handler.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/cplayer.dir/statistics_handler.cpp.i"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer2/statistics_handler.cpp" > CMakeFiles/cplayer.dir/statistics_handler.cpp.i
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer/statistics_handler.cpp" > CMakeFiles/cplayer.dir/statistics_handler.cpp.i
 
 CMakeFiles/cplayer.dir/statistics_handler.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/cplayer.dir/statistics_handler.cpp.s"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer2/statistics_handler.cpp" -o CMakeFiles/cplayer.dir/statistics_handler.cpp.s
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer/statistics_handler.cpp" -o CMakeFiles/cplayer.dir/statistics_handler.cpp.s
 
 CMakeFiles/cplayer.dir/backup_handler.cpp.o: CMakeFiles/cplayer.dir/flags.make
-CMakeFiles/cplayer.dir/backup_handler.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer2/backup_handler.cpp
+CMakeFiles/cplayer.dir/backup_handler.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer/backup_handler.cpp
 CMakeFiles/cplayer.dir/backup_handler.cpp.o: CMakeFiles/cplayer.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object CMakeFiles/cplayer.dir/backup_handler.cpp.o"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/backup_handler.cpp.o -MF CMakeFiles/cplayer.dir/backup_handler.cpp.o.d -o CMakeFiles/cplayer.dir/backup_handler.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer2/backup_handler.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object CMakeFiles/cplayer.dir/backup_handler.cpp.o"
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/backup_handler.cpp.o -MF CMakeFiles/cplayer.dir/backup_handler.cpp.o.d -o CMakeFiles/cplayer.dir/backup_handler.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer/backup_handler.cpp"
 
 CMakeFiles/cplayer.dir/backup_handler.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/cplayer.dir/backup_handler.cpp.i"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer2/backup_handler.cpp" > CMakeFiles/cplayer.dir/backup_handler.cpp.i
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer/backup_handler.cpp" > CMakeFiles/cplayer.dir/backup_handler.cpp.i
 
 CMakeFiles/cplayer.dir/backup_handler.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/cplayer.dir/backup_handler.cpp.s"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer2/backup_handler.cpp" -o CMakeFiles/cplayer.dir/backup_handler.cpp.s
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer/backup_handler.cpp" -o CMakeFiles/cplayer.dir/backup_handler.cpp.s
 
 CMakeFiles/cplayer.dir/network_handler.cpp.o: CMakeFiles/cplayer.dir/flags.make
-CMakeFiles/cplayer.dir/network_handler.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer2/network_handler.cpp
+CMakeFiles/cplayer.dir/network_handler.cpp.o: /home/alex/Programming/Qt\ Projects/cplayer/network_handler.cpp
 CMakeFiles/cplayer.dir/network_handler.cpp.o: CMakeFiles/cplayer.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object CMakeFiles/cplayer.dir/network_handler.cpp.o"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/network_handler.cpp.o -MF CMakeFiles/cplayer.dir/network_handler.cpp.o.d -o CMakeFiles/cplayer.dir/network_handler.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer2/network_handler.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object CMakeFiles/cplayer.dir/network_handler.cpp.o"
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/network_handler.cpp.o -MF CMakeFiles/cplayer.dir/network_handler.cpp.o.d -o CMakeFiles/cplayer.dir/network_handler.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer/network_handler.cpp"
 
 CMakeFiles/cplayer.dir/network_handler.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/cplayer.dir/network_handler.cpp.i"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer2/network_handler.cpp" > CMakeFiles/cplayer.dir/network_handler.cpp.i
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer/network_handler.cpp" > CMakeFiles/cplayer.dir/network_handler.cpp.i
 
 CMakeFiles/cplayer.dir/network_handler.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/cplayer.dir/network_handler.cpp.s"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer2/network_handler.cpp" -o CMakeFiles/cplayer.dir/network_handler.cpp.s
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer/network_handler.cpp" -o CMakeFiles/cplayer.dir/network_handler.cpp.s
 
 CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.o: CMakeFiles/cplayer.dir/flags.make
 CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.o: cplayer_autogen/EWIEGA46WW/qrc_icons.cpp
 CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.o: CMakeFiles/cplayer.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.o"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.o -MF CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.o.d -o CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.o"
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.o -MF CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.o.d -o CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp"
 
 CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.i"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp" > CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.i
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp" > CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.i
 
 CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.s"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp" -o CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.s
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp" -o CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.s
 
 CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.o: CMakeFiles/cplayer.dir/flags.make
 CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.o: cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp
 CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.o: CMakeFiles/cplayer.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.o"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.o -MF CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.o.d -o CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.o"
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.o -MF CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.o.d -o CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.o -c "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp"
 
 CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.i"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp" > CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.i
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp" > CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.i
 
 CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.s"
-	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp" -o CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.s
+	/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp" -o CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.s
 
 # Object files for target cplayer
 cplayer_OBJECTS = \
@@ -416,12 +422,12 @@ cplayer: /usr/lib/x86_64-linux-gnu/libGLX.so
 cplayer: /usr/lib/x86_64-linux-gnu/libOpenGL.so
 cplayer: /home/alex/Qt/6.12.0/gcc_64/lib/libQt6Core.so.6.12.0
 cplayer: CMakeFiles/cplayer.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_23) "Linking CXX executable cplayer"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_23) "Linking CXX executable cplayer"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/cplayer.dir/link.txt --verbose=$(VERBOSE)
-	/home/alex/Qt/Tools/CMake/bin/cmake -E make_directory /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/libs/vlc
-	/home/alex/Qt/Tools/CMake/bin/cmake -E copy /usr/lib/x86_64-linux-gnu/libvlc.so.5 /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/libs/
-	/home/alex/Qt/Tools/CMake/bin/cmake -E copy /usr/lib/x86_64-linux-gnu/libvlccore.so.9 /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/libs/
-	/home/alex/Qt/Tools/CMake/bin/cmake -E copy_directory /usr/lib/x86_64-linux-gnu/vlc/plugins /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/libs/vlc/plugins
+	/home/alex/Qt/Tools/CMake/bin/cmake -E make_directory /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/libs/vlc
+	/home/alex/Qt/Tools/CMake/bin/cmake -E copy /usr/lib/x86_64-linux-gnu/libvlc.so.5 /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/libs/
+	/home/alex/Qt/Tools/CMake/bin/cmake -E copy /usr/lib/x86_64-linux-gnu/libvlccore.so.9 /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/libs/
+	/home/alex/Qt/Tools/CMake/bin/cmake -E copy_directory /usr/lib/x86_64-linux-gnu/vlc/plugins /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/libs/vlc/plugins
 
 # Rule to build all files generated by this target.
 CMakeFiles/cplayer.dir/build: cplayer
@@ -434,6 +440,6 @@ CMakeFiles/cplayer.dir/clean:
 CMakeFiles/cplayer.dir/depend: cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp
 CMakeFiles/cplayer.dir/depend: cplayer_autogen/EWIEGA46WW/qrc_icons.cpp
 CMakeFiles/cplayer.dir/depend: cplayer_autogen/timestamp
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" "/home/alex/Programming/Qt Projects/cplayer2" "/home/alex/Programming/Qt Projects/cplayer2" "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles/cplayer.dir/DependInfo.cmake" "--color=$(COLOR)"
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" "/home/alex/Programming/Qt Projects/cplayer" "/home/alex/Programming/Qt Projects/cplayer" "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles/cplayer.dir/DependInfo.cmake" "--color=$(COLOR)"
 .PHONY : CMakeFiles/cplayer.dir/depend
 

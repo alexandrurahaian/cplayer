@@ -1,0 +1,6 @@
+sqlite3_autogen/timestamp: \
+	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/GNUInstallDirs.cmake \
+	Z:/cplayer/SQLiteCpp/sqlite3/CMakeLists.txt \
+	Z:/cplayer/SQLiteCpp/sqlite3/sqlite3.c \
+	Z:/cplayer/SQLiteCpp/sqlite3/sqlite3.h \
+	C:/Qt/Tools/CMake_64/bin/cmake.exe

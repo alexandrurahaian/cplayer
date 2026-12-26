@@ -8,8 +8,8 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/sqlite3/sqlite3.c" "SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.o" "gcc" "SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.o.d"
-  "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/sqlite3_autogen/mocs_compilation.cpp" "SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.o" "gcc" "SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.o.d"
+  "/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/sqlite3/sqlite3.c" "SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.o" "gcc" "SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.o.d"
+  "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/sqlite3_autogen/mocs_compilation.cpp" "SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.o" "gcc" "SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

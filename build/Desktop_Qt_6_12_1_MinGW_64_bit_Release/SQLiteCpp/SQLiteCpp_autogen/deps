@@ -1,0 +1,32 @@
+SQLiteCpp_autogen/timestamp: \
+	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/BasicConfigVersion-AnyNewerVersion.cmake.in \
+	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakePackageConfigHelpers.cmake \
+	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindPackageHandleStandardArgs.cmake \
+	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindPackageMessage.cmake \
+	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindPython.cmake \
+	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindPython/Support.cmake \
+	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/GNUInstallDirs.cmake \
+	C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/WriteBasicConfigVersionFile.cmake \
+	Z:/cplayer/SQLiteCpp/CMakeLists.txt \
+	Z:/cplayer/SQLiteCpp/cmake/SQLiteCppConfig.cmake.in \
+	Z:/cplayer/SQLiteCpp/include/SQLiteCpp/Assertion.h \
+	Z:/cplayer/SQLiteCpp/include/SQLiteCpp/Backup.h \
+	Z:/cplayer/SQLiteCpp/include/SQLiteCpp/Column.h \
+	Z:/cplayer/SQLiteCpp/include/SQLiteCpp/Database.h \
+	Z:/cplayer/SQLiteCpp/include/SQLiteCpp/Exception.h \
+	Z:/cplayer/SQLiteCpp/include/SQLiteCpp/ExecuteMany.h \
+	Z:/cplayer/SQLiteCpp/include/SQLiteCpp/SQLiteCpp.h \
+	Z:/cplayer/SQLiteCpp/include/SQLiteCpp/Savepoint.h \
+	Z:/cplayer/SQLiteCpp/include/SQLiteCpp/Statement.h \
+	Z:/cplayer/SQLiteCpp/include/SQLiteCpp/Transaction.h \
+	Z:/cplayer/SQLiteCpp/include/SQLiteCpp/VariadicBind.h \
+	Z:/cplayer/SQLiteCpp/src/Backup.cpp \
+	Z:/cplayer/SQLiteCpp/src/Column.cpp \
+	Z:/cplayer/SQLiteCpp/src/Database.cpp \
+	Z:/cplayer/SQLiteCpp/src/Exception.cpp \
+	Z:/cplayer/SQLiteCpp/src/Savepoint.cpp \
+	Z:/cplayer/SQLiteCpp/src/Statement.cpp \
+	Z:/cplayer/SQLiteCpp/src/Transaction.cpp \
+	Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Release/.qtcreator/cmake-helper/package-manager.cmake \
+	Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Release/.qtcreator/cmake-helper/qtcreator-project.cmake \
+	C:/Qt/Tools/CMake_64/bin/cmake.exe

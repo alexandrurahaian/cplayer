@@ -1,0 +1,8 @@
+set(__QT_DEPLOY_TARGETS "sqlite3;SQLiteCpp;cplayer")
+set(__QT_DEPLOY_TARGET_sqlite3_FILE "Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Release/SQLiteCpp/sqlite3/libsqlite3.a")
+set(__QT_DEPLOY_TARGET_sqlite3_TYPE STATIC_LIBRARY)
+set(__QT_DEPLOY_TARGET_SQLiteCpp_FILE "Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Release/SQLiteCpp/libSQLiteCpp.a")
+set(__QT_DEPLOY_TARGET_SQLiteCpp_TYPE STATIC_LIBRARY)
+set(__QT_DEPLOY_TARGET_cplayer_FILE "Z:/cplayer/build/Desktop_Qt_6_12_1_MinGW_64_bit_Release/cplayer.exe")
+set(__QT_DEPLOY_TARGET_cplayer_TYPE EXECUTABLE)
+set(__QT_DEPLOY_TARGET_cplayer_RUNTIME_DLLS "C:/Qt/6.12.1/mingw_64/bin/Qt6Widgets.dll;C:/Qt/6.12.1/mingw_64/bin/Qt6Network.dll;C:/Qt/6.12.1/mingw_64/bin/Qt6Gui.dll;C:/Qt/6.12.1/mingw_64/bin/Qt6Core.dll")

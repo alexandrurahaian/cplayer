@@ -161,6 +161,7 @@ void TrackEditor::on_save_btn_clicked()
     }
 
     edited_tracks.clear();
+    deleted_batches.clear();
     model->clear();
     for (const track& _track : current_tracks)
     {

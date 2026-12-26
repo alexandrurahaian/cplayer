@@ -3,7 +3,7 @@
 
 #include <QWidget>
 #include <QStandardItemModel>
-
+#include "track.hpp"
 namespace Ui {
 class add_tracks_window;
 }
@@ -37,11 +37,17 @@ private slots:
 
     void on_add_all_tracks_clicked();
 
+    void on_remove_all_clicked();
+
 private:
     Ui::add_tracks_window *ui;
     void display_message(const QString& msg);
     QStandardItemModel *opened_files_model;
     QStandardItemModel *added_tracks_model;
+    QModelIndex selected_item, selected_track_item;
+    QString title, artist, album, file_path, art_path;
+    std::vector<track> new_tracks, current_tracks;
+    std::atomic<bool> displaying_message{false};
 };
 
 #endif // ADD_TRACKS_WINDOW_H

@@ -53,10 +53,10 @@ RM = /home/alex/Qt/Tools/CMake/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = "/home/alex/Programming/Qt Projects/cplayer2"
+CMAKE_SOURCE_DIR = "/home/alex/Programming/Qt Projects/cplayer"
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug"
+CMAKE_BINARY_DIR = "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug"
 
 # Utility rule file for SQLiteCpp_autogen.
 
@@ -71,9 +71,9 @@ SQLiteCpp/CMakeFiles/SQLiteCpp_autogen: SQLiteCpp/SQLiteCpp_autogen/timestamp
 SQLiteCpp/SQLiteCpp_autogen/timestamp: /home/alex/Qt/6.12.0/gcc_64/libexec/moc
 SQLiteCpp/SQLiteCpp_autogen/timestamp: /home/alex/Qt/6.12.0/gcc_64/libexec/uic
 SQLiteCpp/SQLiteCpp_autogen/timestamp: SQLiteCpp/CMakeFiles/SQLiteCpp_autogen.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Automatic MOC and UIC for target SQLiteCpp"
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp" && /home/alex/Qt/Tools/CMake/bin/cmake -E cmake_autogen "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/CMakeFiles/SQLiteCpp_autogen.dir/AutogenInfo.json" Debug
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp" && /home/alex/Qt/Tools/CMake/bin/cmake -E touch "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/SQLiteCpp_autogen/timestamp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir="/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Automatic MOC and UIC for target SQLiteCpp"
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp" && /home/alex/Qt/Tools/CMake/bin/cmake -E cmake_autogen "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/CMakeFiles/SQLiteCpp_autogen.dir/AutogenInfo.json" Debug
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp" && /home/alex/Qt/Tools/CMake/bin/cmake -E touch "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/SQLiteCpp_autogen/timestamp"
 
 SQLiteCpp_autogen: SQLiteCpp/CMakeFiles/SQLiteCpp_autogen
 SQLiteCpp_autogen: SQLiteCpp/SQLiteCpp_autogen/timestamp
@@ -85,10 +85,10 @@ SQLiteCpp/CMakeFiles/SQLiteCpp_autogen.dir/build: SQLiteCpp_autogen
 .PHONY : SQLiteCpp/CMakeFiles/SQLiteCpp_autogen.dir/build
 
 SQLiteCpp/CMakeFiles/SQLiteCpp_autogen.dir/clean:
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp" && $(CMAKE_COMMAND) -P CMakeFiles/SQLiteCpp_autogen.dir/cmake_clean.cmake
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp" && $(CMAKE_COMMAND) -P CMakeFiles/SQLiteCpp_autogen.dir/cmake_clean.cmake
 .PHONY : SQLiteCpp/CMakeFiles/SQLiteCpp_autogen.dir/clean
 
 SQLiteCpp/CMakeFiles/SQLiteCpp_autogen.dir/depend:
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" "/home/alex/Programming/Qt Projects/cplayer2" "/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp" "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp" "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/CMakeFiles/SQLiteCpp_autogen.dir/DependInfo.cmake" "--color=$(COLOR)"
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" "/home/alex/Programming/Qt Projects/cplayer" "/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp" "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp" "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/CMakeFiles/SQLiteCpp_autogen.dir/DependInfo.cmake" "--color=$(COLOR)"
 .PHONY : SQLiteCpp/CMakeFiles/SQLiteCpp_autogen.dir/depend
 
