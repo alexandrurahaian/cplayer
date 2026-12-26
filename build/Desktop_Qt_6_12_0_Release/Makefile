@@ -470,6 +470,30 @@ database_handler.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cplayer.dir/build.make CMakeFiles/cplayer.dir/database_handler.cpp.s
 .PHONY : database_handler.cpp.s
 
+help_window.o: help_window.cpp.o
+.PHONY : help_window.o
+
+# target to build an object file
+help_window.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cplayer.dir/build.make CMakeFiles/cplayer.dir/help_window.cpp.o
+.PHONY : help_window.cpp.o
+
+help_window.i: help_window.cpp.i
+.PHONY : help_window.i
+
+# target to preprocess a source file
+help_window.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cplayer.dir/build.make CMakeFiles/cplayer.dir/help_window.cpp.i
+.PHONY : help_window.cpp.i
+
+help_window.s: help_window.cpp.s
+.PHONY : help_window.s
+
+# target to generate assembly for a file
+help_window.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cplayer.dir/build.make CMakeFiles/cplayer.dir/help_window.cpp.s
+.PHONY : help_window.cpp.s
+
 main.o: main.cpp.o
 .PHONY : main.o
 
@@ -779,6 +803,9 @@ help:
 	@echo "... database_handler.o"
 	@echo "... database_handler.i"
 	@echo "... database_handler.s"
+	@echo "... help_window.o"
+	@echo "... help_window.i"
+	@echo "... help_window.s"
 	@echo "... main.o"
 	@echo "... main.i"
 	@echo "... main.s"

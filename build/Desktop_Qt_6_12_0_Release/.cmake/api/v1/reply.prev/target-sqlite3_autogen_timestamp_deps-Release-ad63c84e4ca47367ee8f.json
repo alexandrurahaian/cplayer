@@ -1,0 +1,27 @@
+{
+	"backtrace" : 0,
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : 
+		[
+			"SQLiteCpp/sqlite3/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			}
+		]
+	},
+	"id" : "sqlite3_autogen_timestamp_deps::@7bb24b3eac3ba40d74cd",
+	"isGeneratorProvided" : true,
+	"name" : "sqlite3_autogen_timestamp_deps",
+	"paths" : 
+	{
+		"build" : "SQLiteCpp/sqlite3",
+		"source" : "SQLiteCpp/sqlite3"
+	},
+	"sources" : [],
+	"type" : "UTILITY"
+}

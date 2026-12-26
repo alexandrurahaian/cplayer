@@ -58,6 +58,8 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         Fonts/ModernDOS8x16.ttf
         fonts.qrc
         Icons/speaker_crossed_white.png Icons/speaker_white.png
+        help_window.h help_window.cpp help_window.ui
+        versions.h
     )
 else()
     if(ANDROID)

@@ -18,6 +18,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.o.d"
   "CMakeFiles/cplayer.dir/database_handler.cpp.o"
   "CMakeFiles/cplayer.dir/database_handler.cpp.o.d"
+  "CMakeFiles/cplayer.dir/help_window.cpp.o"
+  "CMakeFiles/cplayer.dir/help_window.cpp.o.d"
   "CMakeFiles/cplayer.dir/main.cpp.o"
   "CMakeFiles/cplayer.dir/main.cpp.o.d"
   "CMakeFiles/cplayer.dir/main_window.cpp.o"

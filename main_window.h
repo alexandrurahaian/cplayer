@@ -51,6 +51,7 @@ private slots:
     void on_search_line_edit_textChanged(const QString &arg1);
 
     void on_sidebar_list_clicked(const QModelIndex &index);
+    void on_help_mbtn_triggered();
 
     // VLC
 

@@ -413,6 +413,8 @@ CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.o: \
  /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../track.hpp \
  /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_album_art_display.cpp \
  /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../album_art_display.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_help_window.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../help_window.h \
  /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_main_window.cpp \
  /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../main_window.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QMainWindow \

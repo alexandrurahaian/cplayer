@@ -2,6 +2,7 @@
 #include "EWIEGA46WW/moc_add_playlist_window.cpp"
 #include "EWIEGA46WW/moc_add_tracks_window.cpp"
 #include "EWIEGA46WW/moc_album_art_display.cpp"
+#include "EWIEGA46WW/moc_help_window.cpp"
 #include "EWIEGA46WW/moc_main_window.cpp"
 #include "EWIEGA46WW/moc_playlist_handler_window.cpp"
 #include "EWIEGA46WW/moc_playlist_select_window.cpp"

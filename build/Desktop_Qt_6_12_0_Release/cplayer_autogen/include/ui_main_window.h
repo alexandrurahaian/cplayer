@@ -64,6 +64,7 @@ public:
     QAction *create_playlist_backup_mbtn;
     QAction *create_settings_backup_mbtn;
     QAction *actionNone;
+    QAction *help_mbtn;
     QWidget *centralwidget;
     QLabel *label_3;
     QComboBox *playback_speed_combo;
@@ -102,6 +103,7 @@ public:
     QMenu *menuView;
     QMenu *menuEdit_playlists;
     QMenu *menuBackups;
+    QMenu *helpMenu;
     QStatusBar *statusbar;
 
     void setupUi(QMainWindow *MainWindow)
@@ -174,6 +176,8 @@ public:
         create_settings_backup_mbtn->setObjectName("create_settings_backup_mbtn");
         actionNone = new QAction(MainWindow);
         actionNone->setObjectName("actionNone");
+        help_mbtn = new QAction(MainWindow);
+        help_mbtn->setObjectName("help_mbtn");
         centralwidget = new QWidget(MainWindow);
         centralwidget->setObjectName("centralwidget");
         label_3 = new QLabel(centralwidget);
@@ -401,6 +405,8 @@ public:
         menuEdit_playlists->setObjectName("menuEdit_playlists");
         menuBackups = new QMenu(menubar);
         menuBackups->setObjectName("menuBackups");
+        helpMenu = new QMenu(menubar);
+        helpMenu->setObjectName("helpMenu");
         MainWindow->setMenuBar(menubar);
         statusbar = new QStatusBar(MainWindow);
         statusbar->setObjectName("statusbar");
@@ -411,6 +417,7 @@ public:
         menubar->addAction(menuView->menuAction());
         menubar->addAction(menuEdit_playlists->menuAction());
         menubar->addAction(menuBackups->menuAction());
+        menubar->addAction(helpMenu->menuAction());
         menuFile->addAction(add_tracks);
         menuFile->addAction(new_playlist);
         menuFile->addAction(open_folder);
@@ -439,6 +446,7 @@ public:
         menuBackups->addAction(create_playlist_backup_mbtn);
         menuBackups->addAction(create_statistics_backup_mbtn);
         menuBackups->addAction(create_settings_backup_mbtn);
+        helpMenu->addAction(help_mbtn);
 
         retranslateUi(MainWindow);
 
@@ -481,6 +489,7 @@ public:
         create_playlist_backup_mbtn->setText(QCoreApplication::translate("MainWindow", "Create playlist backup", nullptr));
         create_settings_backup_mbtn->setText(QCoreApplication::translate("MainWindow", "Create settings backup", nullptr));
         actionNone->setText(QCoreApplication::translate("MainWindow", "None", nullptr));
+        help_mbtn->setText(QCoreApplication::translate("MainWindow", "View help", nullptr));
         label_3->setText(QCoreApplication::translate("MainWindow", "volume", nullptr));
         playback_speed_combo->setItemText(0, QCoreApplication::translate("MainWindow", "0.25x", nullptr));
         playback_speed_combo->setItemText(1, QCoreApplication::translate("MainWindow", "0.50x", nullptr));
@@ -532,6 +541,7 @@ public:
         menuView->setTitle(QCoreApplication::translate("MainWindow", "View", nullptr));
         menuEdit_playlists->setTitle(QCoreApplication::translate("MainWindow", "Edit", nullptr));
         menuBackups->setTitle(QCoreApplication::translate("MainWindow", "Backups", nullptr));
+        helpMenu->setTitle(QCoreApplication::translate("MainWindow", "Help", nullptr));
     } // retranslateUi
 
 };

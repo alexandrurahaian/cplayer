@@ -17,6 +17,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp" "CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.o" "gcc" "CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.o.d"
   "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/mocs_compilation.cpp" "CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.o" "gcc" "CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.o.d"
   "/home/alex/Programming/Qt Projects/cplayer/database_handler.cpp" "CMakeFiles/cplayer.dir/database_handler.cpp.o" "gcc" "CMakeFiles/cplayer.dir/database_handler.cpp.o.d"
+  "/home/alex/Programming/Qt Projects/cplayer/help_window.cpp" "CMakeFiles/cplayer.dir/help_window.cpp.o" "gcc" "CMakeFiles/cplayer.dir/help_window.cpp.o.d"
   "/home/alex/Programming/Qt Projects/cplayer/main.cpp" "CMakeFiles/cplayer.dir/main.cpp.o" "gcc" "CMakeFiles/cplayer.dir/main.cpp.o.d"
   "/home/alex/Programming/Qt Projects/cplayer/main_window.cpp" "CMakeFiles/cplayer.dir/main_window.cpp.o" "gcc" "CMakeFiles/cplayer.dir/main_window.cpp.o.d"
   "/home/alex/Programming/Qt Projects/cplayer/network_handler.cpp" "CMakeFiles/cplayer.dir/network_handler.cpp.o" "gcc" "CMakeFiles/cplayer.dir/network_handler.cpp.o.d"

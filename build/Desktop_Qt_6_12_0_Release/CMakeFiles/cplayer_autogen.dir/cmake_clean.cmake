@@ -3,6 +3,7 @@ file(REMOVE_RECURSE
   "cplayer_autogen/include/ui_add_playlist_window.h"
   "cplayer_autogen/include/ui_add_tracks_window.h"
   "cplayer_autogen/include/ui_album_art_display.h"
+  "cplayer_autogen/include/ui_help_window.h"
   "cplayer_autogen/include/ui_main_window.h"
   "cplayer_autogen/include/ui_playlist_handler_window.h"
   "cplayer_autogen/include/ui_playlist_select_window.h"

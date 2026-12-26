@@ -761,11 +761,18 @@ selection-color: transparent;</string>
     <addaction name="create_statistics_backup_mbtn"/>
     <addaction name="create_settings_backup_mbtn"/>
    </widget>
+   <widget class="QMenu" name="helpMenu">
+    <property name="title">
+     <string>Help</string>
+    </property>
+    <addaction name="help_mbtn"/>
+   </widget>
    <addaction name="menuFile"/>
    <addaction name="menuPlayback"/>
    <addaction name="menuView"/>
    <addaction name="menuEdit_playlists"/>
    <addaction name="menuBackups"/>
+   <addaction name="helpMenu"/>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
   <action name="actionPlaylists">
@@ -916,6 +923,11 @@ selection-color: transparent;</string>
   <action name="actionNone">
    <property name="text">
     <string>None</string>
+   </property>
+  </action>
+  <action name="help_mbtn">
+   <property name="text">
+    <string>View help</string>
    </property>
   </action>
  </widget>

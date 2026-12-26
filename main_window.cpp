@@ -25,7 +25,8 @@
 #include <QStandardPaths>
 #include <QCloseEvent>
 #include "network_handler.hpp"
-#include "utility.hpp"
+#include "help_window.h"
+#include "versions.h"
 // TODO: add updater and discord rich presence
 
 vlc_player *vlc_p;
@@ -382,11 +383,11 @@ void MainWindow::refresh_settings()
     if (settings.check_for_updates_on_startup)
     {
         get_latest_version_nr(this, [this](std::string new_ver) {
-            if (new_ver == CURRENT_APPLICATION_VERSION || new_ver == "?.?.?") return;
+            if (new_ver == CPLAYER_VERSION || new_ver == "?.?.?") return;
             QMessageBox box(this);
             box.setText("Version " + QString::fromStdString(new_ver));
             box.setInformativeText("Found a new cplayer version: " + QString::fromStdString(new_ver) + "\n(you can disable this notification from settings)");
-            newest_version_str = std::move(new_ver);
+            NEWEST_CPLAYER_VERSION = std::move(new_ver);
             box.setIcon(QMessageBox::Information);
             box.exec();
         });
@@ -1538,4 +1539,15 @@ void MainWindow::on_mute_unmute_btn_clicked()
     }
 
     vlc_p->set_mute(muted);
+}
+
+void MainWindow::on_help_mbtn_triggered()
+{
+    qDebug() << "ran";
+    help_window *hwd = new help_window();
+    hwd->setAttribute(Qt::WA_DeleteOnClose);
+    hwd->setWindowModality(Qt::ApplicationModal);
+    hwd->show();
+    hwd->raise();
+    hwd->activateWindow();
 }
