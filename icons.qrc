@@ -5,5 +5,11 @@
         <file>Icons/speaker_crossed_white.png</file>
         <file>Icons/speaker_white.png</file>
         <file>Icons/icon.png</file>
+        <file>Icons/play_pause.png</file>
+        <file>Icons/previous.png</file>
+        <file>Icons/repeat.png</file>
+        <file>Icons/shuffle.png</file>
+        <file>Icons/skip.png</file>
+        <file>Icons/stop.png</file>
     </qresource>
 </RCC>

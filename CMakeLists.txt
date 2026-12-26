@@ -102,7 +102,7 @@ endif()
 
 # VLC
 if(WIN32)
-    set(VLC_DIR "F:/vlc-3.0.24-win64/vlc-3.0.24" CACHE PATH "Path to VLC 64-bit installation or SDK")
+    set(VLC_DIR "Z:/cplayer/vlc-3.0.24-win64/vlc-3.0.24" CACHE PATH "Path to VLC 64-bit installation or SDK")
 
     if(EXISTS "${VLC_DIR}/sdk/include/vlc/vlc.h")
         set(VLC_INCLUDE_DIR "${VLC_DIR}/sdk/include")

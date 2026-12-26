@@ -256,30 +256,40 @@ bool save_track(track& _trk)
 }
 bool save_tracks(const std::vector<track>& trk, bool clear_previous)
 {
-    if (trk.empty()) return true;
     try
     {
         SQLite::Database db(DATABASE_NAME, SQLite::OPEN_READWRITE | SQLite::OPEN_CREATE);
-
         SQLite::Transaction transaction(db);
-        SQLite::Statement delete_all(db, "DELETE FROM tracks");
-        SQLite::Statement query(db, "INSERT INTO tracks (plays, title, album, artist, song_path, art_path) VALUES (?, ?, ?, ?, ?, ?)");
-        SQLite::Statement delete_query(db, "DELETE FROM sqlite_sequence WHERE NAME='tracks'");
-        delete_query.exec();
-        if (clear_previous) delete_all.exec();
 
-        for (const track& _track : trk)
+        if (clear_previous)
         {
-            const track_data& data = _track.get_track_data();
-            query.reset();
-            query.bind(1, data.track_plays);
-            query.bind(2, data.title);
-            query.bind(3, data.album);
-            query.bind(4, data.artist);
-            query.bind(5, data.song_path);
-            query.bind(6, (data.art_path.empty() ? "none" : data.art_path));
+            SQLite::Statement delete_all(db, "DELETE FROM tracks");
+            delete_all.exec();
 
-            query.exec();
+            SQLite::Statement delete_seq(db, "DELETE FROM sqlite_sequence WHERE name = 'tracks'");
+            delete_seq.exec();
+        }
+
+        if (!trk.empty())
+        {
+            SQLite::Statement query(
+                db,
+                "INSERT INTO tracks (plays, title, album, artist, song_path, art_path) VALUES (?, ?, ?, ?, ?, ?)"
+                );
+
+            for (const track& _track : trk)
+            {
+                const track_data& data = _track.get_track_data();
+                query.reset();
+                query.clearBindings();
+                query.bind(1, data.track_plays);
+                query.bind(2, data.title);
+                query.bind(3, data.album);
+                query.bind(4, data.artist);
+                query.bind(5, data.song_path);
+                query.bind(6, (data.art_path.empty() ? "none" : data.art_path));
+                query.exec();
+            }
         }
 
         transaction.commit();
@@ -290,8 +300,6 @@ bool save_tracks(const std::vector<track>& trk, bool clear_previous)
         qDebug() << "Failed to save tracks: " << e.getErrorCode() << ' ' << e.what();
         return false;
     }
-
-    return true;
 }
 
 int get_track_plays(const track& trk)

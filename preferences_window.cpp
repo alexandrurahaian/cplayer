@@ -178,48 +178,91 @@ void preferences_window::on_auto_remove_backup_box_toggled(bool checked)
 
 void preferences_window::on_db_path_btn_clicked()
 {
-    QMessageBox mbox(this);
-    mbox.setInformativeText("WARNING! CHANGING YOUR DATABASE LOCATION WILL PERMANENTLY REMOVE YOUR OLD DATABASE FILE! PLEASE ENSURE YOU HAVE A BACKUP READY BEFORE CONTINUING! (CONTINUE ?)");
-    mbox.setText("CHANGING DATABASE LOCATION");
-    mbox.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
-    mbox.setDefaultButton(QMessageBox::Cancel);
-    mbox.setIcon(QMessageBox::Warning);
-    if (mbox.exec() != QMessageBox::Ok) return;
+    QMessageBox choiceBox(this);
+    choiceBox.setWindowTitle(tr("Database Location"));
+    choiceBox.setText(tr("How would you like to change the database location?"));
+    choiceBox.setInformativeText(
+        tr("Open an existing database file to switch to it, or create a new database file.")
+        );
+    choiceBox.setIcon(QMessageBox::Question);
 
-    QSettings q_settings;
+    QPushButton *openBtn = choiceBox.addButton(tr("Open Existing..."), QMessageBox::AcceptRole);
+    QPushButton *createBtn = choiceBox.addButton(tr("Create New..."), QMessageBox::ActionRole);
+    choiceBox.addButton(QMessageBox::Cancel);
+    choiceBox.setDefaultButton(openBtn);
+
+    choiceBox.exec();
+
+    QAbstractButton *clicked = choiceBox.clickedButton();
+    if (!clicked || clicked == choiceBox.button(QMessageBox::Cancel))
+        return;
+
+    const bool openingExisting = (clicked == openBtn);
+
+    if (!openingExisting)
+    {
+        QMessageBox mbox(this);
+        mbox.setInformativeText(
+            "WARNING! CREATING A NEW DATABASE AT A NEW LOCATION WILL PERMANENTLY REMOVE YOUR OLD DATABASE FILE! "
+            "PLEASE ENSURE YOU HAVE A BACKUP READY BEFORE CONTINUING! (CONTINUE ?)"
+            );
+        mbox.setText("CHANGING DATABASE LOCATION");
+        mbox.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
+        mbox.setDefaultButton(QMessageBox::Cancel);
+        mbox.setIcon(QMessageBox::Warning);
+        if (mbox.exec() != QMessageBox::Ok)
+            return;
+    }
 
     const QString defaultDir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
     QDir().mkpath(defaultDir);
+    const QString filter = QObject::tr("SQLite Database (*.sqlite *.db);;All Files (*)");
 
-    const QString chosenPath = QFileDialog::getSaveFileName(
-        this,
-        QObject::tr("Select Database Location"),
-        QDir(defaultDir).filePath(QStringLiteral("music_library.sqlite")),
-        QObject::tr("SQLite Database (*.sqlite *.db);;All Files (*)")
-        );
+    const QString chosenPath = openingExisting
+                                   ? QFileDialog::getOpenFileName(
+                                         this,
+                                         QObject::tr("Open Existing Database"),
+                                         defaultDir,
+                                         filter
+                                         )
+                                   : QFileDialog::getSaveFileName(
+                                         this,
+                                         QObject::tr("Create New Database"),
+                                         QDir(defaultDir).filePath(QStringLiteral("music_library.sqlite")),
+                                         filter
+                                         );
 
-    if (!chosenPath.isEmpty())
+    if (chosenPath.isEmpty())
+        return;
+
+    const QString cleanPath = QDir::cleanPath(chosenPath);
+    const std::string old_path = get_db_path();
+
+    if (!openingExisting)
     {
-        const std::string old_path = get_db_path();
-
         try
         {
-            if (!old_path.empty() && std::filesystem::exists(old_path))
+            if (!old_path.empty() && cleanPath.toStdString() != old_path && std::filesystem::exists(old_path))
                 std::filesystem::remove(old_path);
         }
         catch (const std::filesystem::filesystem_error&)
         {
-            QMessageBox::warning(this, "Failed to remove old database!", "Could not remove old database, old one will be kept!");
+            QMessageBox::warning(
+                this,
+                "Failed to remove old database!",
+                "Could not remove old database, old one will be kept!"
+                );
             return;
         }
-
-        const QString cleanPath = QDir::cleanPath(chosenPath);
-        ui->db_path_text->setText(cleanPath);
-        set_db_name(cleanPath.toStdString());
-        initialise();
-        q_settings.setValue(QStringLiteral("db/path"), cleanPath);
-        q_settings.sync();
     }
+
+    ui->db_path_text->setText(cleanPath);
+    set_db_name(cleanPath.toStdString());
+    initialise();
+
+    QSettings q_settings;
+    q_settings.setValue(QStringLiteral("db/path"), cleanPath);
+    q_settings.sync();
 }
 
 void preferences_window::on_open_backup_folder_btn_clicked()

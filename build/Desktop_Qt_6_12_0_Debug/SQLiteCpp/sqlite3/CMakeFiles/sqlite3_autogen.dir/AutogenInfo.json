@@ -1,30 +1,30 @@
 {
-	"BUILD_DIR" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/sqlite3_autogen",
-	"CMAKE_BINARY_DIR" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug",
-	"CMAKE_CURRENT_BINARY_DIR" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3",
-	"CMAKE_CURRENT_SOURCE_DIR" : "/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/sqlite3",
+	"BUILD_DIR" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/sqlite3_autogen",
+	"CMAKE_BINARY_DIR" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug",
+	"CMAKE_CURRENT_BINARY_DIR" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3",
+	"CMAKE_CURRENT_SOURCE_DIR" : "/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/sqlite3",
 	"CMAKE_EXECUTABLE" : "/home/alex/Qt/Tools/CMake/bin/cmake",
 	"CMAKE_LIST_FILES" : 
 	[
-		"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/sqlite3/CMakeLists.txt",
+		"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/sqlite3/CMakeLists.txt",
 		"/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/GNUInstallDirs.cmake"
 	],
-	"CMAKE_SOURCE_DIR" : "/home/alex/Programming/Qt Projects/cplayer2",
+	"CMAKE_SOURCE_DIR" : "/home/alex/Programming/Qt Projects/cplayer",
 	"CROSS_CONFIG" : false,
-	"DEP_FILE" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/sqlite3_autogen/deps",
+	"DEP_FILE" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/sqlite3_autogen/deps",
 	"DEP_FILE_RULE_NAME" : "sqlite3_autogen/timestamp",
 	"HEADERS" : 
 	[
 		[
-			"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/sqlite3/sqlite3.h",
+			"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/sqlite3/sqlite3.h",
 			"MU",
 			"EWIEGA46WW/moc_sqlite3.cpp",
 			null
 		]
 	],
 	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
-	"INCLUDE_DIR" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/sqlite3_autogen/include",
-	"MOC_COMPILATION_FILE" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/sqlite3_autogen/mocs_compilation.cpp",
+	"INCLUDE_DIR" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/sqlite3_autogen/include",
+	"MOC_COMPILATION_FILE" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/sqlite3_autogen/mocs_compilation.cpp",
 	"MOC_DEFINITIONS" : [ "QT_QML_DEBUG", "SQLITE_ENABLE_COLUMN_METADATA" ],
 	"MOC_DEPEND_FILTERS" : 
 	[
@@ -35,7 +35,7 @@
 	],
 	"MOC_INCLUDES" : 
 	[
-		"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/sqlite3",
+		"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/sqlite3",
 		"/usr/include/c++/14",
 		"/usr/include/x86_64-linux-gnu/c++/14",
 		"/usr/include/c++/14/backward",
@@ -64,21 +64,21 @@
 		"-c",
 		"/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/CMakeCXXCompilerABI.cpp"
 	],
-	"MOC_PREDEFS_FILE" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/sqlite3_autogen/moc_predefs.h",
+	"MOC_PREDEFS_FILE" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/sqlite3_autogen/moc_predefs.h",
 	"MOC_RELAXED_MODE" : false,
 	"MOC_SKIP" : [],
 	"MULTI_CONFIG" : false,
 	"PARALLEL" : 8,
-	"PARSE_CACHE_FILE" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen.dir/ParseCache.txt",
+	"PARSE_CACHE_FILE" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen.dir/ParseCache.txt",
 	"QT_MOC_EXECUTABLE" : "/home/alex/Qt/6.12.0/gcc_64/libexec/moc",
 	"QT_UIC_EXECUTABLE" : "/home/alex/Qt/6.12.0/gcc_64/libexec/uic",
 	"QT_VERSION_MAJOR" : 6,
 	"QT_VERSION_MINOR" : 12,
-	"SETTINGS_FILE" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen.dir/AutogenUsed.txt",
+	"SETTINGS_FILE" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen.dir/AutogenUsed.txt",
 	"SOURCES" : 
 	[
 		[
-			"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/sqlite3/sqlite3.c",
+			"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/sqlite3/sqlite3.c",
 			"MU",
 			null
 		]

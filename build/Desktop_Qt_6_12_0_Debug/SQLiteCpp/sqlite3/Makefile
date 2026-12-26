@@ -57,10 +57,10 @@ RM = /home/alex/Qt/Tools/CMake/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = "/home/alex/Programming/Qt Projects/cplayer2"
+CMAKE_SOURCE_DIR = "/home/alex/Programming/Qt Projects/cplayer"
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug"
+CMAKE_BINARY_DIR = "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug"
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -132,14 +132,14 @@ install/strip/fast: preinstall/fast
 
 # The main all target
 all: cmake_check_build_system
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" && $(CMAKE_COMMAND) -E cmake_progress_start "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3//CMakeFiles/progress.marks"
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 SQLiteCpp/sqlite3/all
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" 0
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" && $(CMAKE_COMMAND) -E cmake_progress_start "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/sqlite3//CMakeFiles/progress.marks"
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 SQLiteCpp/sqlite3/all
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles" 0
 .PHONY : all
 
 # The main clean target
 clean:
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 SQLiteCpp/sqlite3/clean
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 SQLiteCpp/sqlite3/clean
 .PHONY : clean
 
 # The main clean target
@@ -148,22 +148,22 @@ clean/fast: clean
 
 # Prepare targets for installation.
 preinstall: all
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 SQLiteCpp/sqlite3/preinstall
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 SQLiteCpp/sqlite3/preinstall
 .PHONY : preinstall
 
 # Prepare targets for installation.
 preinstall/fast:
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 SQLiteCpp/sqlite3/preinstall
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 SQLiteCpp/sqlite3/preinstall
 .PHONY : preinstall/fast
 
 # clear depends
 depend:
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
 # Convenience name for target.
 SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/rule:
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/rule
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/rule
 .PHONY : SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/rule
 
 # Convenience name for target.
@@ -172,12 +172,12 @@ sqlite3: SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/rule
 
 # fast build rule for target.
 sqlite3/fast:
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/build.make SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/build
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/build.make SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/build
 .PHONY : sqlite3/fast
 
 # Convenience name for target.
 SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen_timestamp_deps.dir/rule:
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen_timestamp_deps.dir/rule
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen_timestamp_deps.dir/rule
 .PHONY : SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen_timestamp_deps.dir/rule
 
 # Convenience name for target.
@@ -186,12 +186,12 @@ sqlite3_autogen_timestamp_deps: SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen_tim
 
 # fast build rule for target.
 sqlite3_autogen_timestamp_deps/fast:
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen_timestamp_deps.dir/build.make SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen_timestamp_deps.dir/build
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen_timestamp_deps.dir/build.make SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen_timestamp_deps.dir/build
 .PHONY : sqlite3_autogen_timestamp_deps/fast
 
 # Convenience name for target.
 SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen.dir/rule:
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen.dir/rule
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen.dir/rule
 .PHONY : SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen.dir/rule
 
 # Convenience name for target.
@@ -200,7 +200,7 @@ sqlite3_autogen: SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen.dir/rule
 
 # fast build rule for target.
 sqlite3_autogen/fast:
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen.dir/build.make SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen.dir/build
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen.dir/build.make SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen.dir/build
 .PHONY : sqlite3_autogen/fast
 
 sqlite3.o: sqlite3.c.o
@@ -208,7 +208,7 @@ sqlite3.o: sqlite3.c.o
 
 # target to build an object file
 sqlite3.c.o:
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/build.make SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.o
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/build.make SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.o
 .PHONY : sqlite3.c.o
 
 sqlite3.i: sqlite3.c.i
@@ -216,7 +216,7 @@ sqlite3.i: sqlite3.c.i
 
 # target to preprocess a source file
 sqlite3.c.i:
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/build.make SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.i
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/build.make SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.i
 .PHONY : sqlite3.c.i
 
 sqlite3.s: sqlite3.c.s
@@ -224,7 +224,7 @@ sqlite3.s: sqlite3.c.s
 
 # target to generate assembly for a file
 sqlite3.c.s:
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/build.make SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.s
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/build.make SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.s
 .PHONY : sqlite3.c.s
 
 sqlite3_autogen/mocs_compilation.o: sqlite3_autogen/mocs_compilation.cpp.o
@@ -232,7 +232,7 @@ sqlite3_autogen/mocs_compilation.o: sqlite3_autogen/mocs_compilation.cpp.o
 
 # target to build an object file
 sqlite3_autogen/mocs_compilation.cpp.o:
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/build.make SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.o
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/build.make SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.o
 .PHONY : sqlite3_autogen/mocs_compilation.cpp.o
 
 sqlite3_autogen/mocs_compilation.i: sqlite3_autogen/mocs_compilation.cpp.i
@@ -240,7 +240,7 @@ sqlite3_autogen/mocs_compilation.i: sqlite3_autogen/mocs_compilation.cpp.i
 
 # target to preprocess a source file
 sqlite3_autogen/mocs_compilation.cpp.i:
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/build.make SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.i
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/build.make SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.i
 .PHONY : sqlite3_autogen/mocs_compilation.cpp.i
 
 sqlite3_autogen/mocs_compilation.s: sqlite3_autogen/mocs_compilation.cpp.s
@@ -248,7 +248,7 @@ sqlite3_autogen/mocs_compilation.s: sqlite3_autogen/mocs_compilation.cpp.s
 
 # target to generate assembly for a file
 sqlite3_autogen/mocs_compilation.cpp.s:
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/build.make SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.s
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" && $(MAKE) $(MAKESILENT) -f SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/build.make SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3_autogen/mocs_compilation.cpp.s
 .PHONY : sqlite3_autogen/mocs_compilation.cpp.s
 
 # Help Target
@@ -283,6 +283,6 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

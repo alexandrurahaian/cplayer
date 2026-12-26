@@ -1,14 +1,14 @@
 {
-	"BUILD_DIR" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/SQLiteCpp_autogen",
-	"CMAKE_BINARY_DIR" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug",
-	"CMAKE_CURRENT_BINARY_DIR" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp",
-	"CMAKE_CURRENT_SOURCE_DIR" : "/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp",
+	"BUILD_DIR" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/SQLiteCpp_autogen",
+	"CMAKE_BINARY_DIR" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug",
+	"CMAKE_CURRENT_BINARY_DIR" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp",
+	"CMAKE_CURRENT_SOURCE_DIR" : "/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp",
 	"CMAKE_EXECUTABLE" : "/home/alex/Qt/Tools/CMake/bin/cmake",
 	"CMAKE_LIST_FILES" : 
 	[
-		"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/CMakeLists.txt",
-		"/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/.qtcreator/cmake-helper/qtcreator-project.cmake",
-		"/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/.qtcreator/cmake-helper/package-manager.cmake",
+		"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/CMakeLists.txt",
+		"/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/.qtcreator/cmake-helper/qtcreator-project.cmake",
+		"/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/.qtcreator/cmake-helper/package-manager.cmake",
 		"/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/FindThreads.cmake",
 		"/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/CheckLibraryExists.cmake",
 		"/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/CheckIncludeFile.cmake",
@@ -19,94 +19,94 @@
 		"/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/CMakePackageConfigHelpers.cmake",
 		"/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/WriteBasicConfigVersionFile.cmake",
 		"/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/BasicConfigVersion-AnyNewerVersion.cmake.in",
-		"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/cmake/SQLiteCppConfig.cmake.in",
+		"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/cmake/SQLiteCppConfig.cmake.in",
 		"/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/FindPython.cmake",
 		"/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/FindPython/Support.cmake",
 		"/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/FindPackageHandleStandardArgs.cmake",
 		"/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/FindPackageMessage.cmake"
 	],
-	"CMAKE_SOURCE_DIR" : "/home/alex/Programming/Qt Projects/cplayer2",
+	"CMAKE_SOURCE_DIR" : "/home/alex/Programming/Qt Projects/cplayer",
 	"CROSS_CONFIG" : false,
-	"DEP_FILE" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/SQLiteCpp_autogen/deps",
+	"DEP_FILE" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/SQLiteCpp_autogen/deps",
 	"DEP_FILE_RULE_NAME" : "SQLiteCpp_autogen/timestamp",
 	"HEADERS" : 
 	[
 		[
-			"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/cmake/SQLiteCppConfig.cmake.in",
+			"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/cmake/SQLiteCppConfig.cmake.in",
 			"MU",
 			"C3AU2SSDEK/moc_SQLiteCppConfig.cmake.cpp",
 			null
 		],
 		[
-			"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Assertion.h",
+			"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Assertion.h",
 			"MU",
 			"T6ZYMMZZT5/moc_Assertion.cpp",
 			null
 		],
 		[
-			"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Backup.h",
+			"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Backup.h",
 			"MU",
 			"T6ZYMMZZT5/moc_Backup.cpp",
 			null
 		],
 		[
-			"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Column.h",
+			"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Column.h",
 			"MU",
 			"T6ZYMMZZT5/moc_Column.cpp",
 			null
 		],
 		[
-			"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Database.h",
+			"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Database.h",
 			"MU",
 			"T6ZYMMZZT5/moc_Database.cpp",
 			null
 		],
 		[
-			"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Exception.h",
+			"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Exception.h",
 			"MU",
 			"T6ZYMMZZT5/moc_Exception.cpp",
 			null
 		],
 		[
-			"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/ExecuteMany.h",
+			"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/include/SQLiteCpp/ExecuteMany.h",
 			"MU",
 			"T6ZYMMZZT5/moc_ExecuteMany.cpp",
 			null
 		],
 		[
-			"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/SQLiteCpp.h",
+			"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/include/SQLiteCpp/SQLiteCpp.h",
 			"MU",
 			"T6ZYMMZZT5/moc_SQLiteCpp.cpp",
 			null
 		],
 		[
-			"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Savepoint.h",
+			"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Savepoint.h",
 			"MU",
 			"T6ZYMMZZT5/moc_Savepoint.cpp",
 			null
 		],
 		[
-			"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Statement.h",
+			"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Statement.h",
 			"MU",
 			"T6ZYMMZZT5/moc_Statement.cpp",
 			null
 		],
 		[
-			"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Transaction.h",
+			"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Transaction.h",
 			"MU",
 			"T6ZYMMZZT5/moc_Transaction.cpp",
 			null
 		],
 		[
-			"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/VariadicBind.h",
+			"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/include/SQLiteCpp/VariadicBind.h",
 			"MU",
 			"T6ZYMMZZT5/moc_VariadicBind.cpp",
 			null
 		]
 	],
 	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
-	"INCLUDE_DIR" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/SQLiteCpp_autogen/include",
-	"MOC_COMPILATION_FILE" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/SQLiteCpp_autogen/mocs_compilation.cpp",
+	"INCLUDE_DIR" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/SQLiteCpp_autogen/include",
+	"MOC_COMPILATION_FILE" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/SQLiteCpp_autogen/mocs_compilation.cpp",
 	"MOC_DEFINITIONS" : [ "QT_QML_DEBUG", "SQLITE_ENABLE_COLUMN_METADATA" ],
 	"MOC_DEPEND_FILTERS" : 
 	[
@@ -117,8 +117,8 @@
 	],
 	"MOC_INCLUDES" : 
 	[
-		"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/include",
-		"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/sqlite3",
+		"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/include",
+		"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/sqlite3",
 		"/usr/include/c++/14",
 		"/usr/include/x86_64-linux-gnu/c++/14",
 		"/usr/include/c++/14/backward",
@@ -147,51 +147,51 @@
 		"-c",
 		"/home/alex/Qt/Tools/CMake/share/cmake-3.30/Modules/CMakeCXXCompilerABI.cpp"
 	],
-	"MOC_PREDEFS_FILE" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/SQLiteCpp_autogen/moc_predefs.h",
+	"MOC_PREDEFS_FILE" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/SQLiteCpp_autogen/moc_predefs.h",
 	"MOC_RELAXED_MODE" : false,
 	"MOC_SKIP" : [],
 	"MULTI_CONFIG" : false,
 	"PARALLEL" : 8,
-	"PARSE_CACHE_FILE" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/CMakeFiles/SQLiteCpp_autogen.dir/ParseCache.txt",
+	"PARSE_CACHE_FILE" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/CMakeFiles/SQLiteCpp_autogen.dir/ParseCache.txt",
 	"QT_MOC_EXECUTABLE" : "/home/alex/Qt/6.12.0/gcc_64/libexec/moc",
 	"QT_UIC_EXECUTABLE" : "/home/alex/Qt/6.12.0/gcc_64/libexec/uic",
 	"QT_VERSION_MAJOR" : 6,
 	"QT_VERSION_MINOR" : 12,
-	"SETTINGS_FILE" : "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/CMakeFiles/SQLiteCpp_autogen.dir/AutogenUsed.txt",
+	"SETTINGS_FILE" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/SQLiteCpp/CMakeFiles/SQLiteCpp_autogen.dir/AutogenUsed.txt",
 	"SOURCES" : 
 	[
 		[
-			"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/src/Backup.cpp",
+			"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/src/Backup.cpp",
 			"MU",
 			null
 		],
 		[
-			"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/src/Column.cpp",
+			"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/src/Column.cpp",
 			"MU",
 			null
 		],
 		[
-			"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/src/Database.cpp",
+			"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/src/Database.cpp",
 			"MU",
 			null
 		],
 		[
-			"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/src/Exception.cpp",
+			"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/src/Exception.cpp",
 			"MU",
 			null
 		],
 		[
-			"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/src/Savepoint.cpp",
+			"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/src/Savepoint.cpp",
 			"MU",
 			null
 		],
 		[
-			"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/src/Statement.cpp",
+			"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/src/Statement.cpp",
 			"MU",
 			null
 		],
 		[
-			"/home/alex/Programming/Qt Projects/cplayer2/SQLiteCpp/src/Transaction.cpp",
+			"/home/alex/Programming/Qt Projects/cplayer/SQLiteCpp/src/Transaction.cpp",
 			"MU",
 			null
 		]

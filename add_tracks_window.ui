@@ -371,6 +371,19 @@
     <number>0</number>
    </property>
   </widget>
+  <widget class="QPushButton" name="remove_all">
+   <property name="geometry">
+    <rect>
+     <x>303</x>
+     <y>5</y>
+     <width>131</width>
+     <height>23</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Remove all</string>
+   </property>
+  </widget>
  </widget>
  <resources>
   <include location="icons.qrc"/>

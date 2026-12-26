@@ -53,10 +53,10 @@ RM = /home/alex/Qt/Tools/CMake/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = "/home/alex/Programming/Qt Projects/cplayer2"
+CMAKE_SOURCE_DIR = "/home/alex/Programming/Qt Projects/cplayer"
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug"
+CMAKE_BINARY_DIR = "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug"
 
 # Utility rule file for cplayer_autogen_timestamp_deps.
 
@@ -78,6 +78,6 @@ CMakeFiles/cplayer_autogen_timestamp_deps.dir/clean:
 .PHONY : CMakeFiles/cplayer_autogen_timestamp_deps.dir/clean
 
 CMakeFiles/cplayer_autogen_timestamp_deps.dir/depend:
-	cd "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" "/home/alex/Programming/Qt Projects/cplayer2" "/home/alex/Programming/Qt Projects/cplayer2" "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug" "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Debug/CMakeFiles/cplayer_autogen_timestamp_deps.dir/DependInfo.cmake" "--color=$(COLOR)"
+	cd "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" "/home/alex/Programming/Qt Projects/cplayer" "/home/alex/Programming/Qt Projects/cplayer" "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug" "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Debug/CMakeFiles/cplayer_autogen_timestamp_deps.dir/DependInfo.cmake" "--color=$(COLOR)"
 .PHONY : CMakeFiles/cplayer_autogen_timestamp_deps.dir/depend
 

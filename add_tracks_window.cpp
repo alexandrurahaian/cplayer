@@ -12,14 +12,10 @@
 #include <vlc/vlc.h>
 #include "track.hpp"
 #include <vector>
-#include <thread>
-#include <chrono>
+#include <QTimer>
+#include <QPointer>
+#include <atomic>
 #include "backup_handler.h"
-
-QModelIndex selected_item, selected_track_item;
-QString title, artist, album, file_path, art_path;
-std::vector<track> new_tracks, current_tracks;
-bool displaying_message = false;
 
 add_tracks_window::add_tracks_window(QWidget *parent)
     : QWidget(parent)
@@ -50,20 +46,18 @@ add_tracks_window::~add_tracks_window()
 
 void add_tracks_window::display_message(const QString& warn_text)
 {
-    if (displaying_message)
+    if (displaying_message.exchange(true))
         return;
 
-    const auto display = [this, warn_text]()
-    {
-        displaying_message = true;
-        ui->error_display->setText(warn_text);
-        std::this_thread::sleep_for(std::chrono::seconds(3));
-        ui->error_display->setText("");
-        displaying_message = false;
-    };
+    ui->error_display->setText(warn_text);
 
-    std::thread t(display);
-    t.detach();
+    QPointer<add_tracks_window> self(this);
+    QTimer::singleShot(3000, this, [self]() {
+        if (!self || !self->ui)
+            return;
+        self->ui->error_display->clear();
+        self->displaying_message.store(false);
+    });
 }
 
 void add_tracks_window::on_open_file_clicked()
@@ -255,13 +249,13 @@ void add_tracks_window::on_save_and_exit_clicked()
 
 void add_tracks_window::on_remove_selected_files_clicked()
 {
+    if (!selected_item.isValid()) return;
     opened_files_model->removeRow(selected_item.row());
     std::string text = "Opened files: (" + std::to_string(opened_files_model->rowCount()) + ')';
     QString labelText = QString::fromStdString(text);
 
     ui->files_count_display->setText(labelText);
 }
-
 
 void add_tracks_window::on_remove_selected_tracks_clicked()
 {
@@ -298,43 +292,95 @@ void add_tracks_window::on_add_all_tracks_clicked()
     box.setText("Are you sure you want to add all tracks?");
     box.setStandardButtons(QMessageBox::Yes | QMessageBox::Cancel);
     box.setDefaultButton(QMessageBox::Yes);
-    int ret = box.exec();
+    const int ret = box.exec();
     if (ret != QMessageBox::Yes)
         return;
 
+    current_tracks = get_tracks();
     new_tracks.clear();
+    added_tracks_model->clear();
 
-    for (int i = 0; i < opened_files_model->rowCount(); i++)
+    for (const track& t : current_tracks)
     {
-        bool already_exists = false;
+        const track_data& existing_data = t.get_track_data();
+        auto* existing_item = new QStandardItem(QString::fromStdString(existing_data.title));
+        existing_item->setData(QString::fromStdString(existing_data.song_path), Qt::UserRole);
+        added_tracks_model->appendRow(existing_item);
+    }
+
+    const QString shared_album = ui->album_edit->text().trimmed();
+    const QString shared_artist = ui->artist_edit->text().trimmed();
+    const QString shared_art = ui->image_edit->text().trimmed();
+
+    for (int i = 0; i < opened_files_model->rowCount(); ++i)
+    {
         const QStandardItem* opened_item = opened_files_model->item(i, 0);
+        if (!opened_item)
+            continue;
 
-        const std::string text = opened_item->text().toStdString();
-        const std::string file_path = opened_item->data(Qt::UserRole).toString().toStdString();
+        const QString title_q = opened_item->text();
+        const QString path_q = opened_item->data(Qt::UserRole).toString();
+        const std::string title = title_q.toStdString();
+        const std::string file_path = path_q.toStdString();
 
-        for (int j = 0; j < added_tracks_model->rowCount(); j++)
+        bool already_exists = false;
+
+        for (const track& t : current_tracks)
         {
-            const QStandardItem* added_item = added_tracks_model->item(j, 0);
-
-            const std::string added_i_text = added_item->text().toStdString();
-            const std::string added_i_file_path = added_item->data(Qt::UserRole).toString().toStdString();
-
-            if (text == added_i_text || file_path == added_i_file_path)
+            if (t.get_track_data().song_path == file_path)
             {
                 already_exists = true;
                 break;
             }
         }
 
-        if (already_exists) continue;
+        if (!already_exists)
+        {
+            for (int j = 0; j < added_tracks_model->rowCount(); ++j)
+            {
+                const QStandardItem* added_item = added_tracks_model->item(j, 0);
+                if (!added_item)
+                    continue;
 
-        QStandardItem* item = new QStandardItem(opened_item->text());
-        item->setData(opened_item->data(Qt::UserRole).toString(), Qt::UserRole);
+                if (added_item->data(Qt::UserRole).toString() == path_q)
+                {
+                    already_exists = true;
+                    break;
+                }
+            }
+        }
+
+        if (already_exists)
+            continue;
+
+        auto* item = new QStandardItem(title_q);
+        item->setData(path_q, Qt::UserRole);
         added_tracks_model->appendRow(item);
+
         track_data data;
-        data.title = text;
+        data.title = title;
         data.song_path = file_path;
-        new_tracks.push_back({data});
+        data.album = shared_album.isEmpty() ? "unknown" : shared_album.toStdString();
+        data.artist = shared_artist.isEmpty() ? "unknown" : shared_artist.toStdString();
+        data.art_path = shared_art.isEmpty() ? "none" : shared_art.toStdString();
+        new_tracks.emplace_back(data);
     }
-    ui->added_tracks_display->setText("Added tracks (" + QString::fromStdString(std::to_string(current_tracks.size())) + "): ");
+
+    ui->added_tracks_display->setText(
+        "Added tracks (" + QString::number(new_tracks.size()) + " new / " +
+        QString::number(added_tracks_model->rowCount()) + " total): "
+        );
 }
+
+void add_tracks_window::on_remove_all_clicked()
+{
+    opened_files_model->clear();
+    selected_item = QModelIndex();
+
+    if (ui->files_display->selectionModel()) {
+        ui->files_display->selectionModel()->clearSelection();
+    }
+
+    ui->files_count_display->setText("Opened files: (0)");
+}
+

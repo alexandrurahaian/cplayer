@@ -35,7 +35,7 @@ private slots:
     void on_new_playlist_triggered();
     void on_open_files_triggered();
     void on_quit_mbtn_triggered();
-    void on_clear_opened_mbtn_triggered();
+    bool on_clear_opened_mbtn_triggered();
     void on_playback_speed_combo_currentIndexChanged(int index);
     void on_pause_play_btn_clicked();
     void on_stop_btn_clicked();
@@ -91,7 +91,7 @@ private:
     void start_title_updating();
     void stop_title_updating();
     void set_status(QString new_status);
-    void load_playlist(playlist playlist_to_load);
+    void load_playlist(std::unique_ptr<playlist> playlist_to_load);
     void update_selected_sidebar_list_item(int index, bool all_off = false);
     void increment_play();
     void refresh_settings();
@@ -100,6 +100,8 @@ private:
 
     void updateMuteIcon();
     bool isDarkThemeActive() const;
+
+    void reset_for_db_change();
 
     QStandardItemModel* sidebar_model = new QStandardItemModel(this);
 protected:
