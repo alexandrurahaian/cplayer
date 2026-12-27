@@ -68,7 +68,6 @@ void MainWindow::start_title_updating()
 {
     if (!current_track) return;
 
-    // Stop any previous thread before spawning a new one
     stop_title_updating();
 
     QString raw_title;
@@ -149,8 +148,13 @@ void MainWindow::increment_play()
     }
 
     if (!found)
+    {
         QMessageBox::warning(this, "Couldn't increment track plays!", "Could not increment track plays for: " + QString::fromStdString(data.title));
+        return;
+    }
 
+    if (stat_handler)
+        stat_handler->increment_total_listened_tracks();
 }
 
 void MainWindow::update_selected_sidebar_list_item(int index, bool all_off)

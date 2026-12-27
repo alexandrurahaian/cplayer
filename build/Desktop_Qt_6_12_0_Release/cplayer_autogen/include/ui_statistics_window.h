@@ -73,6 +73,8 @@ public:
     QLabel *label_14;
     QLabel *current_session_time;
     QHBoxLayout *horizontalLayout_14;
+    QLabel *label_16;
+    QLabel *total_listened_tracks;
     QPushButton *refresh_btn;
     QLabel *label_15;
     QComboBox *unit_combo;
@@ -341,6 +343,18 @@ public:
 
         horizontalLayout_14 = new QHBoxLayout();
         horizontalLayout_14->setObjectName("horizontalLayout_14");
+        label_16 = new QLabel(verticalLayoutWidget_2);
+        label_16->setObjectName("label_16");
+        label_16->setAlignment(Qt::AlignmentFlag::AlignCenter);
+
+        horizontalLayout_14->addWidget(label_16);
+
+        total_listened_tracks = new QLabel(verticalLayoutWidget_2);
+        total_listened_tracks->setObjectName("total_listened_tracks");
+        total_listened_tracks->setAlignment(Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter);
+
+        horizontalLayout_14->addWidget(total_listened_tracks);
+
 
         verticalLayout_2->addLayout(horizontalLayout_14);
 
@@ -405,6 +419,8 @@ public:
         total_listening_time->setText(QCoreApplication::translate("statistics_window", "0", nullptr));
         label_14->setText(QCoreApplication::translate("statistics_window", "Current session time:", nullptr));
         current_session_time->setText(QCoreApplication::translate("statistics_window", "0", nullptr));
+        label_16->setText(QCoreApplication::translate("statistics_window", "Total listened tracks:", nullptr));
+        total_listened_tracks->setText(QCoreApplication::translate("statistics_window", "0", nullptr));
         statistics_tab->setTabText(statistics_tab->indexOf(stat_tab_2), QCoreApplication::translate("statistics_window", "Page 2", nullptr));
         refresh_btn->setText(QCoreApplication::translate("statistics_window", "\342\237\263 Refresh", nullptr));
         label_15->setText(QCoreApplication::translate("statistics_window", "Unit:", nullptr));

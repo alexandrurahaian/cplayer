@@ -72,19 +72,19 @@
 			{
 				"command" : 4,
 				"file" : 1,
-				"line" : 94,
+				"line" : 96,
 				"parent" : 0
 			},
 			{
 				"command" : 5,
 				"file" : 1,
-				"line" : 71,
+				"line" : 73,
 				"parent" : 0
 			},
 			{
 				"command" : 5,
 				"file" : 1,
-				"line" : 148,
+				"line" : 150,
 				"parent" : 0
 			},
 			{
@@ -361,8 +361,8 @@
 				40,
 				45,
 				52,
-				65,
-				66
+				67,
+				68
 			]
 		}
 	],
@@ -503,8 +503,8 @@
 				40,
 				45,
 				52,
-				65,
-				66
+				67,
+				68
 			]
 		},
 		{
@@ -530,7 +530,6 @@
 				44,
 				51,
 				54,
-				55,
 				56,
 				57,
 				58,
@@ -538,7 +537,9 @@
 				60,
 				61,
 				62,
-				63
+				63,
+				64,
+				65
 			]
 		},
 		{
@@ -575,16 +576,17 @@
 			"sourceIndexes" : 
 			[
 				47,
-				64
+				55,
+				66
 			]
 		},
 		{
 			"name" : "CMake Rules",
 			"sourceIndexes" : 
 			[
-				67,
-				68,
-				69
+				69,
+				70,
+				71
 			]
 		}
 	],
@@ -878,6 +880,16 @@
 			"backtrace" : 4,
 			"path" : "help_window.ui",
 			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 4,
+			"path" : "versions.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 4,
+			"path" : "README.md",
+			"sourceGroupIndex" : 4
 		},
 		{
 			"backtrace" : 0,
