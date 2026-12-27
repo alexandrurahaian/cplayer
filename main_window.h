@@ -81,6 +81,7 @@ private slots:
     void on_seek_slider_sliderReleased();
 
     void on_mute_unmute_btn_clicked();
+    void on_open_bkp_folder_mbtn_triggered();
 
 private:
     Ui::MainWindow *ui;

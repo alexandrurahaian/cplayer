@@ -88,7 +88,8 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
         "on_actionNone_triggered",
         "on_seek_slider_sliderPressed",
         "on_seek_slider_sliderReleased",
-        "on_mute_unmute_btn_clicked"
+        "on_mute_unmute_btn_clicked",
+        "on_open_bkp_folder_mbtn_triggered"
     };
 
     QtMocHelpers::UintData qt_methods {
@@ -192,6 +193,8 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
         QtMocHelpers::SlotData<void()>(49, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'on_mute_unmute_btn_clicked'
         QtMocHelpers::SlotData<void()>(50, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'on_open_bkp_folder_mbtn_triggered'
+        QtMocHelpers::SlotData<void()>(51, 2, QMC::AccessPrivate, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -260,6 +263,7 @@ void MainWindow::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
         case 41: _t->on_seek_slider_sliderPressed(); break;
         case 42: _t->on_seek_slider_sliderReleased(); break;
         case 43: _t->on_mute_unmute_btn_clicked(); break;
+        case 44: _t->on_open_bkp_folder_mbtn_triggered(); break;
         default: ;
         }
     }
@@ -284,14 +288,14 @@ int MainWindow::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 44)
+        if (_id < 45)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 44;
+        _id -= 45;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 44)
+        if (_id < 45)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 44;
+        _id -= 45;
     }
     return _id;
 }

@@ -713,6 +713,7 @@ selection-color: transparent;</string>
     <addaction name="open_files"/>
     <addaction name="clear_opened_mbtn"/>
     <addaction name="separator"/>
+    <addaction name="open_bkp_folder_mbtn"/>
     <addaction name="quit_mbtn"/>
    </widget>
    <widget class="QMenu" name="menuPlayback">
@@ -928,6 +929,14 @@ selection-color: transparent;</string>
   <action name="help_mbtn">
    <property name="text">
     <string>View help</string>
+   </property>
+  </action>
+  <action name="open_bkp_folder_mbtn">
+   <property name="enabled">
+    <bool>false</bool>
+   </property>
+   <property name="text">
+    <string>Open backups folder</string>
    </property>
   </action>
  </widget>

@@ -65,6 +65,7 @@ public:
     QAction *create_settings_backup_mbtn;
     QAction *actionNone;
     QAction *help_mbtn;
+    QAction *open_bkp_folder_mbtn;
     QWidget *centralwidget;
     QLabel *label_3;
     QComboBox *playback_speed_combo;
@@ -178,6 +179,9 @@ public:
         actionNone->setObjectName("actionNone");
         help_mbtn = new QAction(MainWindow);
         help_mbtn->setObjectName("help_mbtn");
+        open_bkp_folder_mbtn = new QAction(MainWindow);
+        open_bkp_folder_mbtn->setObjectName("open_bkp_folder_mbtn");
+        open_bkp_folder_mbtn->setEnabled(false);
         centralwidget = new QWidget(MainWindow);
         centralwidget->setObjectName("centralwidget");
         label_3 = new QLabel(centralwidget);
@@ -424,6 +428,7 @@ public:
         menuFile->addAction(open_files);
         menuFile->addAction(clear_opened_mbtn);
         menuFile->addSeparator();
+        menuFile->addAction(open_bkp_folder_mbtn);
         menuFile->addAction(quit_mbtn);
         menuPlayback->addSeparator();
         menuPlayback->addAction(actionPlay_Pause);
@@ -490,6 +495,7 @@ public:
         create_settings_backup_mbtn->setText(QCoreApplication::translate("MainWindow", "Create settings backup", nullptr));
         actionNone->setText(QCoreApplication::translate("MainWindow", "None", nullptr));
         help_mbtn->setText(QCoreApplication::translate("MainWindow", "View help", nullptr));
+        open_bkp_folder_mbtn->setText(QCoreApplication::translate("MainWindow", "Open backups folder", nullptr));
         label_3->setText(QCoreApplication::translate("MainWindow", "volume", nullptr));
         playback_speed_combo->setItemText(0, QCoreApplication::translate("MainWindow", "0.25x", nullptr));
         playback_speed_combo->setItemText(1, QCoreApplication::translate("MainWindow", "0.50x", nullptr));

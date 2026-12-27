@@ -25,6 +25,7 @@
 #include <QStandardPaths>
 #include <QCloseEvent>
 #include "network_handler.hpp"
+#include <QDesktopServices>
 #include "help_window.h"
 #include "versions.h"
 // TODO: add updater and discord rich presence
@@ -468,6 +469,7 @@ MainWindow::MainWindow(QWidget *parent)
     ui->loop_status_display2->setVisible(true);
     ui->shuffle_status_display->setVisible(false);
     updateMuteIcon();
+    ui->open_bkp_folder_mbtn->setEnabled((std::filesystem::exists(settings.backup_dir_path) && std::filesystem::is_directory(settings.backup_dir_path)));
 }
 
 bool MainWindow::save_all()
@@ -1554,4 +1556,15 @@ void MainWindow::on_help_mbtn_triggered()
     hwd->show();
     hwd->raise();
     hwd->activateWindow();
+}
+
+void MainWindow::on_open_bkp_folder_mbtn_triggered()
+{
+    if (!std::filesystem::exists(settings.backup_dir_path) || !std::filesystem::is_directory(settings.backup_dir_path))
+    {
+        ui->open_bkp_folder_mbtn->setEnabled(false);
+        return;
+    }
+
+    QDesktopServices::openUrl(QUrl::fromLocalFile(QString::fromStdString(settings.backup_dir_path)));
 }
