@@ -104,7 +104,7 @@ void preferences_window::on_confirm_btn_clicked()
         g_settings.backup_remove_time = ui->backup_age_spinb->value();
 
     if (g_settings.auto_create_backup)
-        create_full_backup(g_settings.backup_dir_path);
+        create_automatic_backup(g_settings.backup_dir_path);
 
     if (!save_settings(g_settings))
     {

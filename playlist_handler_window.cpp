@@ -392,7 +392,7 @@ void PlaylistHandlerWindow::on_pushButton_2_clicked()
 
     const auto& settings = get_settings();
     if (settings.auto_create_backup)
-        create_full_backup(settings.backup_dir_path);
+        create_automatic_backup(settings.backup_dir_path);
 
     bool success = update_playlist(loaded_playlist.p_name(), {name, plays, tracks, cover_art_path});
     if (!success)

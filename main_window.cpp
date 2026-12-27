@@ -558,12 +558,28 @@ void MainWindow::on_import_backup_mbtn_triggered()
     std::string path = QFileDialog::getOpenFileName(this,
                                                 "Choose a valid backup file...",
                                                 open_p,
-                                                tr("COMPLETE BACKUP FILE (*.cpb);;PLAYLIST BACKUP FILE (*.cpbp);;STATISTICS BACKUP FILE (*.cpbs);;SETTINGS BACKUP FILE (*.cpbss);;TRACKS BACKUP FILE (*.cpbt)")).toStdString();
+                                                    tr("COMPLETE BACKUP FILE (*.cpb);;PLAYLIST BACKUP FILE (*.cpbp);;STATISTICS BACKUP FILE (*.cpbs);;SETTINGS BACKUP FILE (*.cpbss);;TRACKS BACKUP FILE (*.cpbt);;AUTOMATIC BACKUP FILE (*.acpb);;All files (*.*)")).toStdString();
+    if (path.empty()) return;
     if (!std::filesystem::exists(path))
     {
-        //QMessageBox::warning(this, "Backup file not found!", "Path: " + QString::fromStdString(path) + " does not exist!");
+        QMessageBox::warning(this, "Backup file not found!", "Path: " + QString::fromStdString(path) + " does not exist!");
         return;
     }
+    auto is_valid_extension = [](const std::string& extension)
+    {
+        return (
+            extension == FULL_BACKUP_FILE_EXTENSION || extension == PLAYLIST_BACKUP_FILE_EXTENSION ||
+            extension == SETTINGS_BACKUP_FILE_EXTENSION || extension == STATISTICS_BACKUP_FILE_EXTENSION ||
+            extension == TRACKS_BACKUP_FILE_EXTENSION || extension == AUTOMATIC_BACKUP_FILE_EXTENSION);
+    };
+
+    std::filesystem::path p(path);
+    if (!is_valid_extension(p.extension().generic_string()))
+    {
+        QMessageBox::warning(this, "Not a backup file", "Path: " + QString::fromStdString(path) + " is not a valid backup file!");
+        return;
+    }
+
 
     QMessageBox box(this);
     box.setInformativeText("IF you continue, data will be set to the equivalent data that is contained in the backup");
@@ -572,34 +588,67 @@ void MainWindow::on_import_backup_mbtn_triggered()
     box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
     if (box.exec() != QMessageBox::Ok) return;
 
+    bool made_b = create_full_backup(settings.backup_dir_path);
+    if (!made_b)
+    {
+        QMessageBox box(this);
+        box.setInformativeText("!!! Failed to create a backup of the current state, if you continue and the backup is corrupt or something goes wrong, data loss may occur! Continue?");
+        box.setText("Failed to create backup");
+        box.setIcon(QMessageBox::Warning);
+        box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
+        if (box.exec() != QMessageBox::Ok) return;
+    }
+
     backup gotten = get_backup(path);
+    if (gotten.empty)
+    {
+        QMessageBox::warning(this, "Empty backup", "Backup was empty! Aborted!");
+        return;
+    }
 
     if (gotten.type == SETTINGS || gotten.type == FULL)
     {
-        bool saved = save_settings(gotten.settings);
-        if (!saved) qDebug() << "failed to save imported settings!";
-        settings = std::move(gotten.settings);
+        if (!gotten.has_settings)
+        {
+            qDebug() << "failed to save imported settings!";
+        }
+
+        if (!gotten.settings.backup_dir_path.empty() && gotten.has_settings)
+        {
+            if (save_settings(gotten.settings))
+                settings = gotten.settings;
+            else
+                qDebug() << "failed to save imported settings!";
+        }
     }
     if (gotten.type == STATISTICS || gotten.type == FULL)
     {
-        bool saved = save_statistics(gotten.stats);
-        if (!saved) qDebug() << "failed to save imported statistics!";
+        if (!save_statistics(gotten.stats) || !gotten.has_statistics)
+            qDebug() << "failed to save imported statistics!";
     }
     if (gotten.type == TRACKS || gotten.type == FULL)
     {
-        bool saved = save_tracks(gotten.tracks, true);
-        if (!saved) qDebug() << "Failed to save imported tracks!";
+        if (!gotten.tracks.empty())
+        {
+            if (!save_tracks(gotten.tracks, true))
+                qDebug() << "Failed to save imported tracks!";
+        }
     }
     if (gotten.type == PLAYLISTS || gotten.type == FULL)
     {
-        delete_playlists();
-        bool saved = true;
-
-        for (const playlist& p : gotten.playlists)
+        if (gotten.playlists.empty())
         {
-            saved = save_playlist(p) && saved;
+            qDebug() << "Empty playlists, skipping.";
         }
-        if (!saved) qDebug() << "Failed to save atleast 1 imported playlist!";
+        else
+        {
+            delete_playlists();
+            bool saved = true;
+            for (const playlist& p : gotten.playlists)
+                saved = save_playlist(p) && saved;
+            if (!saved)
+                qDebug() << "Failed to save atleast 1 imported playlist!";
+        }
     }
     refresh_settings();
     QMessageBox b(this);
