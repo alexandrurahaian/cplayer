@@ -573,4 +573,5 @@ CMakeFiles/cplayer.dir/main_window.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/QDesktopServices \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qdesktopservices.h \
  /home/alex/Programming/Qt\ Projects/cplayer/help_window.h \
- /home/alex/Programming/Qt\ Projects/cplayer/versions.h
+ /home/alex/Programming/Qt\ Projects/cplayer/versions.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/missing_tracks_window.h

@@ -28,6 +28,7 @@
 #include <QDesktopServices>
 #include "help_window.h"
 #include "versions.h"
+#include "missing_tracks_window.h"
 // TODO: add updater and discord rich presence
 
 vlc_player *vlc_p;
@@ -191,16 +192,53 @@ void MainWindow::load_playlist(std::unique_ptr<playlist> playlist_to_load)
     if (!loaded_playlist)
         return;
 
-    loaded_tracks = loaded_playlist->get_tracks();
+    std::vector<track> playlist_tracks = loaded_playlist->get_tracks();
+    loaded_tracks.clear();
     added_play_for_playlist = false;
     opened_outside_playlist = false;
 
-    for (const track& _track : loaded_tracks)
+    std::vector<track> tracks = std::move(get_tracks());
+    std::unordered_set<std::string> library_paths;
+    library_paths.reserve(tracks.size());
+    for (const track& main_track : tracks)
+        library_paths.insert(main_track.get_track_data().song_path);
+
+    auto track_exists = [&library_paths](const track& _track)
     {
         const track_data& data = _track.get_track_data();
+        std::error_code ec;
+        const bool on_disk = std::filesystem::is_regular_file(data.song_path, ec);
+        const bool in_library = (library_paths.find(data.song_path) != library_paths.end());
+
+        return on_disk && in_library;
+    };
+
+    std::vector<std::string> missing_tracks;
+    for (const track& _track : playlist_tracks)
+    {
+        const track_data& data = _track.get_track_data();
+        if (!track_exists(_track))
+        {
+            std::string missing_text = data.title + " - " + data.song_path;
+            missing_tracks.emplace_back(missing_text);
+            continue;
+        }
+        loaded_tracks.emplace_back(_track);
         QStandardItem* item = new QStandardItem(QString::fromStdString(data.title));
         item->setData(QString::fromStdString(data.song_path), Qt::UserRole);
         sidebar_model->appendRow(item);
+    }
+
+    if (!missing_tracks.empty())
+    {
+        auto *mtw = new missing_tracks_window(nullptr, loaded_playlist->p_name(), std::move(missing_tracks));
+        mtw->setAttribute(Qt::WA_DeleteOnClose);
+        mtw->setAttribute(Qt::WA_StyledBackground, true);
+        mtw->setAutoFillBackground(true);
+        mtw->setWindowModality(Qt::ApplicationModal);
+        mtw->show();
+        mtw->raise();
+        mtw->activateWindow();
     }
 }
 

@@ -542,6 +542,30 @@ main_window.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cplayer.dir/build.make CMakeFiles/cplayer.dir/main_window.cpp.s
 .PHONY : main_window.cpp.s
 
+missing_tracks_window.o: missing_tracks_window.cpp.o
+.PHONY : missing_tracks_window.o
+
+# target to build an object file
+missing_tracks_window.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cplayer.dir/build.make CMakeFiles/cplayer.dir/missing_tracks_window.cpp.o
+.PHONY : missing_tracks_window.cpp.o
+
+missing_tracks_window.i: missing_tracks_window.cpp.i
+.PHONY : missing_tracks_window.i
+
+# target to preprocess a source file
+missing_tracks_window.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cplayer.dir/build.make CMakeFiles/cplayer.dir/missing_tracks_window.cpp.i
+.PHONY : missing_tracks_window.cpp.i
+
+missing_tracks_window.s: missing_tracks_window.cpp.s
+.PHONY : missing_tracks_window.s
+
+# target to generate assembly for a file
+missing_tracks_window.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cplayer.dir/build.make CMakeFiles/cplayer.dir/missing_tracks_window.cpp.s
+.PHONY : missing_tracks_window.cpp.s
+
 network_handler.o: network_handler.cpp.o
 .PHONY : network_handler.o
 
@@ -812,6 +836,9 @@ help:
 	@echo "... main_window.o"
 	@echo "... main_window.i"
 	@echo "... main_window.s"
+	@echo "... missing_tracks_window.o"
+	@echo "... missing_tracks_window.i"
+	@echo "... missing_tracks_window.s"
 	@echo "... network_handler.o"
 	@echo "... network_handler.i"
 	@echo "... network_handler.s"

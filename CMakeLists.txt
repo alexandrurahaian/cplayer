@@ -61,6 +61,8 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         help_window.h help_window.cpp help_window.ui
         versions.h
         README.md
+        missing_tracks_window.h missing_tracks_window.cpp missing_tracks_window.ui
+
     )
 else()
     if(ANDROID)

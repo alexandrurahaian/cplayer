@@ -641,6 +641,12 @@
 			null
 		],
 		[
+			"/home/alex/Programming/Qt Projects/cplayer/missing_tracks_window.h",
+			"MU",
+			"EWIEGA46WW/moc_missing_tracks_window.cpp",
+			null
+		],
+		[
 			"/home/alex/Programming/Qt Projects/cplayer/network_handler.hpp",
 			"MU",
 			"EWIEGA46WW/moc_network_handler.cpp",
@@ -816,6 +822,11 @@
 		[ "/home/alex/Programming/Qt Projects/cplayer/main.cpp", "MU", null ],
 		[
 			"/home/alex/Programming/Qt Projects/cplayer/main_window.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/alex/Programming/Qt Projects/cplayer/missing_tracks_window.cpp",
 			"MU",
 			null
 		],

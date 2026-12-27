@@ -11,7 +11,7 @@
 						1
 					],
 					"hasInstallRule" : true,
-					"jsonFile" : "directory-.-Release-95b2393dcf85c3ecb1cb.json",
+					"jsonFile" : "directory-.-Release-ac5c87a72413ea475d8f.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.16"
@@ -131,7 +131,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "cplayer::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-cplayer-Release-476b14b22689545e7235.json",
+					"jsonFile" : "target-cplayer-Release-b426816ee55193230df2.json",
 					"name" : "cplayer",
 					"projectIndex" : 0
 				},

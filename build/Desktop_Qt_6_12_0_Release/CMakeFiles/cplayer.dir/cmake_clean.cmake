@@ -24,6 +24,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/cplayer.dir/main.cpp.o.d"
   "CMakeFiles/cplayer.dir/main_window.cpp.o"
   "CMakeFiles/cplayer.dir/main_window.cpp.o.d"
+  "CMakeFiles/cplayer.dir/missing_tracks_window.cpp.o"
+  "CMakeFiles/cplayer.dir/missing_tracks_window.cpp.o.d"
   "CMakeFiles/cplayer.dir/network_handler.cpp.o"
   "CMakeFiles/cplayer.dir/network_handler.cpp.o.d"
   "CMakeFiles/cplayer.dir/playlist_handler_window.cpp.o"

@@ -20,6 +20,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/alex/Programming/Qt Projects/cplayer/help_window.cpp" "CMakeFiles/cplayer.dir/help_window.cpp.o" "gcc" "CMakeFiles/cplayer.dir/help_window.cpp.o.d"
   "/home/alex/Programming/Qt Projects/cplayer/main.cpp" "CMakeFiles/cplayer.dir/main.cpp.o" "gcc" "CMakeFiles/cplayer.dir/main.cpp.o.d"
   "/home/alex/Programming/Qt Projects/cplayer/main_window.cpp" "CMakeFiles/cplayer.dir/main_window.cpp.o" "gcc" "CMakeFiles/cplayer.dir/main_window.cpp.o.d"
+  "/home/alex/Programming/Qt Projects/cplayer/missing_tracks_window.cpp" "CMakeFiles/cplayer.dir/missing_tracks_window.cpp.o" "gcc" "CMakeFiles/cplayer.dir/missing_tracks_window.cpp.o.d"
   "/home/alex/Programming/Qt Projects/cplayer/network_handler.cpp" "CMakeFiles/cplayer.dir/network_handler.cpp.o" "gcc" "CMakeFiles/cplayer.dir/network_handler.cpp.o.d"
   "/home/alex/Programming/Qt Projects/cplayer/playlist_handler_window.cpp" "CMakeFiles/cplayer.dir/playlist_handler_window.cpp.o" "gcc" "CMakeFiles/cplayer.dir/playlist_handler_window.cpp.o.d"
   "/home/alex/Programming/Qt Projects/cplayer/playlist_select_window.cpp" "CMakeFiles/cplayer.dir/playlist_select_window.cpp.o" "gcc" "CMakeFiles/cplayer.dir/playlist_select_window.cpp.o.d"

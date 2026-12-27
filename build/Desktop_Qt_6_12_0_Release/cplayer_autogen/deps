@@ -24,6 +24,8 @@ cplayer_autogen/timestamp: \
 	/home/alex/Programming/Qt\ Projects/cplayer/main.cpp \
 	/home/alex/Programming/Qt\ Projects/cplayer/main_window.cpp \
 	/home/alex/Programming/Qt\ Projects/cplayer/main_window.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/missing_tracks_window.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/missing_tracks_window.h \
 	/home/alex/Programming/Qt\ Projects/cplayer/network_handler.cpp \
 	/home/alex/Programming/Qt\ Projects/cplayer/network_handler.hpp \
 	/home/alex/Programming/Qt\ Projects/cplayer/playlist.hpp \
@@ -927,6 +929,7 @@ cplayer_autogen/timestamp: \
 	/home/alex/Programming/Qt\ Projects/cplayer/album_art_display.ui \
 	/home/alex/Programming/Qt\ Projects/cplayer/help_window.ui \
 	/home/alex/Programming/Qt\ Projects/cplayer/main_window.ui \
+	/home/alex/Programming/Qt\ Projects/cplayer/missing_tracks_window.ui \
 	/home/alex/Programming/Qt\ Projects/cplayer/playlist_handler_window.ui \
 	/home/alex/Programming/Qt\ Projects/cplayer/playlist_select_window.ui \
 	/home/alex/Programming/Qt\ Projects/cplayer/preferences_window.ui \
