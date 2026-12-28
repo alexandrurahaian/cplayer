@@ -54,7 +54,6 @@ static int selected_volume = 15;
 static float selected_playback_speed = 1.0;
 
 static saved_settings settings;
-static statistics_handler *stat_handler = nullptr;
 QStandardItem* active_bold_item = nullptr;
 
 QSortFilterProxyModel *sidebar_proxy;
@@ -115,42 +114,29 @@ void MainWindow::stop_title_updating()
 
 void MainWindow::increment_play()
 {
-    if (vlc_p->current_track == nullptr) return;
     if (opened_outside_playlist)
     {
         ui->media_plays->setText("- plays");
         return;
     }
+    if (incremented_current) return;
+    increment_return found = vlc_p->increment_play();
 
-    bool found = false;
-
-    const track_data& data = vlc_p->current_track->get_track_data();
-    for (int i = 0; i < vlc_p->loaded_tracks.size(); i++)
+    if (found.res)
     {
-        track& fetched_track = vlc_p->loaded_tracks[i];
-        track_data& fetched_data = const_cast<track_data&>(fetched_track.get_track_data());
-
-        if (data.title == fetched_data.title && data.song_path == fetched_data.song_path)
-        {
-            found = true;
-            fetched_data.track_plays++;
-            vlc_p->current_track->edit_track_data(fetched_data);
-            increment_track_plays(fetched_data.song_path, fetched_data.track_plays);
-            if (vlc_p) vlc_p->current_track_plays++;
-            incremented_current = true;
-            ui->media_plays->setText(QString::number(fetched_data.track_plays) + " plays");
-            break;
-        }
+        ui->media_plays->setText(QString::number(found._track.get_track_data().track_plays) + " plays");
+        incremented_current = true;
     }
 
-    if (!found)
+    if (!found.res)
     {
-        QMessageBox::warning(this, "Couldn't increment track plays!", "Could not increment track plays for: " + QString::fromStdString(data.title));
+        QMessageBox::warning(this, "Couldn't increment track plays!", "Could not increment track plays for: " + QString::fromStdString(found._track.get_track_data().title));
+        incremented_current = false;
         return;
     }
 
-    if (stat_handler)
-        stat_handler->increment_total_listened_tracks();
+    if (vlc_p->stat_handler)
+        vlc_p->stat_handler->increment_total_listened_tracks();
 }
 
 void MainWindow::update_selected_sidebar_list_item(int index, bool all_off)
@@ -421,8 +407,8 @@ void MainWindow::refresh_settings()
     ui->view_statistics->setEnabled(settings.track_statistics);
     if (settings.track_statistics)
     {
-        stat_handler = new statistics_handler(get_statistics());
-        if (stat_handler) stat_handler->begin_tracking();
+        vlc_p->stat_handler = new statistics_handler(get_statistics());
+        if (vlc_p->stat_handler) vlc_p->stat_handler->begin_tracking();
     }
 
     if (settings.check_for_updates_on_startup)
@@ -515,10 +501,10 @@ MainWindow::MainWindow(QWidget *parent)
 bool MainWindow::save_all()
 {
     bool failed = false;
-    if (stat_handler)
+    if (vlc_p->stat_handler)
     {
-        stat_handler->stop_tracking_listening_time();
-        stat_handler->stop_tracking();
+        vlc_p->stat_handler->stop_tracking_listening_time();
+        vlc_p->stat_handler->stop_tracking();
     }
 
     if (!save_settings(settings))
@@ -537,7 +523,7 @@ bool MainWindow::save_all()
 
 void MainWindow::closeEvent(QCloseEvent *event)
 {
-    if (stat_handler) stat_handler->stop_tracking_listening_time();
+    if (vlc_p->stat_handler) vlc_p->stat_handler->stop_tracking_listening_time();
 
     stop_seekbar_updating();
     stop_title_updating();
@@ -555,8 +541,8 @@ void MainWindow::closeEvent(QCloseEvent *event)
         }
     }
 
-    if (stat_handler) {
-        stat_handler->stop_tracking();
+    if (vlc_p->stat_handler) {
+        vlc_p->stat_handler->stop_tracking();
     }
 
     if (!opened_outside_playlist && !vlc_p->loaded_tracks.empty()) update_tracks(vlc_p->loaded_tracks);
@@ -568,9 +554,7 @@ void MainWindow::closeEvent(QCloseEvent *event)
 
 MainWindow::~MainWindow()
 {
-    delete stat_handler;
     delete vlc_p;
-    stat_handler = nullptr;
     delete ui;
 }
 
@@ -892,7 +876,7 @@ void MainWindow::on_new_playlist_triggered()
 
 void MainWindow::on_view_statistics_triggered()
 {
-    statistics_window *plw = new statistics_window(this, stat_handler);
+    statistics_window *plw = new statistics_window(this, vlc_p->stat_handler);
     plw->setAttribute(Qt::WA_DeleteOnClose);
     plw->setWindowModality(Qt::ApplicationModal);
     plw->setAttribute(Qt::WA_StyledBackground, true);
@@ -916,19 +900,19 @@ void MainWindow::on_edit_preferences_triggered()
 
         if (settings.track_statistics)
         {
-            if (stat_handler == nullptr) stat_handler = new statistics_handler(get_statistics());
-            stat_handler->begin_tracking();
-            if (vlc_p && !vlc_p->is_paused()) stat_handler->begin_tracking_listening_time();
+            if (vlc_p->stat_handler == nullptr) vlc_p->stat_handler = new statistics_handler(get_statistics());
+            vlc_p->stat_handler->begin_tracking();
+            if (vlc_p && !vlc_p->is_paused()) vlc_p->stat_handler->begin_tracking_listening_time();
         }
         else
         {
-            if (stat_handler)
+            if (vlc_p->stat_handler)
             {
-                stat_handler->stop_tracking_listening_time();
-                stat_handler->stop_tracking();
+                vlc_p->stat_handler->stop_tracking_listening_time();
+                vlc_p->stat_handler->stop_tracking();
             }
-            delete stat_handler;
-            stat_handler = nullptr;
+            delete vlc_p->stat_handler;
+            vlc_p->stat_handler = nullptr;
         }
         std::string new_db_path = get_db_path();
         if (current_db_path != new_db_path) reset_for_db_change();
@@ -1113,10 +1097,10 @@ void MainWindow::on_quit_mbtn_triggered()
     box.setStandardButtons(QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel);
     if (box.exec() != QMessageBox::Yes) return;
     vlc_p->current_track = nullptr;
-    if (stat_handler)
+    if (vlc_p->stat_handler)
     {
-        stat_handler->stop_tracking_listening_time();
-        stat_handler->stop_tracking();
+        vlc_p->stat_handler->stop_tracking_listening_time();
+        vlc_p->stat_handler->stop_tracking();
     }
     this->close();
 }
@@ -1243,15 +1227,15 @@ void MainWindow::on_pause_play_btn_clicked()
         if (!incremented_current) increment_play();
         if (!is_compact_mode) start_seekbar_updating();
         set_status("[ PLAYING AT : " + QString::number(selected_volume) + " % ]");
-        if (stat_handler)
-            stat_handler->begin_tracking_listening_time();
+        if (vlc_p->stat_handler)
+            vlc_p->stat_handler->begin_tracking_listening_time();
     }
     else
     {
         stop_seekbar_updating();
         set_status("[ P A U S E D ]");
-        if (stat_handler)
-            stat_handler->stop_tracking_listening_time();
+        if (vlc_p->stat_handler)
+            vlc_p->stat_handler->stop_tracking_listening_time();
     }
 }
 
@@ -1260,8 +1244,8 @@ void MainWindow::on_stop_btn_clicked()
 {
     user_wants_paused = true;
     vlc_p->stop();
-    if (stat_handler)
-        stat_handler->stop_tracking_listening_time();
+    if (vlc_p->stat_handler)
+        vlc_p->stat_handler->stop_tracking_listening_time();
     stop_seekbar_updating();
             set_status("[ S T O P P E D ]");
     ui->total_track_length->setText("99:59");
@@ -1271,33 +1255,17 @@ void MainWindow::on_stop_btn_clicked()
 void MainWindow::on_prev_btn_clicked()
 {
     incremented_current = false;
+    skip_prev_item it = vlc_p->prev(user_wants_paused);
+    if (it.id == -1) return;
+
     ui->total_track_length->setText("99:59");
-    if (vlc_p->loaded_tracks.empty() || !vlc_p->current_track) return;
-
-    for (int i = 0; i < vlc_p->loaded_tracks.size() - 1; i++)
+    if (vlc_p->stat_handler) vlc_p->stat_handler->stop_tracking_listening_time();
+    set_track_info(it._track);
+    update_selected_sidebar_list_item(it.id);
+    if (!user_wants_paused)
     {
-        track& iterated_track = vlc_p->loaded_tracks[i];
-        const track& next_track = vlc_p->loaded_tracks[i+1];
-
-        const track_data& next_track_data = next_track.get_track_data();
-        const track_data& loaded_track_data = vlc_p->current_track->get_track_data();
-
-        if (loaded_track_data.title == next_track_data.title && loaded_track_data.song_path == next_track_data.song_path)
-        {
-            if (stat_handler) stat_handler->stop_tracking_listening_time();
-            vlc_p->current_track = &iterated_track;
-            set_track_info(iterated_track);
-            vlc_p->stop();
-            vlc_p->load(iterated_track.get_track_data().song_path);
-            update_selected_sidebar_list_item(i);
-            if (!user_wants_paused)
-            {
-                vlc_p->play();
-                increment_play();
-                if (stat_handler) stat_handler->begin_tracking_listening_time();
-            }
-            return;
-        }
+        increment_play();
+        if (vlc_p->stat_handler) vlc_p->stat_handler->begin_tracking_listening_time();
     }
 }
 
@@ -1400,47 +1368,17 @@ void MainWindow::on_skip_btn_clicked()
     if (vlc_p->loaded_tracks.empty()) return;
 
     incremented_current = false;
-    vlc_p->stop();
-
-    const int track_nr = static_cast<int>(vlc_p->loaded_tracks.size());
-    int current_idx = -1;
-
-    if (vlc_p->current_track != nullptr) {
-        const track_data& loaded_data = vlc_p->current_track->get_track_data();
-        for (int i = 0; i < track_nr; ++i) {
-            const track_data& fetched_data = vlc_p->loaded_tracks[i].get_track_data();
-            if (fetched_data.title == loaded_data.title &&
-                fetched_data.song_path == loaded_data.song_path) {
-                current_idx = i;
-                break;
-            }
-        }
-    }
-
-    const int next_idx = (current_idx >= 0 && current_idx + 1 < track_nr)
-                             ? (current_idx + 1)
-                             : 0;
-
-    if (current_idx != 0 && next_idx == 0 && !vlc_p->is_repeating_all) return;
-
+    skip_prev_item it = vlc_p->skip(user_wants_paused);
+    const track& next_track = it._track;
     ui->total_track_length->setText("99:59");
-    track& next_track = vlc_p->loaded_tracks[next_idx];
-    const track_data& next_track_data = next_track.get_track_data();
-
-    vlc_p->current_track = &next_track;
-    vlc_p->load(next_track_data.song_path);
     set_track_info(next_track);
-
-    if (!user_wants_paused) {
-        vlc_p->play();
+    update_selected_sidebar_list_item(it.id);
+    if (!user_wants_paused)
         increment_play();
-    }
-
-    update_selected_sidebar_list_item(next_idx);
-    if (stat_handler)
+    if (vlc_p->stat_handler)
     {
-        stat_handler->stop_tracking_listening_time();
-        stat_handler->begin_tracking_listening_time();
+        vlc_p->stat_handler->stop_tracking_listening_time();
+        vlc_p->stat_handler->begin_tracking_listening_time();
     }
 }
 
@@ -1451,10 +1389,10 @@ void MainWindow::on_track_ended()
     else
     {
         vlc_p->stop();
-        if (stat_handler)
+        if (vlc_p->stat_handler)
         {
-            stat_handler->stop_tracking_listening_time();
-            stat_handler->begin_tracking_listening_time();
+            vlc_p->stat_handler->stop_tracking_listening_time();
+            vlc_p->stat_handler->begin_tracking_listening_time();
         }
         vlc_p->load(vlc_p->current_track->get_track_data().song_path);
         incremented_current = false;
@@ -1539,13 +1477,13 @@ void MainWindow::on_sidebar_list_clicked(const QModelIndex &index)
                 increment_play();
                 if (!is_compact_mode) start_seekbar_updating();
                 set_status("[   PLAYING AT : " + QString::number(selected_volume) + " %");
-                if (stat_handler)
-                    stat_handler->begin_tracking_listening_time();
+                if (vlc_p->stat_handler)
+                    vlc_p->stat_handler->begin_tracking_listening_time();
             }
             else
             {
-                if (stat_handler)
-                    stat_handler->stop_tracking_listening_time();
+                if (vlc_p->stat_handler)
+                    vlc_p->stat_handler->stop_tracking_listening_time();
             }
             ui->sidebar_list->clearSelection();
             update_selected_sidebar_list_item(_index);

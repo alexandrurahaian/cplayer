@@ -10,8 +10,21 @@
 #include <vector>
 #include <memory>
 #include <vlc/vlc.h>
+#include "statistics_handler.hpp"
 struct libvlc_instance_t;
 struct libvlc_media_player_t;
+
+struct skip_prev_item
+{
+    int id;
+    track _track;
+};
+
+struct increment_return
+{
+    bool res = false;
+    track _track;
+};
 
 class vlc_player : public QObject
 {
@@ -41,9 +54,15 @@ public:
     bool is_repeating_all = true, is_repeating_1 = false, is_shuffled = false;
     int current_track_plays = 0;
 
+    statistics_handler* stat_handler = nullptr;
     std::vector<track> loaded_tracks, original_loaded_tracks;
     std::unique_ptr<playlist> loaded_playlist;
     track *current_track = nullptr;
+
+    skip_prev_item skip(bool wants_paused);
+    skip_prev_item prev(bool wants_paused);
+
+    increment_return increment_play();
 
 private:
     libvlc_instance_t *vlc_instance;

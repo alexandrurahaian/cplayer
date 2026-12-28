@@ -28,6 +28,7 @@ void compact_window::update()
     ui->song_album->setText(QString::fromStdString(vlc_p->ui_album));
     ui->song_artist->setText(QString::fromStdString(vlc_p->ui_artist));
     ui->song_title_display->setText(QString::fromStdString(vlc_p->ui_title));
+    ui->play_count->setText(QString::number(vlc_p->current_track_plays) + " plays");
 }
 
 compact_window::compact_window(QWidget *parent, vlc_player* vlc_player) :
@@ -50,3 +51,32 @@ void compact_window::on_volume_dial_valueChanged(int value)
     vlc_p->set_volume(value);
 }
 
+void compact_window::on_repeat_btn_clicked()
+{
+
+}
+
+void compact_window::on_shuffle_btn_clicked()
+{
+
+}
+
+void compact_window::on_skip_btn_clicked()
+{
+
+}
+
+void compact_window::on_pause_play_btn_clicked()
+{
+
+}
+
+void compact_window::on_stop_btn_clicked()
+{
+
+}
+
+void compact_window::on_prev_btn_clicked()
+{
+
+}
