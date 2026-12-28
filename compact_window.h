@@ -1,5 +1,5 @@
 #ifndef COMPACT_WINDOW_H
-#define COMPACT_WINDOW_
+#define COMPACT_WINDOW_H
 
 #include <QMainWindow>
 #include "vlc_handler.hpp"
@@ -18,6 +18,9 @@ public:
     explicit compact_window(QWidget *parent = nullptr, vlc_player* vlc_handler = nullptr);
     ~compact_window();
     void update();
+
+private slots:
+    void on_volume_dial_valueChanged(int value);
 
 private:
     Ui::compact_window *ui;

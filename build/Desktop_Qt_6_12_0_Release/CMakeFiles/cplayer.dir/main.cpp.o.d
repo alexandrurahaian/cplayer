@@ -409,6 +409,21 @@ CMakeFiles/cplayer.dir/main.cpp.o: \
  /usr/include/c++/14/thread /usr/include/c++/14/bits/std_thread.h \
  /usr/include/c++/14/bits/this_thread_sleep.h \
  /home/alex/Programming/Qt\ Projects/cplayer/database_handler.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/compact_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/vlc_handler.hpp \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QString \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QObject \
+ /home/alex/Programming/Qt\ Projects/cplayer/track.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/playlist.hpp \
+ /usr/include/vlc/vlc.h /usr/include/vlc/libvlc.h \
+ /usr/include/vlc/libvlc_renderer_discoverer.h \
+ /usr/include/vlc/libvlc_media.h /usr/include/vlc/libvlc_media_player.h \
+ /usr/include/vlc/libvlc_media_list.h \
+ /usr/include/vlc/libvlc_media_list_player.h \
+ /usr/include/vlc/libvlc_media_library.h \
+ /usr/include/vlc/libvlc_media_discoverer.h \
+ /usr/include/vlc/libvlc_events.h /usr/include/vlc/libvlc_dialog.h \
+ /usr/include/vlc/libvlc_vlm.h /usr/include/vlc/deprecated.h \
  /usr/include/c++/14/mutex /usr/include/c++/14/bits/std_mutex.h \
  /usr/include/c++/14/bits/unique_lock.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QApplication \
@@ -468,14 +483,5 @@ CMakeFiles/cplayer.dir/main.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qfontdatabase.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/QStyleHints \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qstylehints.h \
- /usr/include/vlc/vlc.h /usr/include/vlc/libvlc.h \
- /usr/include/vlc/libvlc_renderer_discoverer.h \
- /usr/include/vlc/libvlc_media.h /usr/include/vlc/libvlc_media_player.h \
- /usr/include/vlc/libvlc_media_list.h \
- /usr/include/vlc/libvlc_media_list_player.h \
- /usr/include/vlc/libvlc_media_library.h \
- /usr/include/vlc/libvlc_media_discoverer.h \
- /usr/include/vlc/libvlc_events.h /usr/include/vlc/libvlc_dialog.h \
- /usr/include/vlc/libvlc_vlm.h /usr/include/vlc/deprecated.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QStyle \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qstyle.h

@@ -15,6 +15,8 @@ cplayer_autogen/timestamp: \
 	/home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/CMakeFiles/3.30.5/CMakeCXXCompiler.cmake \
 	/home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/CMakeFiles/3.30.5/CMakeSystem.cmake \
 	/home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/moc_predefs.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/compact_window.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/compact_window.h \
 	/home/alex/Programming/Qt\ Projects/cplayer/database_handler.cpp \
 	/home/alex/Programming/Qt\ Projects/cplayer/database_handler.hpp \
 	/home/alex/Programming/Qt\ Projects/cplayer/fonts.qrc \
@@ -927,6 +929,7 @@ cplayer_autogen/timestamp: \
 	/home/alex/Programming/Qt\ Projects/cplayer/add_playlist_window.ui \
 	/home/alex/Programming/Qt\ Projects/cplayer/add_tracks_window.ui \
 	/home/alex/Programming/Qt\ Projects/cplayer/album_art_display.ui \
+	/home/alex/Programming/Qt\ Projects/cplayer/compact_window.ui \
 	/home/alex/Programming/Qt\ Projects/cplayer/help_window.ui \
 	/home/alex/Programming/Qt\ Projects/cplayer/main_window.ui \
 	/home/alex/Programming/Qt\ Projects/cplayer/missing_tracks_window.ui \

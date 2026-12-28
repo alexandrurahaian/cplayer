@@ -5,6 +5,10 @@
 #include <stdint.h>
 #include <QString>
 #include <QObject>
+#include "track.hpp"
+#include "playlist.hpp"
+#include <vector>
+#include <memory>
 #include <vlc/vlc.h>
 struct libvlc_instance_t;
 struct libvlc_media_player_t;
@@ -36,6 +40,11 @@ public:
     std::string ui_title, ui_artist, ui_album, current_state = "[ N O N E ]";
     bool is_repeating_all = true, is_repeating_1 = false, is_shuffled = false;
     int current_track_plays = 0;
+
+    std::vector<track> loaded_tracks, original_loaded_tracks;
+    std::unique_ptr<playlist> loaded_playlist;
+    track *current_track = nullptr;
+
 private:
     libvlc_instance_t *vlc_instance;
     libvlc_media_player_t *vlc_media_player;

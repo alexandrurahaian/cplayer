@@ -282,7 +282,7 @@
      <string>Song artist</string>
     </property>
    </widget>
-   <widget class="QLabel" name="song_artist_2">
+   <widget class="QLabel" name="song_album">
     <property name="geometry">
      <rect>
       <x>165</x>

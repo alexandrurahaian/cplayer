@@ -1,6 +1,12 @@
 /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_main_window.cpp: /home/alex/Programming/Qt\ Projects/cplayer/main_window.h \
   /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/moc_predefs.h \
+  /home/alex/Programming/Qt\ Projects/cplayer/compact_window.h \
   /home/alex/Programming/Qt\ Projects/cplayer/database_handler.hpp \
+  /home/alex/Programming/Qt\ Projects/cplayer/playlist.hpp \
+  /home/alex/Programming/Qt\ Projects/cplayer/track.hpp \
+  /home/alex/Programming/Qt\ Projects/cplayer/vlc_handler.hpp \
+  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QObject \
+  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QString \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/q17memory.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/q20bit.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/q20functional.h \
@@ -364,6 +370,19 @@
   /usr/include/string.h \
   /usr/include/strings.h \
   /usr/include/time.h \
+  /usr/include/vlc/deprecated.h \
+  /usr/include/vlc/libvlc.h \
+  /usr/include/vlc/libvlc_dialog.h \
+  /usr/include/vlc/libvlc_events.h \
+  /usr/include/vlc/libvlc_media.h \
+  /usr/include/vlc/libvlc_media_discoverer.h \
+  /usr/include/vlc/libvlc_media_library.h \
+  /usr/include/vlc/libvlc_media_list.h \
+  /usr/include/vlc/libvlc_media_list_player.h \
+  /usr/include/vlc/libvlc_media_player.h \
+  /usr/include/vlc/libvlc_renderer_discoverer.h \
+  /usr/include/vlc/libvlc_vlm.h \
+  /usr/include/vlc/vlc.h \
   /usr/include/wchar.h \
   /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h \
   /usr/include/x86_64-linux-gnu/bits/byteswap.h \

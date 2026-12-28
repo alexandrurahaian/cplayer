@@ -39,6 +39,8 @@ public:
     QCheckBox *silent_update_box;
     QCheckBox *auto_create_backup_box;
     QCheckBox *auto_remove_backup_box;
+    QCheckBox *compact_mode_box;
+    QCheckBox *compact_mode_always_on_top_box;
     QWidget *backup_days_widget;
     QWidget *horizontalLayoutWidget;
     QHBoxLayout *horizontalLayout;
@@ -85,7 +87,7 @@ public:
         verticalLayoutWidget->setObjectName("verticalLayoutWidget");
         verticalLayoutWidget->setGeometry(QRect(1, 10, 563, 361));
         verticalLayout = new QVBoxLayout(verticalLayoutWidget);
-        verticalLayout->setSpacing(4);
+        verticalLayout->setSpacing(3);
         verticalLayout->setObjectName("verticalLayout");
         verticalLayout->setContentsMargins(0, 0, 0, 0);
         minimize_to_sidebar_box = new QCheckBox(verticalLayoutWidget);
@@ -132,6 +134,17 @@ public:
         auto_remove_backup_box->setObjectName("auto_remove_backup_box");
 
         verticalLayout->addWidget(auto_remove_backup_box);
+
+        compact_mode_box = new QCheckBox(verticalLayoutWidget);
+        compact_mode_box->setObjectName("compact_mode_box");
+
+        verticalLayout->addWidget(compact_mode_box);
+
+        compact_mode_always_on_top_box = new QCheckBox(verticalLayoutWidget);
+        compact_mode_always_on_top_box->setObjectName("compact_mode_always_on_top_box");
+        compact_mode_always_on_top_box->setEnabled(false);
+
+        verticalLayout->addWidget(compact_mode_always_on_top_box);
 
         backup_days_widget = new QWidget(verticalLayoutWidget);
         backup_days_widget->setObjectName("backup_days_widget");
@@ -246,6 +259,8 @@ public:
         silent_update_box->setText(QCoreApplication::translate("preferences_window", "Silently apply updates", nullptr));
         auto_create_backup_box->setText(QCoreApplication::translate("preferences_window", "Automatically create backups", nullptr));
         auto_remove_backup_box->setText(QCoreApplication::translate("preferences_window", "Automatically remove old backups", nullptr));
+        compact_mode_box->setText(QCoreApplication::translate("preferences_window", "Compact mode", nullptr));
+        compact_mode_always_on_top_box->setText(QCoreApplication::translate("preferences_window", "Compact mode always on top", nullptr));
         label->setText(QCoreApplication::translate("preferences_window", "Time until backup deletion (days):", nullptr));
         label_2->setText(QCoreApplication::translate("preferences_window", "Backup folder:", nullptr));
         open_backup_folder_btn->setText(QCoreApplication::translate("preferences_window", "Open folder", nullptr));

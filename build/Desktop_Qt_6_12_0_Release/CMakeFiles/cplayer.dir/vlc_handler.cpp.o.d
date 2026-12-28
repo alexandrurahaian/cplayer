@@ -338,6 +338,8 @@ CMakeFiles/cplayer.dir/vlc_handler.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qbindingstorage.h \
  /usr/include/c++/14/chrono /usr/include/c++/14/bits/chrono.h \
  /usr/include/c++/14/ratio /usr/include/c++/14/ctime \
+ /home/alex/Programming/Qt\ Projects/cplayer/track.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/playlist.hpp \
  /usr/include/vlc/vlc.h /usr/include/vlc/libvlc.h \
  /usr/include/vlc/libvlc_renderer_discoverer.h \
  /usr/include/vlc/libvlc_media.h /usr/include/vlc/libvlc_media_player.h \

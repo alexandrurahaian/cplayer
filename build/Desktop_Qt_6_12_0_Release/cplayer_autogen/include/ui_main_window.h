@@ -223,7 +223,7 @@ public:
         sidebar_list->setEditTriggers(QAbstractItemView::EditTrigger::NoEditTriggers);
         search_line_edit = new QLineEdit(centralwidget);
         search_line_edit->setObjectName("search_line_edit");
-        search_line_edit->setGeometry(QRect(870, 200, 261, 23));
+        search_line_edit->setGeometry(QRect(840, 200, 296, 23));
         search_line_edit->setMaxLength(60);
         search_btn = new QPushButton(centralwidget);
         search_btn->setObjectName("search_btn");
