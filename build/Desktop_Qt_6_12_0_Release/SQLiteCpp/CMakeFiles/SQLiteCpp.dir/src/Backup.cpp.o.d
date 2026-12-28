@@ -1,12 +1,12 @@
 SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Backup.cpp.o: \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/src/Backup.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/src/Backup.cpp \
  /usr/include/stdc-predef.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Backup.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/SQLiteCppExport.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Database.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Column.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Statement.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Exception.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Backup.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/SQLiteCppExport.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Database.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Column.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Statement.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Exception.h \
  /usr/include/c++/14/stdexcept /usr/include/c++/14/exception \
  /usr/include/x86_64-linux-gnu/c++/14/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/14/bits/os_defines.h \
@@ -128,7 +128,7 @@ SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Backup.cpp.o: \
  /usr/include/c++/14/bits/memory_resource.h /usr/include/c++/14/cstddef \
  /usr/include/c++/14/bits/uses_allocator.h \
  /usr/include/c++/14/bits/uses_allocator_args.h /usr/include/c++/14/tuple \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Utils.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Utils.h \
  /usr/include/c++/14/cstdint \
  /usr/lib/gcc/x86_64-linux-gnu/14/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
@@ -209,4 +209,4 @@ SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Backup.cpp.o: \
  /usr/include/c++/14/bits/sstream.tcc /usr/include/c++/14/codecvt \
  /usr/include/c++/14/bits/fs_dir.h /usr/include/c++/14/bits/fs_ops.h \
  /usr/include/string.h /usr/include/strings.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/sqlite3/sqlite3.h
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/sqlite3/sqlite3.h

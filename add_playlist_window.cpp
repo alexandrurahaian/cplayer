@@ -80,7 +80,7 @@ void add_playlist_window::on_save_playlist_btn_clicked()
 
     const auto& settings = get_settings();
     if (settings.auto_create_backup)
-        create_full_backup(settings.backup_dir_path);
+        create_automatic_backup(settings.backup_dir_path);
 
     if (ui->add_playlist_art_cover_check->isChecked() && !std::filesystem::exists(ui->playlist_art_cover_image_edit->text().toStdString()))
     {

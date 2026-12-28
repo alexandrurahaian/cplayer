@@ -236,7 +236,7 @@ void add_tracks_window::on_save_and_exit_clicked()
     }
     const auto& settings = get_settings();
     if (settings.auto_create_backup)
-        create_full_backup(settings.backup_dir_path);
+        create_automatic_backup(settings.backup_dir_path);
     bool success = save_tracks(new_tracks);
     if (!success)
     {

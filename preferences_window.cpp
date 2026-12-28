@@ -1,5 +1,6 @@
 #include "preferences_window.h"
 #include "ui_preferences_window.h"
+#include "main_window.h"
 #include "database_handler.hpp"
 #include <QMessageBox>
 #include <filesystem>
@@ -9,6 +10,7 @@
 #include "backup_handler.h"
 
 namespace {
+MainWindow* mother;
 saved_settings g_settings;
 } // namespace
 
@@ -25,19 +27,24 @@ void preferences_window::setupCheckboxes()
     ui->backup_folder_path_box->setText(QString::fromStdString(g_settings.backup_dir_path));
     ui->backup_age_spinb->setValue(g_settings.backup_remove_time);
     ui->db_path_text->setText(QString::fromStdString(get_db_path()));
+    if (mother) ui->compact_mode_always_on_top_box->setChecked(mother->compact_always_on_top);
+    else ui->compact_mode_always_on_top_box->setChecked(false);
 }
 
-preferences_window::preferences_window(QWidget *parent)
+preferences_window::preferences_window(MainWindow *parent)
     : QWidget(parent)
     , ui(new Ui::preferences_window)
 {
     ui->setupUi(this);
     g_settings = get_settings();
+    mother = parent;
     setupCheckboxes();
 }
 
 preferences_window::~preferences_window()
 {
+    if (mother != nullptr)
+        mother = nullptr;
     delete ui;
 }
 
@@ -50,6 +57,10 @@ void preferences_window::on_confirm_btn_clicked()
     confirm.setDefaultButton(QMessageBox::Cancel);
     confirm.setIcon(QMessageBox::Question);
     if (confirm.exec() != QMessageBox::Ok) return;
+
+    if (mother) {
+        mother->compact_always_on_top = ui->compact_mode_always_on_top_box->isChecked();
+    }
 
     QString chosenPath = ui->backup_folder_path_box->text().trimmed();
     QFileInfo info(chosenPath);
@@ -104,7 +115,7 @@ void preferences_window::on_confirm_btn_clicked()
         g_settings.backup_remove_time = ui->backup_age_spinb->value();
 
     if (g_settings.auto_create_backup)
-        create_full_backup(g_settings.backup_dir_path);
+        create_automatic_backup(g_settings.backup_dir_path);
 
     if (!save_settings(g_settings))
     {
@@ -129,6 +140,7 @@ void preferences_window::on_cancel_btn_clicked()
     confirm.setDefaultButton(QMessageBox::Cancel);
     confirm.setIcon(QMessageBox::Question);
     if (confirm.exec() != QMessageBox::Ok) return;
+    ui->compact_mode_always_on_top_box->setChecked(false);
     this->close();
 }
 
@@ -168,6 +180,13 @@ void preferences_window::on_reset_to_default_btn_clicked()
     reset.setStandardButtons(QMessageBox::Ok);
     reset.setDefaultButton(QMessageBox::Ok);
     reset.exec();
+
+    ui->compact_mode_always_on_top_box->setChecked(false);
+    if (mother)
+    {
+        mother->is_compact_mode = false;
+        mother->compact_always_on_top = false;
+    }
 }
 
 void preferences_window::on_auto_remove_backup_box_toggled(bool checked)

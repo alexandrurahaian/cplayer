@@ -64,6 +64,9 @@ public:
     QAction *create_playlist_backup_mbtn;
     QAction *create_settings_backup_mbtn;
     QAction *actionNone;
+    QAction *help_mbtn;
+    QAction *open_bkp_folder_mbtn;
+    QAction *start_compact_mode_mbtn;
     QWidget *centralwidget;
     QLabel *label_3;
     QComboBox *playback_speed_combo;
@@ -102,6 +105,7 @@ public:
     QMenu *menuView;
     QMenu *menuEdit_playlists;
     QMenu *menuBackups;
+    QMenu *helpMenu;
     QStatusBar *statusbar;
 
     void setupUi(QMainWindow *MainWindow)
@@ -174,6 +178,14 @@ public:
         create_settings_backup_mbtn->setObjectName("create_settings_backup_mbtn");
         actionNone = new QAction(MainWindow);
         actionNone->setObjectName("actionNone");
+        help_mbtn = new QAction(MainWindow);
+        help_mbtn->setObjectName("help_mbtn");
+        open_bkp_folder_mbtn = new QAction(MainWindow);
+        open_bkp_folder_mbtn->setObjectName("open_bkp_folder_mbtn");
+        open_bkp_folder_mbtn->setEnabled(false);
+        start_compact_mode_mbtn = new QAction(MainWindow);
+        start_compact_mode_mbtn->setObjectName("start_compact_mode_mbtn");
+        start_compact_mode_mbtn->setEnabled(false);
         centralwidget = new QWidget(MainWindow);
         centralwidget->setObjectName("centralwidget");
         label_3 = new QLabel(centralwidget);
@@ -202,19 +214,21 @@ public:
         volume_bar->setObjectName("volume_bar");
         volume_bar->setGeometry(QRect(120, 250, 311, 23));
         volume_bar->setMaximum(125);
-        volume_bar->setValue(15);
+        volume_bar->setValue(100);
         volume_dial = new QDial(centralwidget);
         volume_dial->setObjectName("volume_dial");
         volume_dial->setGeometry(QRect(0, 220, 50, 64));
         volume_dial->setCursor(QCursor(Qt::CursorShape::OpenHandCursor));
         volume_dial->setMaximum(125);
-        volume_dial->setSliderPosition(0);
+        volume_dial->setValue(100);
+        volume_dial->setSliderPosition(100);
         sidebar_list = new QListView(centralwidget);
         sidebar_list->setObjectName("sidebar_list");
         sidebar_list->setGeometry(QRect(795, 0, 341, 191));
+        sidebar_list->setEditTriggers(QAbstractItemView::EditTrigger::NoEditTriggers);
         search_line_edit = new QLineEdit(centralwidget);
         search_line_edit->setObjectName("search_line_edit");
-        search_line_edit->setGeometry(QRect(870, 200, 261, 23));
+        search_line_edit->setGeometry(QRect(840, 200, 296, 23));
         search_line_edit->setMaxLength(60);
         search_btn = new QPushButton(centralwidget);
         search_btn->setObjectName("search_btn");
@@ -270,6 +284,11 @@ public:
         QFont font2;
         font2.setPointSize(25);
         prev_btn->setFont(font2);
+        prev_btn->setStyleSheet(QString::fromUtf8("border:none"));
+        QIcon icon1;
+        icon1.addFile(QString::fromUtf8(":/icons/Icons/previous.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        prev_btn->setIcon(icon1);
+        prev_btn->setIconSize(QSize(40, 40));
 
         horizontalLayout_2->addWidget(prev_btn);
 
@@ -277,6 +296,11 @@ public:
         stop_btn->setObjectName("stop_btn");
         stop_btn->setMaximumSize(QSize(40, 40));
         stop_btn->setFont(font2);
+        stop_btn->setStyleSheet(QString::fromUtf8("border:none"));
+        QIcon icon2;
+        icon2.addFile(QString::fromUtf8(":/icons/Icons/stop.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        stop_btn->setIcon(icon2);
+        stop_btn->setIconSize(QSize(40, 40));
 
         horizontalLayout_2->addWidget(stop_btn);
 
@@ -286,6 +310,11 @@ public:
         QFont font3;
         font3.setPointSize(35);
         pause_play_btn->setFont(font3);
+        pause_play_btn->setStyleSheet(QString::fromUtf8("border: none"));
+        QIcon icon3;
+        icon3.addFile(QString::fromUtf8(":/icons/Icons/play_pause.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        pause_play_btn->setIcon(icon3);
+        pause_play_btn->setIconSize(QSize(40, 40));
 
         horizontalLayout_2->addWidget(pause_play_btn);
 
@@ -293,6 +322,11 @@ public:
         skip_btn->setObjectName("skip_btn");
         skip_btn->setMaximumSize(QSize(40, 40));
         skip_btn->setFont(font2);
+        skip_btn->setStyleSheet(QString::fromUtf8("border:none"));
+        QIcon icon4;
+        icon4.addFile(QString::fromUtf8(":/icons/Icons/skip.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        skip_btn->setIcon(icon4);
+        skip_btn->setIconSize(QSize(40, 40));
 
         horizontalLayout_2->addWidget(skip_btn);
 
@@ -300,6 +334,11 @@ public:
         shuffle_btn->setObjectName("shuffle_btn");
         shuffle_btn->setMaximumSize(QSize(40, 40));
         shuffle_btn->setFont(font2);
+        shuffle_btn->setStyleSheet(QString::fromUtf8("border:none"));
+        QIcon icon5;
+        icon5.addFile(QString::fromUtf8(":/icons/Icons/shuffle.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        shuffle_btn->setIcon(icon5);
+        shuffle_btn->setIconSize(QSize(40, 40));
 
         horizontalLayout_2->addWidget(shuffle_btn);
 
@@ -307,6 +346,11 @@ public:
         repeat_btn->setObjectName("repeat_btn");
         repeat_btn->setMaximumSize(QSize(40, 40));
         repeat_btn->setFont(font2);
+        repeat_btn->setStyleSheet(QString::fromUtf8("border:none"));
+        QIcon icon6;
+        icon6.addFile(QString::fromUtf8(":/icons/Icons/repeat.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        repeat_btn->setIcon(icon6);
+        repeat_btn->setIconSize(QSize(40, 40));
 
         horizontalLayout_2->addWidget(repeat_btn);
 
@@ -350,10 +394,12 @@ public:
         loop_status_display2->setFrameShadow(QFrame::Shadow::Plain);
         mute_unmute_btn = new QPushButton(centralwidget);
         mute_unmute_btn->setObjectName("mute_unmute_btn");
-        mute_unmute_btn->setGeometry(QRect(440, 250, 41, 23));
-        QIcon icon1;
-        icon1.addFile(QString::fromUtf8(":/icons/Icons/speaker_white.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        mute_unmute_btn->setIcon(icon1);
+        mute_unmute_btn->setGeometry(QRect(440, 250, 40, 23));
+        mute_unmute_btn->setStyleSheet(QString::fromUtf8("border: none"));
+        QIcon icon7;
+        icon7.addFile(QString::fromUtf8(":/icons/Icons/speaker.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        mute_unmute_btn->setIcon(icon7);
+        mute_unmute_btn->setIconSize(QSize(40, 23));
         MainWindow->setCentralWidget(centralwidget);
         menubar = new QMenuBar(MainWindow);
         menubar->setObjectName("menubar");
@@ -370,6 +416,8 @@ public:
         menuEdit_playlists->setObjectName("menuEdit_playlists");
         menuBackups = new QMenu(menubar);
         menuBackups->setObjectName("menuBackups");
+        helpMenu = new QMenu(menubar);
+        helpMenu->setObjectName("helpMenu");
         MainWindow->setMenuBar(menubar);
         statusbar = new QStatusBar(MainWindow);
         statusbar->setObjectName("statusbar");
@@ -380,12 +428,14 @@ public:
         menubar->addAction(menuView->menuAction());
         menubar->addAction(menuEdit_playlists->menuAction());
         menubar->addAction(menuBackups->menuAction());
+        menubar->addAction(helpMenu->menuAction());
         menuFile->addAction(add_tracks);
         menuFile->addAction(new_playlist);
         menuFile->addAction(open_folder);
         menuFile->addAction(open_files);
         menuFile->addAction(clear_opened_mbtn);
         menuFile->addSeparator();
+        menuFile->addAction(open_bkp_folder_mbtn);
         menuFile->addAction(quit_mbtn);
         menuPlayback->addSeparator();
         menuPlayback->addAction(actionPlay_Pause);
@@ -399,6 +449,7 @@ public:
         menuRepeat->addAction(actionNone);
         menuView->addAction(view_playlists_mbtn);
         menuView->addAction(view_statistics);
+        menuView->addAction(start_compact_mode_mbtn);
         menuEdit_playlists->addAction(edit_playlists);
         menuEdit_playlists->addAction(edit_tracks);
         menuEdit_playlists->addAction(edit_preferences);
@@ -408,6 +459,7 @@ public:
         menuBackups->addAction(create_playlist_backup_mbtn);
         menuBackups->addAction(create_statistics_backup_mbtn);
         menuBackups->addAction(create_settings_backup_mbtn);
+        helpMenu->addAction(help_mbtn);
 
         retranslateUi(MainWindow);
 
@@ -450,6 +502,9 @@ public:
         create_playlist_backup_mbtn->setText(QCoreApplication::translate("MainWindow", "Create playlist backup", nullptr));
         create_settings_backup_mbtn->setText(QCoreApplication::translate("MainWindow", "Create settings backup", nullptr));
         actionNone->setText(QCoreApplication::translate("MainWindow", "None", nullptr));
+        help_mbtn->setText(QCoreApplication::translate("MainWindow", "View help", nullptr));
+        open_bkp_folder_mbtn->setText(QCoreApplication::translate("MainWindow", "Open backups folder", nullptr));
+        start_compact_mode_mbtn->setText(QCoreApplication::translate("MainWindow", "Compact mode", nullptr));
         label_3->setText(QCoreApplication::translate("MainWindow", "volume", nullptr));
         playback_speed_combo->setItemText(0, QCoreApplication::translate("MainWindow", "0.25x", nullptr));
         playback_speed_combo->setItemText(1, QCoreApplication::translate("MainWindow", "0.50x", nullptr));
@@ -470,12 +525,27 @@ public:
         search_result_status->setText(QCoreApplication::translate("MainWindow", "TextLabel", nullptr));
         total_track_length->setText(QCoreApplication::translate("MainWindow", "99:59", nullptr));
         artist_box->setText(QCoreApplication::translate("MainWindow", "[ artist ]", nullptr));
-        prev_btn->setText(QCoreApplication::translate("MainWindow", "\342\217\252", nullptr));
-        stop_btn->setText(QCoreApplication::translate("MainWindow", "\342\217\271", nullptr));
-        pause_play_btn->setText(QCoreApplication::translate("MainWindow", "\342\217\257", nullptr));
-        skip_btn->setText(QCoreApplication::translate("MainWindow", "\342\217\251", nullptr));
-        shuffle_btn->setText(QCoreApplication::translate("MainWindow", "\360\237\224\200", nullptr));
-        repeat_btn->setText(QCoreApplication::translate("MainWindow", "\360\237\224\201", nullptr));
+        prev_btn->setText(QString());
+#if QT_CONFIG(shortcut)
+        prev_btn->setShortcut(QCoreApplication::translate("MainWindow", "Left", nullptr));
+#endif // QT_CONFIG(shortcut)
+        stop_btn->setText(QString());
+        pause_play_btn->setText(QString());
+#if QT_CONFIG(shortcut)
+        pause_play_btn->setShortcut(QCoreApplication::translate("MainWindow", "Space", nullptr));
+#endif // QT_CONFIG(shortcut)
+        skip_btn->setText(QString());
+#if QT_CONFIG(shortcut)
+        skip_btn->setShortcut(QCoreApplication::translate("MainWindow", "Right", nullptr));
+#endif // QT_CONFIG(shortcut)
+        shuffle_btn->setText(QString());
+#if QT_CONFIG(shortcut)
+        shuffle_btn->setShortcut(QCoreApplication::translate("MainWindow", "S", nullptr));
+#endif // QT_CONFIG(shortcut)
+        repeat_btn->setText(QString());
+#if QT_CONFIG(shortcut)
+        repeat_btn->setShortcut(QCoreApplication::translate("MainWindow", "R", nullptr));
+#endif // QT_CONFIG(shortcut)
         current_track_pos->setText(QCoreApplication::translate("MainWindow", "00:00", nullptr));
         player_status_display->setText(QString());
         title_box->setText(QString());
@@ -486,6 +556,7 @@ public:
         menuView->setTitle(QCoreApplication::translate("MainWindow", "View", nullptr));
         menuEdit_playlists->setTitle(QCoreApplication::translate("MainWindow", "Edit", nullptr));
         menuBackups->setTitle(QCoreApplication::translate("MainWindow", "Backups", nullptr));
+        helpMenu->setTitle(QCoreApplication::translate("MainWindow", "Help", nullptr));
     } // retranslateUi
 
 };

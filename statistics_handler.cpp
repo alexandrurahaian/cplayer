@@ -24,6 +24,11 @@ std::string weekday_name_from_tm_wday(int tm_wday)
     }
 }
 
+void statistics_handler::increment_total_listened_tracks(int amount)
+{
+    tracked_statistics.total_listened_tracks += amount;
+}
+
 void statistics_handler::begin_tracking()
 {
     qDebug().nospace() << "[stats " << this << "] begin_tracking total_ms="

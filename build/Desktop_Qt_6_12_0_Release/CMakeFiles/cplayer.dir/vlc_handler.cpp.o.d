@@ -1,7 +1,7 @@
 CMakeFiles/cplayer.dir/vlc_handler.cpp.o: \
- /home/alex/Programming/Qt\ Projects/cplayer2/vlc_handler.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/vlc_handler.cpp \
  /usr/include/stdc-predef.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/vlc_handler.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/vlc_handler.hpp \
  /usr/include/c++/14/string /usr/include/c++/14/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/14/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/14/bits/os_defines.h \
@@ -338,6 +338,8 @@ CMakeFiles/cplayer.dir/vlc_handler.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qbindingstorage.h \
  /usr/include/c++/14/chrono /usr/include/c++/14/bits/chrono.h \
  /usr/include/c++/14/ratio /usr/include/c++/14/ctime \
+ /home/alex/Programming/Qt\ Projects/cplayer/track.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/playlist.hpp \
  /usr/include/vlc/vlc.h /usr/include/vlc/libvlc.h \
  /usr/include/vlc/libvlc_renderer_discoverer.h \
  /usr/include/vlc/libvlc_media.h /usr/include/vlc/libvlc_media_player.h \
@@ -347,6 +349,7 @@ CMakeFiles/cplayer.dir/vlc_handler.cpp.o: \
  /usr/include/vlc/libvlc_media_discoverer.h \
  /usr/include/vlc/libvlc_events.h /usr/include/vlc/libvlc_dialog.h \
  /usr/include/vlc/libvlc_vlm.h /usr/include/vlc/deprecated.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/statistics_handler.hpp \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QDebug \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qdebug.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtextstream.h \
@@ -412,4 +415,5 @@ CMakeFiles/cplayer.dir/vlc_handler.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qfileinfo.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtimezone.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QUrl \
- /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qurl.h
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qurl.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/database_handler.hpp

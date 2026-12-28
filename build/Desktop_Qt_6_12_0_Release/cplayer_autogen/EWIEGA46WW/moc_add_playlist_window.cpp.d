@@ -1,5 +1,5 @@
-/home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_add_playlist_window.cpp: /home/alex/Programming/Qt\ Projects/cplayer2/add_playlist_window.h \
-  /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/moc_predefs.h \
+/home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_add_playlist_window.cpp: /home/alex/Programming/Qt\ Projects/cplayer/add_playlist_window.h \
+  /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/moc_predefs.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/q17memory.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/q20bit.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/q20functional.h \

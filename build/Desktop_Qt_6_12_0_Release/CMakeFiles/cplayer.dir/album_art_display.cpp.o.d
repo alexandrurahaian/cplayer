@@ -1,7 +1,7 @@
 CMakeFiles/cplayer.dir/album_art_display.cpp.o: \
- /home/alex/Programming/Qt\ Projects/cplayer2/album_art_display.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/album_art_display.cpp \
  /usr/include/stdc-predef.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/album_art_display.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/album_art_display.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QWidget \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qwidget.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
@@ -401,7 +401,7 @@ CMakeFiles/cplayer.dir/album_art_display.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qsizepolicy.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qcursor.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qbitmap.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/include/ui_album_art_display.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/include/ui_album_art_display.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QVariant \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/QIcon \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QApplication \

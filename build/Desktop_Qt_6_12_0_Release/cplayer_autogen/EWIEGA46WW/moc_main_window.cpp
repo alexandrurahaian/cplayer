@@ -69,6 +69,7 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
         "arg1",
         "on_sidebar_list_clicked",
         "QModelIndex",
+        "on_help_mbtn_triggered",
         "on_track_ended",
         "on_title_box_textChanged",
         "on_import_backup_mbtn_triggered",
@@ -87,7 +88,9 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
         "on_actionNone_triggered",
         "on_seek_slider_sliderPressed",
         "on_seek_slider_sliderReleased",
-        "on_mute_unmute_btn_clicked"
+        "on_mute_unmute_btn_clicked",
+        "on_open_bkp_folder_mbtn_triggered",
+        "on_start_compact_mode_mbtn_triggered"
     };
 
     QtMocHelpers::UintData qt_methods {
@@ -114,7 +117,7 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
         // Slot 'on_quit_mbtn_triggered'
         QtMocHelpers::SlotData<void()>(12, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'on_clear_opened_mbtn_triggered'
-        QtMocHelpers::SlotData<void()>(13, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<bool()>(13, 2, QMC::AccessPrivate, QMetaType::Bool),
         // Slot 'on_playback_speed_combo_currentIndexChanged'
         QtMocHelpers::SlotData<void(int)>(14, 2, QMC::AccessPrivate, QMetaType::Void, {{
             { QMetaType::Int, 15 },
@@ -149,46 +152,52 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
         QtMocHelpers::SlotData<void(const QModelIndex &)>(29, 2, QMC::AccessPrivate, QMetaType::Void, {{
             { 0x80000000 | 30, 15 },
         }}),
-        // Slot 'on_track_ended'
+        // Slot 'on_help_mbtn_triggered'
         QtMocHelpers::SlotData<void()>(31, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'on_track_ended'
+        QtMocHelpers::SlotData<void()>(32, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'on_title_box_textChanged'
-        QtMocHelpers::SlotData<void(const QString &)>(32, 2, QMC::AccessPrivate, QMetaType::Void, {{
+        QtMocHelpers::SlotData<void(const QString &)>(33, 2, QMC::AccessPrivate, QMetaType::Void, {{
             { QMetaType::QString, 28 },
         }}),
         // Slot 'on_import_backup_mbtn_triggered'
-        QtMocHelpers::SlotData<void()>(33, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'on_create_backup_mbtn_triggered'
         QtMocHelpers::SlotData<void()>(34, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'on_create_track_backup_mbtn_triggered'
+        // Slot 'on_create_backup_mbtn_triggered'
         QtMocHelpers::SlotData<void()>(35, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'on_create_playlist_backup_mbtn_triggered'
+        // Slot 'on_create_track_backup_mbtn_triggered'
         QtMocHelpers::SlotData<void()>(36, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'on_create_statistics_backup_mbtn_triggered'
+        // Slot 'on_create_playlist_backup_mbtn_triggered'
         QtMocHelpers::SlotData<void()>(37, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'on_create_settings_backup_mbtn_triggered'
+        // Slot 'on_create_statistics_backup_mbtn_triggered'
         QtMocHelpers::SlotData<void()>(38, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'on_actionPlay_Pause_triggered'
+        // Slot 'on_create_settings_backup_mbtn_triggered'
         QtMocHelpers::SlotData<void()>(39, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'on_actionStop_triggered'
+        // Slot 'on_actionPlay_Pause_triggered'
         QtMocHelpers::SlotData<void()>(40, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'on_actionNext_track_triggered'
+        // Slot 'on_actionStop_triggered'
         QtMocHelpers::SlotData<void()>(41, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'on_actionPrevious_Track_triggered'
+        // Slot 'on_actionNext_track_triggered'
         QtMocHelpers::SlotData<void()>(42, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'on_actionShuffle_triggered'
+        // Slot 'on_actionPrevious_Track_triggered'
         QtMocHelpers::SlotData<void()>(43, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'on_actionall_triggerd'
+        // Slot 'on_actionShuffle_triggered'
         QtMocHelpers::SlotData<void()>(44, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'on_actioncurrent_triggered'
+        // Slot 'on_actionall_triggerd'
         QtMocHelpers::SlotData<void()>(45, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'on_actionNone_triggered'
+        // Slot 'on_actioncurrent_triggered'
         QtMocHelpers::SlotData<void()>(46, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'on_seek_slider_sliderPressed'
+        // Slot 'on_actionNone_triggered'
         QtMocHelpers::SlotData<void()>(47, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'on_seek_slider_sliderReleased'
+        // Slot 'on_seek_slider_sliderPressed'
         QtMocHelpers::SlotData<void()>(48, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'on_mute_unmute_btn_clicked'
+        // Slot 'on_seek_slider_sliderReleased'
         QtMocHelpers::SlotData<void()>(49, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'on_mute_unmute_btn_clicked'
+        QtMocHelpers::SlotData<void()>(50, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'on_open_bkp_folder_mbtn_triggered'
+        QtMocHelpers::SlotData<void()>(51, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'on_start_compact_mode_mbtn_triggered'
+        QtMocHelpers::SlotData<void()>(52, 2, QMC::AccessPrivate, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -221,7 +230,8 @@ void MainWindow::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
         case 6: _t->on_new_playlist_triggered(); break;
         case 7: _t->on_open_files_triggered(); break;
         case 8: _t->on_quit_mbtn_triggered(); break;
-        case 9: _t->on_clear_opened_mbtn_triggered(); break;
+        case 9: { bool _r = _t->on_clear_opened_mbtn_triggered();
+            if (_a[0]) *reinterpret_cast<bool*>(_a[0]) = std::move(_r); }  break;
         case 10: _t->on_playback_speed_combo_currentIndexChanged((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
         case 11: _t->on_pause_play_btn_clicked(); break;
         case 12: _t->on_stop_btn_clicked(); break;
@@ -236,25 +246,28 @@ void MainWindow::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
         case 21: _t->on_view_statistics_triggered(); break;
         case 22: _t->on_search_line_edit_textChanged((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
         case 23: _t->on_sidebar_list_clicked((*reinterpret_cast<std::add_pointer_t<QModelIndex>>(_a[1]))); break;
-        case 24: _t->on_track_ended(); break;
-        case 25: _t->on_title_box_textChanged((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
-        case 26: _t->on_import_backup_mbtn_triggered(); break;
-        case 27: _t->on_create_backup_mbtn_triggered(); break;
-        case 28: _t->on_create_track_backup_mbtn_triggered(); break;
-        case 29: _t->on_create_playlist_backup_mbtn_triggered(); break;
-        case 30: _t->on_create_statistics_backup_mbtn_triggered(); break;
-        case 31: _t->on_create_settings_backup_mbtn_triggered(); break;
-        case 32: _t->on_actionPlay_Pause_triggered(); break;
-        case 33: _t->on_actionStop_triggered(); break;
-        case 34: _t->on_actionNext_track_triggered(); break;
-        case 35: _t->on_actionPrevious_Track_triggered(); break;
-        case 36: _t->on_actionShuffle_triggered(); break;
-        case 37: _t->on_actionall_triggerd(); break;
-        case 38: _t->on_actioncurrent_triggered(); break;
-        case 39: _t->on_actionNone_triggered(); break;
-        case 40: _t->on_seek_slider_sliderPressed(); break;
-        case 41: _t->on_seek_slider_sliderReleased(); break;
-        case 42: _t->on_mute_unmute_btn_clicked(); break;
+        case 24: _t->on_help_mbtn_triggered(); break;
+        case 25: _t->on_track_ended(); break;
+        case 26: _t->on_title_box_textChanged((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 27: _t->on_import_backup_mbtn_triggered(); break;
+        case 28: _t->on_create_backup_mbtn_triggered(); break;
+        case 29: _t->on_create_track_backup_mbtn_triggered(); break;
+        case 30: _t->on_create_playlist_backup_mbtn_triggered(); break;
+        case 31: _t->on_create_statistics_backup_mbtn_triggered(); break;
+        case 32: _t->on_create_settings_backup_mbtn_triggered(); break;
+        case 33: _t->on_actionPlay_Pause_triggered(); break;
+        case 34: _t->on_actionStop_triggered(); break;
+        case 35: _t->on_actionNext_track_triggered(); break;
+        case 36: _t->on_actionPrevious_Track_triggered(); break;
+        case 37: _t->on_actionShuffle_triggered(); break;
+        case 38: _t->on_actionall_triggerd(); break;
+        case 39: _t->on_actioncurrent_triggered(); break;
+        case 40: _t->on_actionNone_triggered(); break;
+        case 41: _t->on_seek_slider_sliderPressed(); break;
+        case 42: _t->on_seek_slider_sliderReleased(); break;
+        case 43: _t->on_mute_unmute_btn_clicked(); break;
+        case 44: _t->on_open_bkp_folder_mbtn_triggered(); break;
+        case 45: _t->on_start_compact_mode_mbtn_triggered(); break;
         default: ;
         }
     }
@@ -279,14 +292,14 @@ int MainWindow::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 43)
+        if (_id < 46)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 43;
+        _id -= 46;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 43)
+        if (_id < 46)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 43;
+        _id -= 46;
     }
     return _id;
 }

@@ -48,6 +48,7 @@ public:
     QPushButton *save_and_exit;
     QPushButton *add_all_tracks;
     QLabel *error_display;
+    QPushButton *remove_all;
 
     void setupUi(QWidget *add_tracks_window)
     {
@@ -145,6 +146,9 @@ public:
         error_display->setScaledContents(false);
         error_display->setWordWrap(false);
         error_display->setIndent(0);
+        remove_all = new QPushButton(add_tracks_window);
+        remove_all->setObjectName("remove_all");
+        remove_all->setGeometry(QRect(303, 5, 131, 23));
 
         retranslateUi(add_tracks_window);
 
@@ -174,6 +178,7 @@ public:
         save_and_exit->setText(QCoreApplication::translate("add_tracks_window", "Save and exit", nullptr));
         add_all_tracks->setText(QCoreApplication::translate("add_tracks_window", "Add all tracks", nullptr));
         error_display->setText(QString());
+        remove_all->setText(QCoreApplication::translate("add_tracks_window", "Remove all", nullptr));
     } // retranslateUi
 
 };

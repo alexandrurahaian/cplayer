@@ -1,8 +1,8 @@
 CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.o: \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/mocs_compilation.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/mocs_compilation.cpp \
  /usr/include/stdc-predef.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_add_playlist_window.cpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../add_playlist_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_add_playlist_window.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../add_playlist_window.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QWidget \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qwidget.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
@@ -408,39 +408,20 @@ CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtmochelpers.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtmocconstants.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/q20algorithm.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_add_tracks_window.cpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../add_tracks_window.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_album_art_display.cpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../album_art_display.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_main_window.cpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../main_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_add_tracks_window.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../add_tracks_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../track.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_album_art_display.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../album_art_display.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_compact_window.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../compact_window.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QMainWindow \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qmainwindow.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qtabwidget.h \
- /usr/include/c++/14/thread /usr/include/c++/14/bits/std_thread.h \
- /usr/include/c++/14/bits/this_thread_sleep.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../database_handler.hpp \
- /usr/include/c++/14/mutex /usr/include/c++/14/bits/std_mutex.h \
- /usr/include/c++/14/bits/unique_lock.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_playlist_handler_window.cpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../playlist_handler_window.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_playlist_select_window.cpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../playlist_select_window.h \
- /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QDialog \
- /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qdialog.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../playlist.hpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../track.hpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_preferences_window.cpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../preferences_window.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_statistics_window.cpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../statistics_window.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../statistics_handler.hpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_track_editor_window.cpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../track_editor_window.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_vlc_handler.cpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../vlc_handler.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../vlc_handler.hpp \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QString \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QObject \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../playlist.hpp \
  /usr/include/vlc/vlc.h /usr/include/vlc/libvlc.h \
  /usr/include/vlc/libvlc_renderer_discoverer.h \
  /usr/include/vlc/libvlc_media.h /usr/include/vlc/libvlc_media_player.h \
@@ -449,4 +430,38 @@ CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.o: \
  /usr/include/vlc/libvlc_media_library.h \
  /usr/include/vlc/libvlc_media_discoverer.h \
  /usr/include/vlc/libvlc_events.h /usr/include/vlc/libvlc_dialog.h \
- /usr/include/vlc/libvlc_vlm.h /usr/include/vlc/deprecated.h
+ /usr/include/vlc/libvlc_vlm.h /usr/include/vlc/deprecated.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../statistics_handler.hpp \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QTimer \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtimer.h \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qbasictimer.h \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qabstracteventdispatcher.h \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qeventloop.h \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qdeadlinetimer.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_help_window.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../help_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_main_window.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../main_window.h \
+ /usr/include/c++/14/thread /usr/include/c++/14/bits/std_thread.h \
+ /usr/include/c++/14/bits/this_thread_sleep.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../database_handler.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../compact_window.h \
+ /usr/include/c++/14/mutex /usr/include/c++/14/bits/std_mutex.h \
+ /usr/include/c++/14/bits/unique_lock.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_missing_tracks_window.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../missing_tracks_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_playlist_handler_window.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../playlist_handler_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_playlist_select_window.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../playlist_select_window.h \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QDialog \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qdialog.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_preferences_window.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../preferences_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../main_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_statistics_window.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../statistics_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_track_editor_window.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../track_editor_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_vlc_handler.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/../../../../vlc_handler.hpp

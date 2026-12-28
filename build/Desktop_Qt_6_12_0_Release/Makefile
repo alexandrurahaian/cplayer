@@ -57,10 +57,10 @@ RM = /home/alex/Qt/Tools/CMake/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = "/home/alex/Programming/Qt Projects/cplayer2"
+CMAKE_SOURCE_DIR = "/home/alex/Programming/Qt Projects/cplayer"
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Release"
+CMAKE_BINARY_DIR = "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Release"
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -132,9 +132,9 @@ install/strip/fast: preinstall/fast
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/CMakeFiles" "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Release//CMakeFiles/progress.marks"
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Release/CMakeFiles" "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Release//CMakeFiles/progress.marks"
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/alex/Programming/Qt Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/CMakeFiles" 0
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Release/CMakeFiles" 0
 .PHONY : all
 
 # The main clean target
@@ -374,6 +374,30 @@ backup_handler.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cplayer.dir/build.make CMakeFiles/cplayer.dir/backup_handler.cpp.s
 .PHONY : backup_handler.cpp.s
 
+compact_window.o: compact_window.cpp.o
+.PHONY : compact_window.o
+
+# target to build an object file
+compact_window.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cplayer.dir/build.make CMakeFiles/cplayer.dir/compact_window.cpp.o
+.PHONY : compact_window.cpp.o
+
+compact_window.i: compact_window.cpp.i
+.PHONY : compact_window.i
+
+# target to preprocess a source file
+compact_window.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cplayer.dir/build.make CMakeFiles/cplayer.dir/compact_window.cpp.i
+.PHONY : compact_window.cpp.i
+
+compact_window.s: compact_window.cpp.s
+.PHONY : compact_window.s
+
+# target to generate assembly for a file
+compact_window.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cplayer.dir/build.make CMakeFiles/cplayer.dir/compact_window.cpp.s
+.PHONY : compact_window.cpp.s
+
 cplayer_autogen/EWIEGA46WW/qrc_fonts.o: cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.o
 .PHONY : cplayer_autogen/EWIEGA46WW/qrc_fonts.o
 
@@ -470,6 +494,30 @@ database_handler.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cplayer.dir/build.make CMakeFiles/cplayer.dir/database_handler.cpp.s
 .PHONY : database_handler.cpp.s
 
+help_window.o: help_window.cpp.o
+.PHONY : help_window.o
+
+# target to build an object file
+help_window.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cplayer.dir/build.make CMakeFiles/cplayer.dir/help_window.cpp.o
+.PHONY : help_window.cpp.o
+
+help_window.i: help_window.cpp.i
+.PHONY : help_window.i
+
+# target to preprocess a source file
+help_window.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cplayer.dir/build.make CMakeFiles/cplayer.dir/help_window.cpp.i
+.PHONY : help_window.cpp.i
+
+help_window.s: help_window.cpp.s
+.PHONY : help_window.s
+
+# target to generate assembly for a file
+help_window.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cplayer.dir/build.make CMakeFiles/cplayer.dir/help_window.cpp.s
+.PHONY : help_window.cpp.s
+
 main.o: main.cpp.o
 .PHONY : main.o
 
@@ -517,6 +565,30 @@ main_window.s: main_window.cpp.s
 main_window.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cplayer.dir/build.make CMakeFiles/cplayer.dir/main_window.cpp.s
 .PHONY : main_window.cpp.s
+
+missing_tracks_window.o: missing_tracks_window.cpp.o
+.PHONY : missing_tracks_window.o
+
+# target to build an object file
+missing_tracks_window.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cplayer.dir/build.make CMakeFiles/cplayer.dir/missing_tracks_window.cpp.o
+.PHONY : missing_tracks_window.cpp.o
+
+missing_tracks_window.i: missing_tracks_window.cpp.i
+.PHONY : missing_tracks_window.i
+
+# target to preprocess a source file
+missing_tracks_window.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cplayer.dir/build.make CMakeFiles/cplayer.dir/missing_tracks_window.cpp.i
+.PHONY : missing_tracks_window.cpp.i
+
+missing_tracks_window.s: missing_tracks_window.cpp.s
+.PHONY : missing_tracks_window.s
+
+# target to generate assembly for a file
+missing_tracks_window.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cplayer.dir/build.make CMakeFiles/cplayer.dir/missing_tracks_window.cpp.s
+.PHONY : missing_tracks_window.cpp.s
 
 network_handler.o: network_handler.cpp.o
 .PHONY : network_handler.o
@@ -767,6 +839,9 @@ help:
 	@echo "... backup_handler.o"
 	@echo "... backup_handler.i"
 	@echo "... backup_handler.s"
+	@echo "... compact_window.o"
+	@echo "... compact_window.i"
+	@echo "... compact_window.s"
 	@echo "... cplayer_autogen/EWIEGA46WW/qrc_fonts.o"
 	@echo "... cplayer_autogen/EWIEGA46WW/qrc_fonts.i"
 	@echo "... cplayer_autogen/EWIEGA46WW/qrc_fonts.s"
@@ -779,12 +854,18 @@ help:
 	@echo "... database_handler.o"
 	@echo "... database_handler.i"
 	@echo "... database_handler.s"
+	@echo "... help_window.o"
+	@echo "... help_window.i"
+	@echo "... help_window.s"
 	@echo "... main.o"
 	@echo "... main.i"
 	@echo "... main.s"
 	@echo "... main_window.o"
 	@echo "... main_window.i"
 	@echo "... main_window.s"
+	@echo "... missing_tracks_window.o"
+	@echo "... missing_tracks_window.i"
+	@echo "... missing_tracks_window.s"
 	@echo "... network_handler.o"
 	@echo "... network_handler.i"
 	@echo "... network_handler.s"

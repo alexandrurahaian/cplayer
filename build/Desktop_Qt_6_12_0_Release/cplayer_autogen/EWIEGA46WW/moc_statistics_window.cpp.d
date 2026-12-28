@@ -1,6 +1,6 @@
-/home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_statistics_window.cpp: /home/alex/Programming/Qt\ Projects/cplayer2/statistics_window.h \
-  /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/moc_predefs.h \
-  /home/alex/Programming/Qt\ Projects/cplayer2/statistics_handler.hpp \
+/home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_statistics_window.cpp: /home/alex/Programming/Qt\ Projects/cplayer/statistics_window.h \
+  /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/moc_predefs.h \
+  /home/alex/Programming/Qt\ Projects/cplayer/statistics_handler.hpp \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/q17memory.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/q20bit.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/q20functional.h \

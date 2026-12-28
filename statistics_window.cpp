@@ -69,6 +69,7 @@ void statistics_window::setupDisplay(statistics_handler *handler)
     ui->most_listened_song_artist->setText(QString::fromStdString(stats.most_listened_song_artist));
     ui->most_listened_song_plays->setText(QString::number(stats.most_listened_song_plays));
     ui->most_listened_song_title->setText(QString::fromStdString(stats.most_listened_song_title));
+    ui->total_listened_tracks->setText(QString::number(stats.total_listened_tracks));
 }
 
 statistics_window::statistics_window(QWidget *parent, statistics_handler *handler)

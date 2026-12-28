@@ -1,7 +1,7 @@
 CMakeFiles/cplayer.dir/playlist_select_window.cpp.o: \
- /home/alex/Programming/Qt\ Projects/cplayer2/playlist_select_window.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/playlist_select_window.cpp \
  /usr/include/stdc-predef.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/playlist_select_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/playlist_select_window.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QDialog \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qdialog.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
@@ -402,10 +402,10 @@ CMakeFiles/cplayer.dir/playlist_select_window.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qsizepolicy.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qcursor.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qbitmap.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/playlist.hpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/track.hpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/database_handler.hpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/include/ui_playlist_select_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/playlist.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/track.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/database_handler.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/include/ui_playlist_select_window.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QVariant \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/QIcon \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QApplication \

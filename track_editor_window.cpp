@@ -152,7 +152,7 @@ void TrackEditor::on_save_btn_clicked()
 
     const auto& settings = get_settings();
     if (settings.auto_create_backup)
-        create_full_backup(settings.backup_dir_path);
+        create_automatic_backup(settings.backup_dir_path);
 
     if (!save_tracks(current_tracks, true))
     {

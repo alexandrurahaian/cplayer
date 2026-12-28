@@ -1,8 +1,8 @@
 SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Exception.cpp.o: \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/src/Exception.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/src/Exception.cpp \
  /usr/include/stdc-predef.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Exception.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/SQLiteCppExport.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Exception.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/SQLiteCppExport.h \
  /usr/include/c++/14/stdexcept /usr/include/c++/14/exception \
  /usr/include/x86_64-linux-gnu/c++/14/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/14/bits/os_defines.h \
@@ -124,4 +124,4 @@ SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Exception.cpp.o: \
  /usr/include/c++/14/bits/memory_resource.h /usr/include/c++/14/cstddef \
  /usr/include/c++/14/bits/uses_allocator.h \
  /usr/include/c++/14/bits/uses_allocator_args.h /usr/include/c++/14/tuple \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/sqlite3/sqlite3.h
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/sqlite3/sqlite3.h

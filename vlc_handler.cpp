@@ -3,6 +3,7 @@
 #include <QDebug>
 #include <QDir>
 #include <QUrl>
+#include "database_handler.hpp"
 
 vlc_player::vlc_player(QObject *parent)
     : QObject(parent)
@@ -43,6 +44,8 @@ vlc_player::vlc_player(QObject *parent)
             libvlc_event_attach(event_manager, libvlc_MediaPlayerEndReached, &vlc_player::on_vlc_event, this);
         }
     }
+
+    if (stat_handler) stat_handler = new statistics_handler();
 }
 
 vlc_player::~vlc_player() {
@@ -58,6 +61,10 @@ vlc_player::~vlc_player() {
     if (vlc_instance) {
         libvlc_release(vlc_instance);
     }
+
+    delete stat_handler;
+    delete current_track;
+    loaded_playlist.reset();
 }
 
 bool vlc_player::is_paused()
@@ -171,6 +178,7 @@ void vlc_player::set_volume(int volume)
     if (!vlc_media_player) return;
     if (volume < 0) volume = 0;
     libvlc_audio_set_volume(vlc_media_player, volume);
+    selected_volume = volume;
 }
 
 const int vlc_player::get_volume()
@@ -188,7 +196,7 @@ void vlc_player::set_mute(bool mute)
 const bool vlc_player::is_muted()
 {
     if (!vlc_media_player) return false;
-    return libvlc_audio_get_mute(vlc_media_player) == 1;
+    return libvlc_audio_get_mute(vlc_media_player) != 0;
 }
 
 void vlc_player::set_playback_speed(float rate) {
@@ -200,4 +208,107 @@ void vlc_player::set_playback_speed(float rate) {
 float vlc_player::get_playback_speed() const {
     if (!vlc_media_player) return 1.0f;
     return libvlc_media_player_get_rate(vlc_media_player);
+}
+
+increment_return vlc_player::increment_play()
+{
+    if (opened_outside_playlist == true)
+        return {.res = true};
+
+    if (this->current_track == nullptr || this->incremented_current)
+        return {.res = false};
+
+    const track_data& data = this->current_track->get_track_data();
+    const int track_nr = static_cast<int>(this->loaded_tracks.size());
+
+    for (int i = 0; i < track_nr; ++i) {
+        track& fetched_track = this->loaded_tracks[i];
+        track_data& fetched_data = const_cast<track_data&>(fetched_track.get_track_data());
+
+        if (data.title == fetched_data.title && data.song_path == fetched_data.song_path) {
+            fetched_data.track_plays++;
+            this->current_track->edit_track_data(fetched_data);
+            increment_track_plays(fetched_data.song_path, fetched_data.track_plays);
+            current_track_plays++;
+            this->incremented_current = true;
+            for (track& t : original_loaded_tracks)
+            {
+                auto& d = const_cast<track_data&>(t.get_track_data());
+                if (d.song_path == fetched_data.song_path)
+                    d.track_plays = fetched_data.track_plays;
+            }
+
+            return {.res = true, ._track = fetched_track};
+        }
+    }
+
+    return {.res = false};
+}
+
+skip_prev_item vlc_player::skip()
+{
+    this->stop();
+    const int track_nr = static_cast<int>(this->loaded_tracks.size());
+    if (track_nr == 0) return {.id = -1};
+
+    int current_idx = -1;
+    if (this->current_track != nullptr) {
+        const track_data& loaded_data = this->current_track->get_track_data();
+        for (int i = 0; i < track_nr; ++i) {
+            const track_data& fetched_data = this->loaded_tracks[i].get_track_data();
+            if (fetched_data.title == loaded_data.title &&
+                fetched_data.song_path == loaded_data.song_path) {
+                current_idx = i;
+                break;
+            }
+        }
+    }
+
+    const int next_idx = (current_idx >= 0 && current_idx + 1 < track_nr)
+                             ? (current_idx + 1)
+                             : 0;
+
+    if (current_idx != 0 && next_idx == 0 && !this->is_repeating_all) return {.id = -1};
+
+    track& next_track = this->loaded_tracks[next_idx];
+    const track_data& next_track_data = next_track.get_track_data();
+
+    this->current_track = &next_track;
+    this->load(next_track_data.song_path);
+    incremented_current = false;
+    if (!user_wants_paused)
+    {
+        this->play();
+        increment_play();
+    }
+    return {.id = next_idx, ._track = next_track};
+}
+
+skip_prev_item vlc_player::prev()
+{
+    const int track_nr = static_cast<int>(this->loaded_tracks.size());
+    if (track_nr < 2 || !this->current_track) return {.id = -1};
+
+    const track_data& loaded_track_data = this->current_track->get_track_data();
+
+    for (int i = 0; i < track_nr - 1; ++i) {
+        track& iterated_track = this->loaded_tracks[i];
+        const track_data& next_track_data = this->loaded_tracks[i + 1].get_track_data();
+
+        if (loaded_track_data.title == next_track_data.title &&
+            loaded_track_data.song_path == next_track_data.song_path) {
+            this->current_track = &iterated_track;
+            this->stop();
+            this->load(iterated_track.get_track_data().song_path);
+            incremented_current = false;
+            if (!user_wants_paused)
+            {
+                this->play();
+                increment_play();
+            }
+            return {.id = i, ._track = iterated_track};
+        }
+    }
+
+    return {.id = -1};
 }

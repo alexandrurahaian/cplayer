@@ -6,6 +6,7 @@
 #include <thread>
 #include <atomic>
 #include "database_handler.hpp"
+#include "compact_window.h"
 #include <mutex>
 
 class playlist;
@@ -24,6 +25,9 @@ class MainWindow : public QMainWindow
 public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow() override;
+    bool is_compact_mode = false;
+    bool compact_always_on_top = false;
+    void set_compact_mode(bool enable);
 
 private slots:
     void on_playlist_display_btn_clicked(bool checked);
@@ -51,6 +55,7 @@ private slots:
     void on_search_line_edit_textChanged(const QString &arg1);
 
     void on_sidebar_list_clicked(const QModelIndex &index);
+    void on_help_mbtn_triggered();
 
     // VLC
 
@@ -80,9 +85,12 @@ private slots:
     void on_seek_slider_sliderReleased();
 
     void on_mute_unmute_btn_clicked();
+    void on_open_bkp_folder_mbtn_triggered();
+    void on_start_compact_mode_mbtn_triggered();
 
 private:
     Ui::MainWindow *ui;
+    compact_window* compact_win = nullptr;
     std::mutex title_mutex;
     std::thread seekbar_thread, title_thread;
     std::atomic<bool> is_updating_seekbar{false}, is_updating_title{false}, set_title_text_by_thread{false};
@@ -102,6 +110,7 @@ private:
     bool isDarkThemeActive() const;
 
     void reset_for_db_change();
+    void sync_ui_from_player();
 
     QStandardItemModel* sidebar_model = new QStandardItemModel(this);
 protected:

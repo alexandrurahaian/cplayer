@@ -1,9 +1,9 @@
 CMakeFiles/cplayer.dir/database_handler.cpp.o: \
- /home/alex/Programming/Qt\ Projects/cplayer2/database_handler.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/database_handler.cpp \
  /usr/include/stdc-predef.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/SQLiteCpp.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/SQLiteCppExport.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Assertion.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/SQLiteCpp.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/SQLiteCppExport.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Assertion.h \
  /usr/include/c++/14/cassert \
  /usr/include/x86_64-linux-gnu/c++/14/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/14/bits/os_defines.h \
@@ -16,7 +16,7 @@ CMakeFiles/cplayer.dir/database_handler.cpp.o: \
  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
  /usr/include/x86_64-linux-gnu/c++/14/bits/cpu_defines.h \
  /usr/include/c++/14/pstl/pstl_config.h /usr/include/assert.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Exception.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Exception.h \
  /usr/include/c++/14/stdexcept /usr/include/c++/14/exception \
  /usr/include/c++/14/bits/exception.h /usr/include/c++/14/bits/version.h \
  /usr/include/c++/14/bits/exception_ptr.h \
@@ -127,10 +127,10 @@ CMakeFiles/cplayer.dir/database_handler.cpp.o: \
  /usr/include/c++/14/bits/memory_resource.h /usr/include/c++/14/cstddef \
  /usr/include/c++/14/bits/uses_allocator.h \
  /usr/include/c++/14/bits/uses_allocator_args.h /usr/include/c++/14/tuple \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Database.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Column.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Statement.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Utils.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Database.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Column.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Statement.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Utils.h \
  /usr/include/c++/14/cstdint \
  /usr/lib/gcc/x86_64-linux-gnu/14/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
@@ -211,15 +211,15 @@ CMakeFiles/cplayer.dir/database_handler.cpp.o: \
  /usr/include/c++/14/bits/sstream.tcc /usr/include/c++/14/codecvt \
  /usr/include/c++/14/bits/fs_dir.h /usr/include/c++/14/bits/fs_ops.h \
  /usr/include/string.h /usr/include/strings.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/SQLiteCpp/include/SQLiteCpp/Transaction.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/database_handler.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/SQLiteCpp/include/SQLiteCpp/Transaction.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/database_handler.hpp \
  /usr/include/c++/14/vector /usr/include/c++/14/bits/stl_vector.h \
  /usr/include/c++/14/bits/stl_bvector.h \
  /usr/include/c++/14/bits/vector.tcc \
- /home/alex/Programming/Qt\ Projects/cplayer2/playlist.hpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/track.hpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/utility.hpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/statistics_handler.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/playlist.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/track.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/utility.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/statistics_handler.hpp \
  /usr/include/c++/14/chrono \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QDebug \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qdebug.h \

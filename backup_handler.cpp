@@ -13,16 +13,20 @@
 #include <QDir>
 #include <QStringList>
 #include <random>
+#include <chrono>
 
 namespace file
 {
+    std::chrono::steady_clock::time_point last_backup_time;
+    bool has_last_backup_time = false;
+
     struct backup_file_info
     {
         std::string header, path;
     };
 
     const std::string HEADER_MAGIC = R"(\ALX09)";
-    std::string create_header(backup_type type)
+    std::string create_header(backup_type type, bool is_auto)
     {
         std::string created_header = HEADER_MAGIC;
         std::time_t time = std::time(nullptr);
@@ -52,7 +56,7 @@ namespace file
         created_header += date_str;
         created_header += R"(\V:)" + std::to_string(BACKUP_SYS_MAIN_VER) + '_' + std::to_string(BACKUP_SYS_MINOR_VER) + '_' + std::to_string(BACKUP_SYS_REVISION_VER);
         created_header += R"(\B_T:)" + std::to_string(type);
-
+        if (is_auto) created_header += R"(\AUTO)";
         return created_header;
     }
 
@@ -73,7 +77,7 @@ namespace file
         return id;
     }
 
-    std::string get_file_name(backup_type type)
+    std::string get_file_name(backup_type type, bool is_auto)
     {
         std::string made_name;
         std::time_t time = std::time(nullptr);
@@ -98,6 +102,12 @@ namespace file
             const std::string time_str = hour_str + minute_str + second_str + '_' + generate_unique_id();
 
             made_name = year_str + '_' + month_str + '_' + day_str + '_' + time_str;
+            if (is_auto)
+            {
+                made_name += AUTOMATIC_BACKUP_FILE_EXTENSION;
+                return made_name;
+            }
+
 
             switch (type)
             {
@@ -122,9 +132,9 @@ namespace file
         return made_name;
     }
 
-    backup_file_info get_file_info(const std::string& path, backup_type type)
+    backup_file_info get_file_info(const std::string& path, backup_type type, bool is_auto)
     {
-        std::string file_name = get_file_name(type);
+        std::string file_name = get_file_name(type, is_auto);
         if (file_name.empty()) return {};
 
         std::string file_path = (std::filesystem::path(path) / file_name).string();
@@ -132,11 +142,11 @@ namespace file
         int tries_left = 50;
         while (std::filesystem::exists(file_path) && tries_left > 0)
         {
-            file_path = (std::filesystem::path(path) / get_file_name(type)).string();
+            file_path = (std::filesystem::path(path) / get_file_name(type, is_auto)).string();
             tries_left--;
         }
 
-        std::string header = create_header(type);
+        std::string header = create_header(type, is_auto);
         return {.header = header, .path = file_path};
     }
 
@@ -198,6 +208,9 @@ namespace file
         stats_header += '\n';
         stats_header += R"(\TT:)";
         stats_header += std::to_string(stats.total_tracks);
+        stats_header += '\n';
+        stats_header += R"(\LTT:)";
+        stats_header += std::to_string(stats.total_listened_tracks);
         stats_header += '\n';
         stats_header += STATISTICS_END_MARK;
 
@@ -570,7 +583,7 @@ namespace file
         const std::vector<std::string> TOKENS = {
             R"(\IY:)",   R"(\IM:)",   R"(\ID:)",   R"(\TLT:)",  R"(\HST:)",
             R"(\HSTD:)", R"(\MADT:)", R"(\MAD:)",  R"(\MLSP:)", R"(\MLST:)",
-            R"(\MLSA:)", R"(\TP:)",   R"(\TTP:)",  R"(\TT:)"
+            R"(\MLSA:)", R"(\TP:)",   R"(\TTP:)",  R"(\TT:)", R"(\LTT:)"
         };
 
         auto handle_token = [&](const std::string& token, std::string value)
@@ -591,6 +604,7 @@ namespace file
                 else if (token == TOKENS[11]) stats.total_playlists = std::stoi(value);
                 else if (token == TOKENS[12]) stats.total_tracks_in_playlists = std::stoi(value);
                 else if (token == TOKENS[13]) stats.total_tracks = std::stoi(value);
+                else if (token == TOKENS[14]) stats.total_listened_tracks = std::stoi(value);
             }
             catch (const std::exception& e)
             {
@@ -645,14 +659,14 @@ namespace file
 
 using namespace file;
 
-bool create_full_backup(const std::string& path)
+bool create_full_backup(const std::string& path, bool is_auto)
 {
     const std::vector<playlist>& playlists = get_playlists();
     const std::vector<track>& tracks = get_tracks();
     const statistics& stats = get_statistics();
     const saved_settings settings = get_settings();
 
-    backup_file_info f_info = get_file_info(path, backup_type::FULL);
+    backup_file_info f_info = get_file_info(path, backup_type::FULL, is_auto);
     if (f_info.path.empty()) return false;
 
     const std::filesystem::path out_path(f_info.path);
@@ -689,17 +703,16 @@ bool create_full_backup(const std::string& path)
     file.close();
     return !file.fail();
 }
-bool create_statistics_backup(const std::string& path)
+bool create_statistics_backup(const std::string& path, bool is_auto)
 {
     const statistics& stats = get_statistics();
-    backup_file_info f_info = get_file_info(path, backup_type::STATISTICS);
+    backup_file_info f_info = get_file_info(path, backup_type::STATISTICS, is_auto);
     if (f_info.path.empty()) return false;
 
     const std::filesystem::path out_path(f_info.path);
     if (out_path.has_parent_path()) {
         std::filesystem::create_directories(out_path.parent_path());
     }
-
     std::ofstream file(out_path);
     if (!file.is_open())
         return false;
@@ -709,10 +722,10 @@ bool create_statistics_backup(const std::string& path)
     file.close();
     return !file.fail();
 }
-bool create_playlists_backup(const std::string& path)
+bool create_playlists_backup(const std::string& path, bool is_auto)
 {
     const std::vector<playlist>& playlists = get_playlists();
-    backup_file_info f_info = get_file_info(path, backup_type::PLAYLISTS);
+    backup_file_info f_info = get_file_info(path, backup_type::PLAYLISTS, is_auto);
     if (f_info.path.empty()) return false;
 
     const std::filesystem::path out_path(f_info.path);
@@ -742,10 +755,10 @@ bool create_playlists_backup(const std::string& path)
     file.close();
     return !file.fail();
 }
-bool create_tracks_backup(const std::string& path)
+bool create_tracks_backup(const std::string& path, bool is_auto)
 {
     const std::vector<track>& tracks = get_tracks();
-    backup_file_info f_info = get_file_info(path, backup_type::TRACKS);
+    backup_file_info f_info = get_file_info(path, backup_type::TRACKS, is_auto);
     if (f_info.path.empty()) return false;
 
     const std::filesystem::path out_path(f_info.path);
@@ -763,10 +776,10 @@ bool create_tracks_backup(const std::string& path)
     return !file.fail();
 }
 
-bool create_settings_backup(const std::string& path)
+bool create_settings_backup(const std::string& path, bool is_auto)
 {
     const saved_settings& settings = get_settings();
-    backup_file_info f_info = get_file_info(path, backup_type::SETTINGS);
+    backup_file_info f_info = get_file_info(path, backup_type::SETTINGS, is_auto);
     if (f_info.path.empty()) return false;
 
     const std::filesystem::path out_path(f_info.path);
@@ -796,6 +809,7 @@ backup get_backup(const std::string& path)
     else if (file_ext == STATISTICS_BACKUP_FILE_EXTENSION) b_type = STATISTICS;
     else if (file_ext == SETTINGS_BACKUP_FILE_EXTENSION) b_type = SETTINGS;
     else if (file_ext == TRACKS_BACKUP_FILE_EXTENSION) b_type = TRACKS;
+    else return {};
 
     std::ifstream file(path);
     if (!file.is_open())
@@ -803,6 +817,7 @@ backup get_backup(const std::string& path)
         qDebug() << "Failed to open file @ " << path;
         return fetched;
     }
+    if (file.peek() == std::ifstream::traits_type::eof()) return {};
     fetched.type = b_type;
 
     auto extract_from_start = [&](auto fn)
@@ -820,6 +835,12 @@ backup get_backup(const std::string& path)
         fetched.settings = extract_from_start(extract_settings);
     if (b_type == STATISTICS || b_type == FULL)
         fetched.stats = extract_from_start(extract_statistics);
+
+    if (fetched.stats.install_year != 2000)
+        fetched.has_statistics = true;
+
+    if (!fetched.settings.backup_dir_path.empty())
+        fetched.has_settings = true;
 
     /*
     qDebug().nospace().noquote() << "install_day=" << fetched.stats.install_day;
@@ -866,7 +887,7 @@ backup get_backup(const std::string& path)
         }
     }
     */
-
+    fetched.empty = false;
     return fetched;
 }
 
@@ -880,7 +901,7 @@ bool clean_old_backups(const std::string& path, float max_age)
     if (!dir.exists())
         return false;
 
-    const QStringList filters = {"*.cpb", "*.cpbs", "*.cpbp", "*.cpbt", "*.cpbss"};
+    const QStringList filters = {"*.acpb"};
     QFileInfoList list = dir.entryInfoList(filters, QDir::Files | QDir::Readable, QDir::Time);
     const QDateTime now = QDateTime::currentDateTime();
 
@@ -914,6 +935,139 @@ bool clean_old_backups(const std::string& path, float max_age)
                 --remaining;
             }
         }
+    }
+
+    return success;
+}
+
+std::string get_oldest_auto_backup(const std::string& path)
+{
+    if (!std::filesystem::exists(path) || !std::filesystem::is_directory(path))
+    {
+        qDebug() << path << " does not exist or isn't a directory!";
+        return "";
+    }
+    std::string file_path;
+    QDateTime max = QDateTime::currentDateTime();
+    for (const auto& entry : std::filesystem::directory_iterator(path))
+    {
+        if (entry.path().extension().generic_string() != AUTOMATIC_BACKUP_FILE_EXTENSION) continue;
+        if (!entry.is_regular_file()) continue;
+
+        QFileInfo info(entry.path());
+        QDateTime timestamp = info.birthTime(QTimeZone::systemTimeZone());
+        if (!timestamp.isValid())
+            timestamp = info.lastModified(QTimeZone::systemTimeZone());
+        if (!timestamp.isValid()) continue;
+
+        if (timestamp < max)
+        {
+            max = timestamp;
+            file_path = entry.path().generic_string();
+        }
+    }
+
+    return file_path;
+}
+
+int get_current_auto_backups(const std::string& path)
+{
+    if (!std::filesystem::exists(path) || !std::filesystem::is_directory(path))
+    {
+        qDebug() << path << " does not exist or isn't a directory!";
+        return -1;
+    }
+
+    int found = 0;
+    for (const auto& entry : std::filesystem::directory_iterator(path))
+    {
+        if (entry.path().extension().generic_string() == AUTOMATIC_BACKUP_FILE_EXTENSION)
+            found++;
+    }
+
+    return found;
+}
+
+bool create_automatic_backup(const std::string& path, backup_type b_type)
+{
+    if (!std::filesystem::exists(path) || !std::filesystem::is_directory(path))
+    {
+        qDebug() << path << " does not exist or is not a directory!";
+        return false;
+    }
+
+    if (has_last_backup_time)
+    {
+        const auto now_tp = std::chrono::steady_clock::now();
+        const auto raw_backup_time_minutes = std::chrono::duration_cast<std::chrono::minutes>(
+                                                 now_tp - last_backup_time).count();
+        const int backup_time_minutes = std::max<int>(0, static_cast<int>(raw_backup_time_minutes));
+
+        if (backup_time_minutes < MINIMUM_MINUTES_BETWEEN_AUTO_BACKUPS) return false;
+    }
+
+    int current_auto_backups = get_current_auto_backups(path);
+    if (current_auto_backups == -1) return false;
+
+    if (current_auto_backups >= MAX_AUTO_BACKUPS)
+    {
+        std::string oldest_path = std::move(get_oldest_auto_backup(path));
+        if (oldest_path.empty() || !std::filesystem::exists(oldest_path) || !std::filesystem::is_regular_file(oldest_path))
+        {
+            qDebug() << "Invalid oldest backup path: " << oldest_path;
+            return false;
+        }
+
+        try
+        {
+            while (current_auto_backups >= MAX_AUTO_BACKUPS)
+            {
+                if (oldest_path.empty() || !std::filesystem::exists(oldest_path) || !std::filesystem::is_regular_file(oldest_path))
+                {
+                    qDebug() << "Invalid oldest backup path: " << oldest_path;
+                    break;
+                }
+
+                std::filesystem::remove(oldest_path);
+                current_auto_backups--;
+                oldest_path = std::move(get_oldest_auto_backup(path));
+            }
+        }
+        catch (const std::exception& e)
+        {
+            qDebug() << "Failed to delete overflow backups: " << e.what();
+            return false;
+        }
+    }
+
+
+    bool success = true;
+
+    switch (b_type)
+    {
+    case FULL:
+        success = create_full_backup(path, true);
+        break;
+    case TRACKS:
+        success = create_tracks_backup(path, true);
+        break;
+    case PLAYLISTS:
+        success = create_playlists_backup(path, true);
+        break;
+    case SETTINGS:
+        success = create_settings_backup(path, true);
+        break;
+    case STATISTICS:
+        success = create_statistics_backup(path, true);
+        break;
+    default:
+        success = false;
+    }
+
+    if (success)
+    {
+        last_backup_time = std::chrono::steady_clock::now();
+        has_last_backup_time = true;
     }
 
     return success;

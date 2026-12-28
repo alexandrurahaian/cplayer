@@ -1,7 +1,7 @@
 CMakeFiles/cplayer.dir/statistics_window.cpp.o: \
- /home/alex/Programming/Qt\ Projects/cplayer2/statistics_window.cpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/statistics_window.cpp \
  /usr/include/stdc-predef.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/statistics_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/statistics_window.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QWidget \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qwidget.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
@@ -401,8 +401,8 @@ CMakeFiles/cplayer.dir/statistics_window.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qsizepolicy.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qcursor.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qbitmap.h \
- /home/alex/Programming/Qt\ Projects/cplayer2/statistics_handler.hpp \
- /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/include/ui_statistics_window.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/statistics_handler.hpp \
+ /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/include/ui_statistics_window.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QVariant \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/QIcon \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QApplication \
@@ -451,4 +451,4 @@ CMakeFiles/cplayer.dir/statistics_window.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QTabWidget \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QVBoxLayout \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QWidget \
- /home/alex/Programming/Qt\ Projects/cplayer2/database_handler.hpp
+ /home/alex/Programming/Qt\ Projects/cplayer/database_handler.hpp

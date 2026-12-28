@@ -8,6 +8,7 @@
 #include "track.hpp"
 
 constexpr static std::string_view FULL_BACKUP_FILE_EXTENSION = ".cpb";
+constexpr static std::string_view AUTOMATIC_BACKUP_FILE_EXTENSION = ".acpb";
 constexpr static std::string_view STATISTICS_BACKUP_FILE_EXTENSION = ".cpbs";
 constexpr static std::string_view PLAYLIST_BACKUP_FILE_EXTENSION = ".cpbp";
 constexpr static std::string_view TRACKS_BACKUP_FILE_EXTENSION = ".cpbt";
@@ -34,6 +35,9 @@ constexpr static int BACKUP_SYS_MAIN_VER = 1;
 constexpr static int BACKUP_SYS_MINOR_VER = 0;
 constexpr static int BACKUP_SYS_REVISION_VER = 0;
 
+constexpr static int MAX_AUTO_BACKUPS = 10;
+constexpr static int MINIMUM_MINUTES_BETWEEN_AUTO_BACKUPS = 5;
+
 enum backup_type
 {
     FULL = 0,
@@ -50,13 +54,16 @@ struct backup
     statistics stats;
     std::vector<playlist> playlists;
     std::vector<track> tracks;
+    bool empty = true;
+    bool has_settings = false, has_statistics = false;
 };
 
-bool create_full_backup(const std::string& path);
-bool create_statistics_backup(const std::string& path);
-bool create_playlists_backup(const std::string& path);
-bool create_tracks_backup(const std::string& path);
-bool create_settings_backup(const std::string& path);
+bool create_automatic_backup(const std::string& path, backup_type = FULL);
+bool create_full_backup(const std::string& path, bool is_auto = false);
+bool create_statistics_backup(const std::string& path, bool is_auto = false);
+bool create_playlists_backup(const std::string& path, bool is_auto = false);
+bool create_tracks_backup(const std::string& path, bool is_auto = false);
+bool create_settings_backup(const std::string& path, bool is_auto = false);
 
 backup get_backup(const std::string& path);
 

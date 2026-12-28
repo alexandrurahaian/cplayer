@@ -12,6 +12,26 @@
 static std::string DATABASE_NAME = "music.db";
 static bool initialised = false;
 
+namespace {
+bool hasColumn(SQLite::Database& db, const char* table, const char* column)
+{
+    std::string sql = "PRAGMA table_info(\"";
+    sql += table;
+    sql += "\");";
+
+    SQLite::Statement query(db, sql);
+    while (query.executeStep())
+    {
+        const char* name = query.getColumn(1).getText();
+        if (name && std::strcmp(name, column) == 0)
+        {
+            return true;
+        }
+    }
+    return false;
+}
+}
+
 void set_db_name(const std::string& db_path)
 {
     DATABASE_NAME = db_path;
@@ -24,7 +44,6 @@ const std::string& get_db_path()
 
 bool initialise()
 {
-    initialised = true;
     try
     {
         SQLite::Database db(DATABASE_NAME, SQLite::OPEN_READWRITE | SQLite::OPEN_CREATE);
@@ -46,6 +65,7 @@ CREATE TABLE IF NOT EXISTS "statistics" (
     "install_month"	INTEGER DEFAULT 1,
     "install_year"	INTEGER DEFAULT -1,
     "total_listening_time"	INTEGER DEFAULT 0,
+    "total_tracks_listened" INTEGER DEFAULT 0,
     "highest_session_time"	INTEGER DEFAULT 0,
     "highest_session_date"	TEXT DEFAULT '1/1/2000',
     "most_active_day"	TEXT DEFAULT 'unknown',
@@ -90,6 +110,15 @@ CREATE TABLE IF NOT EXISTS "tracks" (
         )"
         );
 
+        if (!hasColumn(db, "statistics", "total_tracks_listened"))
+        {
+            db.exec(R"(
+                ALTER TABLE "statistics"
+                ADD COLUMN "total_tracks_listened" INTEGER DEFAULT 0;
+            )");
+        }
+
+        initialised = true;
         qDebug() << "Successfully initialised database: " << DATABASE_NAME;
         return true;
     }
@@ -549,8 +578,9 @@ bool save_statistics(const statistics& stats)
             "total_listening_time, highest_session_time, highest_session_date, "
             "most_active_day, most_active_day_time, "
             "total_playlists, total_tracks, total_tracks_in_playlists, "
-            "most_listened_song_title, most_listened_song_artist, most_listened_song_plays"
-            ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+            "most_listened_song_title, most_listened_song_artist, most_listened_song_plays,"
+            "total_tracks_listened"
+            ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
             );
 
         query.bind(1, stats.install_day);
@@ -567,6 +597,7 @@ bool save_statistics(const statistics& stats)
         query.bind(12, stats.most_listened_song_title);
         query.bind(13, stats.most_listened_song_artist);
         query.bind(14, stats.most_listened_song_plays);
+        query.bind(15, stats.total_listened_tracks);
 
         const int rows_inserted = query.exec();
         if (rows_inserted <= 0)
@@ -597,7 +628,7 @@ statistics get_statistics()
             "total_listening_time, highest_session_time, highest_session_date, "
             "most_active_day, most_active_day_time, "
             "total_playlists, total_tracks, total_tracks_in_playlists, "
-            "most_listened_song_title, most_listened_song_artist, most_listened_song_plays "
+            "most_listened_song_title, most_listened_song_artist, most_listened_song_plays, total_tracks_listened "
             "FROM statistics LIMIT 1"
             );
 
@@ -622,6 +653,7 @@ statistics get_statistics()
             stats.most_listened_song_title = query.getColumn(11).getString();
             stats.most_listened_song_artist = query.getColumn(12).getString();
             stats.most_listened_song_plays = query.getColumn(13).getInt();
+            stats.total_listened_tracks = query.getColumn(14).getInt();
         }
 
         return stats;

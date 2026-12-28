@@ -32,13 +32,13 @@ public:
     QWidget *verticalLayoutWidget;
     QVBoxLayout *verticalLayout;
     QCheckBox *minimize_to_sidebar_box;
-    QCheckBox *compact_mode_cbox;
     QCheckBox *track_statistics_box;
     QCheckBox *drp_box;
     QCheckBox *check_for_updates_on_startup_box;
     QCheckBox *silent_update_box;
     QCheckBox *auto_create_backup_box;
     QCheckBox *auto_remove_backup_box;
+    QCheckBox *compact_mode_always_on_top_box;
     QWidget *backup_days_widget;
     QWidget *horizontalLayoutWidget;
     QHBoxLayout *horizontalLayout;
@@ -85,19 +85,13 @@ public:
         verticalLayoutWidget->setObjectName("verticalLayoutWidget");
         verticalLayoutWidget->setGeometry(QRect(1, 10, 563, 361));
         verticalLayout = new QVBoxLayout(verticalLayoutWidget);
-        verticalLayout->setSpacing(4);
+        verticalLayout->setSpacing(3);
         verticalLayout->setObjectName("verticalLayout");
         verticalLayout->setContentsMargins(0, 0, 0, 0);
         minimize_to_sidebar_box = new QCheckBox(verticalLayoutWidget);
         minimize_to_sidebar_box->setObjectName("minimize_to_sidebar_box");
 
         verticalLayout->addWidget(minimize_to_sidebar_box);
-
-        compact_mode_cbox = new QCheckBox(verticalLayoutWidget);
-        compact_mode_cbox->setObjectName("compact_mode_cbox");
-        compact_mode_cbox->setEnabled(false);
-
-        verticalLayout->addWidget(compact_mode_cbox);
 
         track_statistics_box = new QCheckBox(verticalLayoutWidget);
         track_statistics_box->setObjectName("track_statistics_box");
@@ -132,6 +126,12 @@ public:
         auto_remove_backup_box->setObjectName("auto_remove_backup_box");
 
         verticalLayout->addWidget(auto_remove_backup_box);
+
+        compact_mode_always_on_top_box = new QCheckBox(verticalLayoutWidget);
+        compact_mode_always_on_top_box->setObjectName("compact_mode_always_on_top_box");
+        compact_mode_always_on_top_box->setEnabled(true);
+
+        verticalLayout->addWidget(compact_mode_always_on_top_box);
 
         backup_days_widget = new QWidget(verticalLayoutWidget);
         backup_days_widget->setObjectName("backup_days_widget");
@@ -239,13 +239,13 @@ public:
         cancel_btn->setText(QCoreApplication::translate("preferences_window", "Cancel", nullptr));
         reset_to_default_btn->setText(QCoreApplication::translate("preferences_window", "Reset", nullptr));
         minimize_to_sidebar_box->setText(QCoreApplication::translate("preferences_window", "Minimize sidebar", nullptr));
-        compact_mode_cbox->setText(QCoreApplication::translate("preferences_window", "Compact mode", nullptr));
         track_statistics_box->setText(QCoreApplication::translate("preferences_window", "Track statistics", nullptr));
         drp_box->setText(QCoreApplication::translate("preferences_window", "Discord Rich Presence", nullptr));
         check_for_updates_on_startup_box->setText(QCoreApplication::translate("preferences_window", "Check for updates on startup", nullptr));
         silent_update_box->setText(QCoreApplication::translate("preferences_window", "Silently apply updates", nullptr));
         auto_create_backup_box->setText(QCoreApplication::translate("preferences_window", "Automatically create backups", nullptr));
         auto_remove_backup_box->setText(QCoreApplication::translate("preferences_window", "Automatically remove old backups", nullptr));
+        compact_mode_always_on_top_box->setText(QCoreApplication::translate("preferences_window", "Compact mode always on top", nullptr));
         label->setText(QCoreApplication::translate("preferences_window", "Time until backup deletion (days):", nullptr));
         label_2->setText(QCoreApplication::translate("preferences_window", "Backup folder:", nullptr));
         open_backup_folder_btn->setText(QCoreApplication::translate("preferences_window", "Open folder", nullptr));

@@ -51,7 +51,8 @@ template <> constexpr inline auto add_tracks_window::qt_create_metaobjectdata<qt
         "on_remove_selected_files_clicked",
         "on_remove_selected_tracks_clicked",
         "on_tracks_display_clicked",
-        "on_add_all_tracks_clicked"
+        "on_add_all_tracks_clicked",
+        "on_remove_all_clicked"
     };
 
     QtMocHelpers::UintData qt_methods {
@@ -79,6 +80,8 @@ template <> constexpr inline auto add_tracks_window::qt_create_metaobjectdata<qt
         }}),
         // Slot 'on_add_all_tracks_clicked'
         QtMocHelpers::SlotData<void()>(13, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'on_remove_all_clicked'
+        QtMocHelpers::SlotData<void()>(14, 2, QMC::AccessPrivate, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -112,6 +115,7 @@ void add_tracks_window::qt_static_metacall(QObject *_o, QMetaObject::Call _c, in
         case 7: _t->on_remove_selected_tracks_clicked(); break;
         case 8: _t->on_tracks_display_clicked((*reinterpret_cast<std::add_pointer_t<QModelIndex>>(_a[1]))); break;
         case 9: _t->on_add_all_tracks_clicked(); break;
+        case 10: _t->on_remove_all_clicked(); break;
         default: ;
         }
     }
@@ -136,14 +140,14 @@ int add_tracks_window::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 10)
+        if (_id < 11)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 10;
+        _id -= 11;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 10)
+        if (_id < 11)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 10;
+        _id -= 11;
     }
     return _id;
 }

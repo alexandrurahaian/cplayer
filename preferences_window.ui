@@ -85,7 +85,7 @@
    </property>
    <layout class="QVBoxLayout" name="verticalLayout">
     <property name="spacing">
-     <number>4</number>
+     <number>3</number>
     </property>
     <property name="topMargin">
      <number>0</number>
@@ -94,16 +94,6 @@
      <widget class="QCheckBox" name="minimize_to_sidebar_box">
       <property name="text">
        <string>Minimize sidebar</string>
-      </property>
-     </widget>
-    </item>
-    <item>
-     <widget class="QCheckBox" name="compact_mode_cbox">
-      <property name="enabled">
-       <bool>false</bool>
-      </property>
-      <property name="text">
-       <string>Compact mode</string>
       </property>
      </widget>
     </item>
@@ -158,6 +148,16 @@
      <widget class="QCheckBox" name="auto_remove_backup_box">
       <property name="text">
        <string>Automatically remove old backups</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QCheckBox" name="compact_mode_always_on_top_box">
+      <property name="enabled">
+       <bool>true</bool>
+      </property>
+      <property name="text">
+       <string>Compact mode always on top</string>
       </property>
      </widget>
     </item>

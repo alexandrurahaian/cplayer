@@ -1,49 +1,57 @@
 cplayer_autogen/timestamp: \
-	/home/alex/Programming/Qt\ Projects/cplayer2/CMakeLists.txt \
-	/home/alex/Programming/Qt\ Projects/cplayer2/add_playlist_window.cpp \
-	/home/alex/Programming/Qt\ Projects/cplayer2/add_playlist_window.h \
-	/home/alex/Programming/Qt\ Projects/cplayer2/add_tracks_window.cpp \
-	/home/alex/Programming/Qt\ Projects/cplayer2/add_tracks_window.h \
-	/home/alex/Programming/Qt\ Projects/cplayer2/album_art_display.cpp \
-	/home/alex/Programming/Qt\ Projects/cplayer2/album_art_display.h \
-	/home/alex/Programming/Qt\ Projects/cplayer2/backup_handler.cpp \
-	/home/alex/Programming/Qt\ Projects/cplayer2/backup_handler.h \
-	/home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/.qtcreator/cmake-helper/maintenance_tool_provider.cmake \
-	/home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/.qtcreator/cmake-helper/package-manager.cmake \
-	/home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/.qtcreator/cmake-helper/qtcreator-project.cmake \
-	/home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/CMakeFiles/3.30.5/CMakeCCompiler.cmake \
-	/home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/CMakeFiles/3.30.5/CMakeCXXCompiler.cmake \
-	/home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/CMakeFiles/3.30.5/CMakeSystem.cmake \
-	/home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/moc_predefs.h \
-	/home/alex/Programming/Qt\ Projects/cplayer2/database_handler.cpp \
-	/home/alex/Programming/Qt\ Projects/cplayer2/database_handler.hpp \
-	/home/alex/Programming/Qt\ Projects/cplayer2/fonts.qrc \
-	/home/alex/Programming/Qt\ Projects/cplayer2/icons.qrc \
-	/home/alex/Programming/Qt\ Projects/cplayer2/main.cpp \
-	/home/alex/Programming/Qt\ Projects/cplayer2/main_window.cpp \
-	/home/alex/Programming/Qt\ Projects/cplayer2/main_window.h \
-	/home/alex/Programming/Qt\ Projects/cplayer2/network_handler.cpp \
-	/home/alex/Programming/Qt\ Projects/cplayer2/network_handler.hpp \
-	/home/alex/Programming/Qt\ Projects/cplayer2/playlist.hpp \
-	/home/alex/Programming/Qt\ Projects/cplayer2/playlist_handler_window.cpp \
-	/home/alex/Programming/Qt\ Projects/cplayer2/playlist_handler_window.h \
-	/home/alex/Programming/Qt\ Projects/cplayer2/playlist_select_window.cpp \
-	/home/alex/Programming/Qt\ Projects/cplayer2/playlist_select_window.h \
-	/home/alex/Programming/Qt\ Projects/cplayer2/preferences_window.cpp \
-	/home/alex/Programming/Qt\ Projects/cplayer2/preferences_window.h \
-	/home/alex/Programming/Qt\ Projects/cplayer2/statistics_handler.cpp \
-	/home/alex/Programming/Qt\ Projects/cplayer2/statistics_handler.hpp \
-	/home/alex/Programming/Qt\ Projects/cplayer2/statistics_window.cpp \
-	/home/alex/Programming/Qt\ Projects/cplayer2/statistics_window.h \
-	/home/alex/Programming/Qt\ Projects/cplayer2/track.hpp \
-	/home/alex/Programming/Qt\ Projects/cplayer2/track_editor_window.cpp \
-	/home/alex/Programming/Qt\ Projects/cplayer2/track_editor_window.h \
-	/home/alex/Programming/Qt\ Projects/cplayer2/utility.cpp \
-	/home/alex/Programming/Qt\ Projects/cplayer2/utility.hpp \
-	/home/alex/Programming/Qt\ Projects/cplayer2/vlc_handler.cpp \
-	/home/alex/Programming/Qt\ Projects/cplayer2/vlc_handler.hpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/CMakeLists.txt \
+	/home/alex/Programming/Qt\ Projects/cplayer/add_playlist_window.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/add_playlist_window.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/add_tracks_window.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/add_tracks_window.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/album_art_display.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/album_art_display.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/backup_handler.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/backup_handler.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/.qtcreator/cmake-helper/maintenance_tool_provider.cmake \
+	/home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/.qtcreator/cmake-helper/package-manager.cmake \
+	/home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/.qtcreator/cmake-helper/qtcreator-project.cmake \
+	/home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/CMakeFiles/3.30.5/CMakeCCompiler.cmake \
+	/home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/CMakeFiles/3.30.5/CMakeCXXCompiler.cmake \
+	/home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/CMakeFiles/3.30.5/CMakeSystem.cmake \
+	/home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/moc_predefs.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/compact_window.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/compact_window.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/database_handler.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/database_handler.hpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/fonts.qrc \
+	/home/alex/Programming/Qt\ Projects/cplayer/help_window.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/help_window.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/icons.qrc \
+	/home/alex/Programming/Qt\ Projects/cplayer/main.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/main_window.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/main_window.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/missing_tracks_window.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/missing_tracks_window.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/network_handler.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/network_handler.hpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/playlist.hpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/playlist_handler_window.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/playlist_handler_window.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/playlist_select_window.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/playlist_select_window.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/preferences_window.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/preferences_window.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/statistics_handler.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/statistics_handler.hpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/statistics_window.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/statistics_window.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/track.hpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/track_editor_window.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/track_editor_window.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/utility.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/utility.hpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/versions.h \
+	/home/alex/Programming/Qt\ Projects/cplayer/vlc_handler.cpp \
+	/home/alex/Programming/Qt\ Projects/cplayer/vlc_handler.hpp \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/QObject \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/QString \
+	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/QTimer \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/q17memory.h \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/q20bit.h \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/q20functional.h \
@@ -53,6 +61,7 @@ cplayer_autogen/timestamp: \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/q20utility.h \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/q23type_traits.h \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/q23utility.h \
+	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qabstracteventdispatcher.h \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qabstractitemmodel.h \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qalgorithms.h \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qalloc.h \
@@ -64,6 +73,7 @@ cplayer_autogen/timestamp: \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qatomic.h \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qatomic_cxx11.h \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qbasicatomic.h \
+	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qbasictimer.h \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qbindingstorage.h \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qbitarray.h \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qbytearray.h \
@@ -84,8 +94,10 @@ cplayer_autogen/timestamp: \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qcontiguouscache.h \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qdarwinhelpers.h \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qdatastream.h \
+	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qdeadlinetimer.h \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qdebug.h \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qendian.h \
+	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qeventloop.h \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qexceptionhandling.h \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qflags.h \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qfloat16.h \
@@ -158,6 +170,7 @@ cplayer_autogen/timestamp: \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtenvironmentvariables.h \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtextstream.h \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtformat_impl.h \
+	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtimer.h \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtmetamacros.h \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtnoop.h \
 	/home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtpreprocessorsupport.h \
@@ -997,13 +1010,16 @@ cplayer_autogen/timestamp: \
 	/usr/lib/linux/uapi/x86/asm/posix_types.h \
 	/usr/lib/linux/uapi/x86/asm/posix_types_64.h \
 	/usr/lib/linux/uapi/x86/asm/types.h \
-	/home/alex/Programming/Qt\ Projects/cplayer2/add_playlist_window.ui \
-	/home/alex/Programming/Qt\ Projects/cplayer2/add_tracks_window.ui \
-	/home/alex/Programming/Qt\ Projects/cplayer2/album_art_display.ui \
-	/home/alex/Programming/Qt\ Projects/cplayer2/main_window.ui \
-	/home/alex/Programming/Qt\ Projects/cplayer2/playlist_handler_window.ui \
-	/home/alex/Programming/Qt\ Projects/cplayer2/playlist_select_window.ui \
-	/home/alex/Programming/Qt\ Projects/cplayer2/preferences_window.ui \
-	/home/alex/Programming/Qt\ Projects/cplayer2/statistics_window.ui \
-	/home/alex/Programming/Qt\ Projects/cplayer2/track_editor_window.ui \
+	/home/alex/Programming/Qt\ Projects/cplayer/add_playlist_window.ui \
+	/home/alex/Programming/Qt\ Projects/cplayer/add_tracks_window.ui \
+	/home/alex/Programming/Qt\ Projects/cplayer/album_art_display.ui \
+	/home/alex/Programming/Qt\ Projects/cplayer/compact_window.ui \
+	/home/alex/Programming/Qt\ Projects/cplayer/help_window.ui \
+	/home/alex/Programming/Qt\ Projects/cplayer/main_window.ui \
+	/home/alex/Programming/Qt\ Projects/cplayer/missing_tracks_window.ui \
+	/home/alex/Programming/Qt\ Projects/cplayer/playlist_handler_window.ui \
+	/home/alex/Programming/Qt\ Projects/cplayer/playlist_select_window.ui \
+	/home/alex/Programming/Qt\ Projects/cplayer/preferences_window.ui \
+	/home/alex/Programming/Qt\ Projects/cplayer/statistics_window.ui \
+	/home/alex/Programming/Qt\ Projects/cplayer/track_editor_window.ui \
 	/home/alex/Qt/Tools/CMake/bin/cmake

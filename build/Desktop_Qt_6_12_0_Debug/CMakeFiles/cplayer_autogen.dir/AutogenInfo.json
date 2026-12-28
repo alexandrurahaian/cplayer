@@ -623,15 +623,33 @@
 			null
 		],
 		[
+			"/home/alex/Programming/Qt Projects/cplayer/compact_window.h",
+			"MU",
+			"EWIEGA46WW/moc_compact_window.cpp",
+			null
+		],
+		[
 			"/home/alex/Programming/Qt Projects/cplayer/database_handler.hpp",
 			"MU",
 			"EWIEGA46WW/moc_database_handler.cpp",
 			null
 		],
 		[
+			"/home/alex/Programming/Qt Projects/cplayer/help_window.h",
+			"MU",
+			"EWIEGA46WW/moc_help_window.cpp",
+			null
+		],
+		[
 			"/home/alex/Programming/Qt Projects/cplayer/main_window.h",
 			"MU",
 			"EWIEGA46WW/moc_main_window.cpp",
+			null
+		],
+		[
+			"/home/alex/Programming/Qt Projects/cplayer/missing_tracks_window.h",
+			"MU",
+			"EWIEGA46WW/moc_missing_tracks_window.cpp",
 			null
 		],
 		[
@@ -692,6 +710,12 @@
 			"/home/alex/Programming/Qt Projects/cplayer/utility.hpp",
 			"MU",
 			"EWIEGA46WW/moc_utility.cpp",
+			null
+		],
+		[
+			"/home/alex/Programming/Qt Projects/cplayer/versions.h",
+			"MU",
+			"EWIEGA46WW/moc_versions.cpp",
 			null
 		],
 		[
@@ -792,13 +816,28 @@
 			null
 		],
 		[
+			"/home/alex/Programming/Qt Projects/cplayer/compact_window.cpp",
+			"MU",
+			null
+		],
+		[
 			"/home/alex/Programming/Qt Projects/cplayer/database_handler.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/alex/Programming/Qt Projects/cplayer/help_window.cpp",
 			"MU",
 			null
 		],
 		[ "/home/alex/Programming/Qt Projects/cplayer/main.cpp", "MU", null ],
 		[
 			"/home/alex/Programming/Qt Projects/cplayer/main_window.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/alex/Programming/Qt Projects/cplayer/missing_tracks_window.cpp",
 			"MU",
 			null
 		],

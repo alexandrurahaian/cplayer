@@ -1,5 +1,15 @@
-/home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_preferences_window.cpp: /home/alex/Programming/Qt\ Projects/cplayer2/preferences_window.h \
-  /home/alex/Programming/Qt\ Projects/cplayer2/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/moc_predefs.h \
+/home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_preferences_window.cpp: /home/alex/Programming/Qt\ Projects/cplayer/preferences_window.h \
+  /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/moc_predefs.h \
+  /home/alex/Programming/Qt\ Projects/cplayer/compact_window.h \
+  /home/alex/Programming/Qt\ Projects/cplayer/database_handler.hpp \
+  /home/alex/Programming/Qt\ Projects/cplayer/main_window.h \
+  /home/alex/Programming/Qt\ Projects/cplayer/playlist.hpp \
+  /home/alex/Programming/Qt\ Projects/cplayer/statistics_handler.hpp \
+  /home/alex/Programming/Qt\ Projects/cplayer/track.hpp \
+  /home/alex/Programming/Qt\ Projects/cplayer/vlc_handler.hpp \
+  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QObject \
+  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QString \
+  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QTimer \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/q17memory.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/q20bit.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/q20functional.h \
@@ -9,6 +19,8 @@
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/q20utility.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/q23type_traits.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/q23utility.h \
+  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qabstracteventdispatcher.h \
+  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qabstractitemmodel.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qalgorithms.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qalloc.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qanystringview.h \
@@ -19,6 +31,7 @@
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qatomic.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qatomic_cxx11.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qbasicatomic.h \
+  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qbasictimer.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qbindingstorage.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qbitarray.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qbytearray.h \
@@ -39,8 +52,10 @@
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qcontiguouscache.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qdarwinhelpers.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qdatastream.h \
+  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qdeadlinetimer.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qdebug.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qendian.h \
+  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qeventloop.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qexceptionhandling.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qflags.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qfloat16.h \
@@ -113,6 +128,7 @@
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtenvironmentvariables.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtextstream.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtformat_impl.h \
+  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtimer.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtmetamacros.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtnoop.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtpreprocessorsupport.h \
@@ -129,6 +145,7 @@
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qversiontagging.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qxptype_traits.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qyieldcpu.h \
+  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/QStandardItemModel \
   /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qaction.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qbitmap.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qbrush.h \
@@ -149,13 +166,17 @@
   /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qregion.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qrgb.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qrgba64.h \
+  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qstandarditemmodel.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qtgui-config.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qtguiexports.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qtguiglobal.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qtransform.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qwindowdefs.h \
+  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QMainWindow \
   /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QWidget \
+  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qmainwindow.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qsizepolicy.h \
+  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qtabwidget.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qtwidgets-config.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qtwidgetsexports.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
@@ -226,6 +247,8 @@
   /usr/include/c++/14/bits/specfun.h \
   /usr/include/c++/14/bits/std_abs.h \
   /usr/include/c++/14/bits/std_function.h \
+  /usr/include/c++/14/bits/std_mutex.h \
+  /usr/include/c++/14/bits/std_thread.h \
   /usr/include/c++/14/bits/stl_algo.h \
   /usr/include/c++/14/bits/stl_algobase.h \
   /usr/include/c++/14/bits/stl_bvector.h \
@@ -253,7 +276,9 @@
   /usr/include/c++/14/bits/streambuf_iterator.h \
   /usr/include/c++/14/bits/string_view.tcc \
   /usr/include/c++/14/bits/stringfwd.h \
+  /usr/include/c++/14/bits/this_thread_sleep.h \
   /usr/include/c++/14/bits/uniform_int_dist.h \
+  /usr/include/c++/14/bits/unique_lock.h \
   /usr/include/c++/14/bits/unique_ptr.h \
   /usr/include/c++/14/bits/unordered_map.h \
   /usr/include/c++/14/bits/unordered_set.h \
@@ -296,6 +321,7 @@
   /usr/include/c++/14/list \
   /usr/include/c++/14/map \
   /usr/include/c++/14/memory \
+  /usr/include/c++/14/mutex \
   /usr/include/c++/14/new \
   /usr/include/c++/14/numeric \
   /usr/include/c++/14/optional \
@@ -309,6 +335,7 @@
   /usr/include/c++/14/string \
   /usr/include/c++/14/string_view \
   /usr/include/c++/14/system_error \
+  /usr/include/c++/14/thread \
   /usr/include/c++/14/tr1/bessel_function.tcc \
   /usr/include/c++/14/tr1/beta_function.tcc \
   /usr/include/c++/14/tr1/ell_integral.tcc \
@@ -352,6 +379,19 @@
   /usr/include/string.h \
   /usr/include/strings.h \
   /usr/include/time.h \
+  /usr/include/vlc/deprecated.h \
+  /usr/include/vlc/libvlc.h \
+  /usr/include/vlc/libvlc_dialog.h \
+  /usr/include/vlc/libvlc_events.h \
+  /usr/include/vlc/libvlc_media.h \
+  /usr/include/vlc/libvlc_media_discoverer.h \
+  /usr/include/vlc/libvlc_media_library.h \
+  /usr/include/vlc/libvlc_media_list.h \
+  /usr/include/vlc/libvlc_media_list_player.h \
+  /usr/include/vlc/libvlc_media_player.h \
+  /usr/include/vlc/libvlc_renderer_discoverer.h \
+  /usr/include/vlc/libvlc_vlm.h \
+  /usr/include/vlc/vlc.h \
   /usr/include/wchar.h \
   /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h \
   /usr/include/x86_64-linux-gnu/bits/byteswap.h \
