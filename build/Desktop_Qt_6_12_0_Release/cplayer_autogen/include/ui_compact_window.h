@@ -43,7 +43,6 @@ public:
     QFrame *shuffle_triggered_frame;
     QFrame *loop_stage_1;
     QFrame *loop_stage_2;
-    QLabel *status_display;
 
     void setupUi(QMainWindow *compact_window)
     {
@@ -118,7 +117,7 @@ public:
         stop_btn->setIconSize(QSize(20, 20));
         song_title_display = new QLabel(centralwidget);
         song_title_display->setObjectName("song_title_display");
-        song_title_display->setGeometry(QRect(10, 10, 271, 21));
+        song_title_display->setGeometry(QRect(10, 10, 391, 21));
         song_artist = new QLabel(centralwidget);
         song_artist->setObjectName("song_artist");
         song_artist->setGeometry(QRect(10, 36, 141, 16));
@@ -197,11 +196,6 @@ public:
 "border: transparent"));
         loop_stage_2->setFrameShape(QFrame::Shape::StyledPanel);
         loop_stage_2->setFrameShadow(QFrame::Shadow::Raised);
-        status_display = new QLabel(centralwidget);
-        status_display->setObjectName("status_display");
-        status_display->setGeometry(QRect(281, 10, 121, 21));
-        status_display->setFont(font4);
-        status_display->setAlignment(Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter);
         compact_window->setCentralWidget(centralwidget);
 
         retranslateUi(compact_window);
@@ -252,7 +246,6 @@ public:
         playback_speed_combo->setPlaceholderText(QCoreApplication::translate("compact_window", "1x", nullptr));
         label->setText(QCoreApplication::translate("compact_window", "playback speed", nullptr));
         volume_display->setText(QCoreApplication::translate("compact_window", "0%", nullptr));
-        status_display->setText(QCoreApplication::translate("compact_window", "[ N O N E ]", nullptr));
     } // retranslateUi
 
 };

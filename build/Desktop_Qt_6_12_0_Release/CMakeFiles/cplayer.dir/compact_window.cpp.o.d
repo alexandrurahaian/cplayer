@@ -417,6 +417,13 @@ CMakeFiles/cplayer.dir/compact_window.cpp.o: \
  /usr/include/vlc/libvlc_media_discoverer.h \
  /usr/include/vlc/libvlc_events.h /usr/include/vlc/libvlc_dialog.h \
  /usr/include/vlc/libvlc_vlm.h /usr/include/vlc/deprecated.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/statistics_handler.hpp \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QTimer \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtimer.h \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qbasictimer.h \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qabstracteventdispatcher.h \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qeventloop.h \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qdeadlinetimer.h \
  /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/include/ui_compact_window.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QVariant \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/QIcon \
@@ -424,10 +431,6 @@ CMakeFiles/cplayer.dir/compact_window.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qapplication.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qcoreapplication.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qcoreevent.h \
- /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qbasictimer.h \
- /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qabstracteventdispatcher.h \
- /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qeventloop.h \
- /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qdeadlinetimer.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qnativeinterface.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qcoreapplication_platform.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qguiapplication.h \
@@ -461,4 +464,9 @@ CMakeFiles/cplayer.dir/compact_window.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QPushButton \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qpushbutton.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qabstractbutton.h \
- /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QWidget
+ /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QWidget \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QRandomGenerator \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qrandom.h \
+ /usr/include/c++/14/random /usr/include/c++/14/bits/random.h \
+ /usr/include/x86_64-linux-gnu/c++/14/bits/opt_random.h \
+ /usr/include/c++/14/bits/random.tcc

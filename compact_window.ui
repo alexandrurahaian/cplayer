@@ -256,7 +256,7 @@
      <rect>
       <x>10</x>
       <y>10</y>
-      <width>271</width>
+      <width>391</width>
       <height>21</height>
      </rect>
     </property>
@@ -522,27 +522,6 @@ border: transparent</string>
     </property>
     <property name="frameShadow">
      <enum>QFrame::Shadow::Raised</enum>
-    </property>
-   </widget>
-   <widget class="QLabel" name="status_display">
-    <property name="geometry">
-     <rect>
-      <x>281</x>
-      <y>10</y>
-      <width>121</width>
-      <height>21</height>
-     </rect>
-    </property>
-    <property name="font">
-     <font>
-      <pointsize>10</pointsize>
-     </font>
-    </property>
-    <property name="text">
-     <string>[ N O N E ]</string>
-    </property>
-    <property name="alignment">
-     <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
     </property>
    </widget>
   </widget>

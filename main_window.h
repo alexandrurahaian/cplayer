@@ -27,7 +27,7 @@ public:
     ~MainWindow() override;
     bool is_compact_mode = false;
     bool compact_always_on_top = false;
-    void handle_compact_mode();
+    void set_compact_mode(bool enable);
 
 private slots:
     void on_playlist_display_btn_clicked(bool checked);
@@ -109,9 +109,9 @@ private:
     bool isDarkThemeActive() const;
 
     void reset_for_db_change();
+    void sync_ui_from_player();
 
     QStandardItemModel* sidebar_model = new QStandardItemModel(this);
-    void apply_compact_mode_states();
 protected:
     void closeEvent(QCloseEvent *event) override;
 };

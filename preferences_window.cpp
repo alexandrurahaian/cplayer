@@ -31,7 +31,7 @@ void preferences_window::setupCheckboxes()
     {
         ui->compact_mode_box->setChecked(mother->is_compact_mode);
         if (mother->is_compact_mode)
-            ui->compact_mode_always_on_top_box->setChecked(mother->is_compact_mode);
+            ui->compact_mode_always_on_top_box->setEnabled(true);
     }
 }
 
@@ -47,14 +47,8 @@ preferences_window::preferences_window(MainWindow *parent)
 
 preferences_window::~preferences_window()
 {
-    if (mother)
-    {
-        mother->is_compact_mode = ui->compact_mode_box->isChecked();
-        mother->compact_always_on_top = ui->compact_mode_always_on_top_box->isChecked();
-        mother->handle_compact_mode();
-    }
-
-    mother = nullptr;
+    if (mother != nullptr)
+        mother = nullptr;
     delete ui;
 }
 
@@ -67,6 +61,11 @@ void preferences_window::on_confirm_btn_clicked()
     confirm.setDefaultButton(QMessageBox::Cancel);
     confirm.setIcon(QMessageBox::Question);
     if (confirm.exec() != QMessageBox::Ok) return;
+
+    if (mother) {
+        mother->compact_always_on_top = ui->compact_mode_always_on_top_box->isChecked();
+        mother->set_compact_mode(ui->compact_mode_box->isChecked());
+    }
 
     QString chosenPath = ui->backup_folder_path_box->text().trimmed();
     QFileInfo info(chosenPath);
@@ -190,7 +189,7 @@ void preferences_window::on_reset_to_default_btn_clicked()
     {
         mother->is_compact_mode = false;
         mother->compact_always_on_top = false;
-        mother->handle_compact_mode();
+        mother->set_compact_mode(false);
     }
 }
 

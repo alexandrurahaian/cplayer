@@ -1,10 +1,12 @@
 /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_compact_window.cpp: /home/alex/Programming/Qt\ Projects/cplayer/compact_window.h \
   /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/moc_predefs.h \
   /home/alex/Programming/Qt\ Projects/cplayer/playlist.hpp \
+  /home/alex/Programming/Qt\ Projects/cplayer/statistics_handler.hpp \
   /home/alex/Programming/Qt\ Projects/cplayer/track.hpp \
   /home/alex/Programming/Qt\ Projects/cplayer/vlc_handler.hpp \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QObject \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QString \
+  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QTimer \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/q17memory.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/q20bit.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/q20functional.h \
@@ -14,6 +16,7 @@
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/q20utility.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/q23type_traits.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/q23utility.h \
+  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qabstracteventdispatcher.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qalgorithms.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qalloc.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qanystringview.h \
@@ -24,6 +27,7 @@
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qatomic.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qatomic_cxx11.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qbasicatomic.h \
+  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qbasictimer.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qbindingstorage.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qbitarray.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qbytearray.h \
@@ -44,8 +48,10 @@
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qcontiguouscache.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qdarwinhelpers.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qdatastream.h \
+  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qdeadlinetimer.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qdebug.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qendian.h \
+  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qeventloop.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qexceptionhandling.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qflags.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qfloat16.h \
@@ -118,6 +124,7 @@
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtenvironmentvariables.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtextstream.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtformat_impl.h \
+  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtimer.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtmetamacros.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtnoop.h \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtpreprocessorsupport.h \

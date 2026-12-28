@@ -424,6 +424,13 @@ CMakeFiles/cplayer.dir/main_window.cpp.o: \
  /usr/include/vlc/libvlc_media_discoverer.h \
  /usr/include/vlc/libvlc_events.h /usr/include/vlc/libvlc_dialog.h \
  /usr/include/vlc/libvlc_vlm.h /usr/include/vlc/deprecated.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/statistics_handler.hpp \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QTimer \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtimer.h \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qbasictimer.h \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qabstracteventdispatcher.h \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qeventloop.h \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qdeadlinetimer.h \
  /usr/include/c++/14/mutex /usr/include/c++/14/bits/std_mutex.h \
  /usr/include/c++/14/bits/unique_lock.h \
  /home/alex/Programming/Qt\ Projects/cplayer/playlist_handler_window.h \
@@ -435,10 +442,6 @@ CMakeFiles/cplayer.dir/main_window.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qapplication.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qcoreapplication.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qcoreevent.h \
- /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qbasictimer.h \
- /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qabstracteventdispatcher.h \
- /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qeventloop.h \
- /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qdeadlinetimer.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qnativeinterface.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qcoreapplication_platform.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtGui/qguiapplication.h \
@@ -505,7 +508,6 @@ CMakeFiles/cplayer.dir/main_window.cpp.o: \
  /home/alex/Programming/Qt\ Projects/cplayer/playlist_select_window.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QDialog \
  /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qdialog.h \
- /home/alex/Programming/Qt\ Projects/cplayer/statistics_handler.hpp \
  /home/alex/Programming/Qt\ Projects/cplayer/statistics_window.h \
  /home/alex/Programming/Qt\ Projects/cplayer/backup_handler.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QDebug \

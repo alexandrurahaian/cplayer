@@ -349,6 +349,7 @@ CMakeFiles/cplayer.dir/vlc_handler.cpp.o: \
  /usr/include/vlc/libvlc_media_discoverer.h \
  /usr/include/vlc/libvlc_events.h /usr/include/vlc/libvlc_dialog.h \
  /usr/include/vlc/libvlc_vlm.h /usr/include/vlc/deprecated.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/statistics_handler.hpp \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QDebug \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qdebug.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtextstream.h \
@@ -414,4 +415,5 @@ CMakeFiles/cplayer.dir/vlc_handler.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qfileinfo.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qtimezone.h \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QUrl \
- /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qurl.h
+ /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qurl.h \
+ /home/alex/Programming/Qt\ Projects/cplayer/database_handler.hpp

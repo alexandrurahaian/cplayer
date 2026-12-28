@@ -1,6 +1,7 @@
 /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/moc_vlc_handler.cpp: /home/alex/Programming/Qt\ Projects/cplayer/vlc_handler.hpp \
   /home/alex/Programming/Qt\ Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/moc_predefs.h \
   /home/alex/Programming/Qt\ Projects/cplayer/playlist.hpp \
+  /home/alex/Programming/Qt\ Projects/cplayer/statistics_handler.hpp \
   /home/alex/Programming/Qt\ Projects/cplayer/track.hpp \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QObject \
   /home/alex/Qt/6.12.0/gcc_64/include/QtCore/QString \
