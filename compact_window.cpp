@@ -2,6 +2,7 @@
 #include "ui_compact_window.h"
 #include "vlc_handler.hpp"
 #include <QRandomGenerator>
+#include <QMessageBox>
 #include  <QTimer>
 
 void compact_window::refresh_ui()
@@ -28,11 +29,13 @@ void compact_window::refresh_ui()
     ui->playback_speed_combo->setCurrentText(QString::number(vlc_p->selected_playback_speed) + 'x');
 }
 
-compact_window::compact_window(QWidget *parent, vlc_player* vlc_player) :
+compact_window::compact_window(QWidget *parent, vlc_player* vlc_player, bool always_on_top) :
     QMainWindow(parent),
     ui(new Ui::compact_window)
 {
     ui->setupUi(this);
+    setWindowFlag(Qt::WindowStaysOnTopHint, always_on_top);
+    if (always_on_top) raise();
     vlc_p = vlc_player;
     ui->shuffle_triggered_frame->setVisible(false);
     refresh_ui();
@@ -66,7 +69,6 @@ compact_window::compact_window(QWidget *parent, vlc_player* vlc_player) :
 
 compact_window::~compact_window()
 {
-    qDebug() << vlc_p->selected_volume;
     delete ui;
 }
 

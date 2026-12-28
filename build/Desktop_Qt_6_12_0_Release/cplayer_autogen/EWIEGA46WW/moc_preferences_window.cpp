@@ -46,8 +46,7 @@ template <> constexpr inline auto preferences_window::qt_create_metaobjectdata<q
         "on_auto_remove_backup_box_toggled",
         "checked",
         "on_db_path_btn_clicked",
-        "on_open_backup_folder_btn_clicked",
-        "on_compact_mode_box_toggled"
+        "on_open_backup_folder_btn_clicked"
     };
 
     QtMocHelpers::UintData qt_methods {
@@ -65,10 +64,6 @@ template <> constexpr inline auto preferences_window::qt_create_metaobjectdata<q
         QtMocHelpers::SlotData<void()>(7, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'on_open_backup_folder_btn_clicked'
         QtMocHelpers::SlotData<void()>(8, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'on_compact_mode_box_toggled'
-        QtMocHelpers::SlotData<void(bool)>(9, 2, QMC::AccessPrivate, QMetaType::Void, {{
-            { QMetaType::Bool, 6 },
-        }}),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -98,7 +93,6 @@ void preferences_window::qt_static_metacall(QObject *_o, QMetaObject::Call _c, i
         case 3: _t->on_auto_remove_backup_box_toggled((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
         case 4: _t->on_db_path_btn_clicked(); break;
         case 5: _t->on_open_backup_folder_btn_clicked(); break;
-        case 6: _t->on_compact_mode_box_toggled((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
         default: ;
         }
     }
@@ -123,14 +117,14 @@ int preferences_window::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 7)
+        if (_id < 6)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 7;
+        _id -= 6;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 7)
+        if (_id < 6)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 7;
+        _id -= 6;
     }
     return _id;
 }

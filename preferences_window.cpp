@@ -27,12 +27,8 @@ void preferences_window::setupCheckboxes()
     ui->backup_folder_path_box->setText(QString::fromStdString(g_settings.backup_dir_path));
     ui->backup_age_spinb->setValue(g_settings.backup_remove_time);
     ui->db_path_text->setText(QString::fromStdString(get_db_path()));
-    if (mother)
-    {
-        ui->compact_mode_box->setChecked(mother->is_compact_mode);
-        if (mother->is_compact_mode)
-            ui->compact_mode_always_on_top_box->setEnabled(true);
-    }
+    if (mother) ui->compact_mode_always_on_top_box->setChecked(mother->compact_always_on_top);
+    else ui->compact_mode_always_on_top_box->setChecked(false);
 }
 
 preferences_window::preferences_window(MainWindow *parent)
@@ -41,8 +37,8 @@ preferences_window::preferences_window(MainWindow *parent)
 {
     ui->setupUi(this);
     g_settings = get_settings();
-    setupCheckboxes();
     mother = parent;
+    setupCheckboxes();
 }
 
 preferences_window::~preferences_window()
@@ -64,7 +60,6 @@ void preferences_window::on_confirm_btn_clicked()
 
     if (mother) {
         mother->compact_always_on_top = ui->compact_mode_always_on_top_box->isChecked();
-        mother->set_compact_mode(ui->compact_mode_box->isChecked());
     }
 
     QString chosenPath = ui->backup_folder_path_box->text().trimmed();
@@ -145,6 +140,7 @@ void preferences_window::on_cancel_btn_clicked()
     confirm.setDefaultButton(QMessageBox::Cancel);
     confirm.setIcon(QMessageBox::Question);
     if (confirm.exec() != QMessageBox::Ok) return;
+    ui->compact_mode_always_on_top_box->setChecked(false);
     this->close();
 }
 
@@ -185,11 +181,11 @@ void preferences_window::on_reset_to_default_btn_clicked()
     reset.setDefaultButton(QMessageBox::Ok);
     reset.exec();
 
+    ui->compact_mode_always_on_top_box->setChecked(false);
     if (mother)
     {
         mother->is_compact_mode = false;
         mother->compact_always_on_top = false;
-        mother->set_compact_mode(false);
     }
 }
 
@@ -313,8 +309,4 @@ void preferences_window::on_open_backup_folder_btn_clicked()
     }
 
     ui->backup_folder_path_box->setText(chosenPath);
-}
-void preferences_window::on_compact_mode_box_toggled(bool checked)
-{
-    ui->compact_mode_always_on_top_box->setEnabled(checked);
 }

@@ -28,9 +28,6 @@ private slots:
     void on_db_path_btn_clicked();
 
     void on_open_backup_folder_btn_clicked();
-
-    void on_compact_mode_box_toggled(bool checked);
-
 private:
     Ui::preferences_window *ui;
     void setupCheckboxes();

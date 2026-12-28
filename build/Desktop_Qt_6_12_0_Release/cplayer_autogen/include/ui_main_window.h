@@ -66,6 +66,7 @@ public:
     QAction *actionNone;
     QAction *help_mbtn;
     QAction *open_bkp_folder_mbtn;
+    QAction *start_compact_mode_mbtn;
     QWidget *centralwidget;
     QLabel *label_3;
     QComboBox *playback_speed_combo;
@@ -182,6 +183,9 @@ public:
         open_bkp_folder_mbtn = new QAction(MainWindow);
         open_bkp_folder_mbtn->setObjectName("open_bkp_folder_mbtn");
         open_bkp_folder_mbtn->setEnabled(false);
+        start_compact_mode_mbtn = new QAction(MainWindow);
+        start_compact_mode_mbtn->setObjectName("start_compact_mode_mbtn");
+        start_compact_mode_mbtn->setEnabled(false);
         centralwidget = new QWidget(MainWindow);
         centralwidget->setObjectName("centralwidget");
         label_3 = new QLabel(centralwidget);
@@ -210,13 +214,14 @@ public:
         volume_bar->setObjectName("volume_bar");
         volume_bar->setGeometry(QRect(120, 250, 311, 23));
         volume_bar->setMaximum(125);
-        volume_bar->setValue(15);
+        volume_bar->setValue(100);
         volume_dial = new QDial(centralwidget);
         volume_dial->setObjectName("volume_dial");
         volume_dial->setGeometry(QRect(0, 220, 50, 64));
         volume_dial->setCursor(QCursor(Qt::CursorShape::OpenHandCursor));
         volume_dial->setMaximum(125);
-        volume_dial->setSliderPosition(0);
+        volume_dial->setValue(100);
+        volume_dial->setSliderPosition(100);
         sidebar_list = new QListView(centralwidget);
         sidebar_list->setObjectName("sidebar_list");
         sidebar_list->setGeometry(QRect(795, 0, 341, 191));
@@ -444,6 +449,7 @@ public:
         menuRepeat->addAction(actionNone);
         menuView->addAction(view_playlists_mbtn);
         menuView->addAction(view_statistics);
+        menuView->addAction(start_compact_mode_mbtn);
         menuEdit_playlists->addAction(edit_playlists);
         menuEdit_playlists->addAction(edit_tracks);
         menuEdit_playlists->addAction(edit_preferences);
@@ -498,6 +504,7 @@ public:
         actionNone->setText(QCoreApplication::translate("MainWindow", "None", nullptr));
         help_mbtn->setText(QCoreApplication::translate("MainWindow", "View help", nullptr));
         open_bkp_folder_mbtn->setText(QCoreApplication::translate("MainWindow", "Open backups folder", nullptr));
+        start_compact_mode_mbtn->setText(QCoreApplication::translate("MainWindow", "Compact mode", nullptr));
         label_3->setText(QCoreApplication::translate("MainWindow", "volume", nullptr));
         playback_speed_combo->setItemText(0, QCoreApplication::translate("MainWindow", "0.25x", nullptr));
         playback_speed_combo->setItemText(1, QCoreApplication::translate("MainWindow", "0.50x", nullptr));

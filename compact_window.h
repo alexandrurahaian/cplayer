@@ -16,7 +16,7 @@ class compact_window : public QMainWindow
     Q_OBJECT
 
 public:
-    explicit compact_window(QWidget *parent = nullptr, vlc_player* vlc_handler = nullptr);
+    explicit compact_window(QWidget *parent = nullptr, vlc_player* vlc_handler = nullptr, bool always_on_top = false);
     ~compact_window();
     void refresh_ui();
 

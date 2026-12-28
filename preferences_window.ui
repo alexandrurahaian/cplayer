@@ -98,16 +98,6 @@
      </widget>
     </item>
     <item>
-     <widget class="QCheckBox" name="compact_mode_cbox">
-      <property name="enabled">
-       <bool>false</bool>
-      </property>
-      <property name="text">
-       <string>Compact mode</string>
-      </property>
-     </widget>
-    </item>
-    <item>
      <widget class="QCheckBox" name="track_statistics_box">
       <property name="text">
        <string>Track statistics</string>
@@ -162,16 +152,9 @@
      </widget>
     </item>
     <item>
-     <widget class="QCheckBox" name="compact_mode_box">
-      <property name="text">
-       <string>Compact mode</string>
-      </property>
-     </widget>
-    </item>
-    <item>
      <widget class="QCheckBox" name="compact_mode_always_on_top_box">
       <property name="enabled">
-       <bool>false</bool>
+       <bool>true</bool>
       </property>
       <property name="text">
        <string>Compact mode always on top</string>

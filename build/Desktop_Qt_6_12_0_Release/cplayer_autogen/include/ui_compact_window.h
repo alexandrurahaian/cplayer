@@ -49,6 +49,8 @@ public:
         if (compact_window->objectName().isEmpty())
             compact_window->setObjectName("compact_window");
         compact_window->resize(415, 85);
+        compact_window->setFocusPolicy(Qt::FocusPolicy::NoFocus);
+        compact_window->setAutoFillBackground(true);
         centralwidget = new QWidget(compact_window);
         centralwidget->setObjectName("centralwidget");
         repeat_btn = new QPushButton(centralwidget);
@@ -208,7 +210,7 @@ public:
 
     void retranslateUi(QMainWindow *compact_window)
     {
-        compact_window->setWindowTitle(QCoreApplication::translate("compact_window", "MainWindow", nullptr));
+        compact_window->setWindowTitle(QCoreApplication::translate("compact_window", "cplayer compact", nullptr));
         repeat_btn->setText(QString());
 #if QT_CONFIG(shortcut)
         repeat_btn->setShortcut(QCoreApplication::translate("compact_window", "R", nullptr));

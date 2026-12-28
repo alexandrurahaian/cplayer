@@ -754,6 +754,7 @@ selection-color: transparent;</string>
     </property>
     <addaction name="view_playlists_mbtn"/>
     <addaction name="view_statistics"/>
+    <addaction name="start_compact_mode_mbtn"/>
    </widget>
    <widget class="QMenu" name="menuEdit_playlists">
     <property name="title">
@@ -949,6 +950,14 @@ selection-color: transparent;</string>
    </property>
    <property name="text">
     <string>Open backups folder</string>
+   </property>
+  </action>
+  <action name="start_compact_mode_mbtn">
+   <property name="enabled">
+    <bool>false</bool>
+   </property>
+   <property name="text">
+    <string>Compact mode</string>
    </property>
   </action>
  </widget>

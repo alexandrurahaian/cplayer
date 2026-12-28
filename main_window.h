@@ -86,6 +86,7 @@ private slots:
 
     void on_mute_unmute_btn_clicked();
     void on_open_bkp_folder_mbtn_triggered();
+    void on_start_compact_mode_mbtn_triggered();
 
 private:
     Ui::MainWindow *ui;

@@ -216,6 +216,9 @@ void MainWindow::load_playlist(std::unique_ptr<playlist> playlist_to_load)
         mtw->raise();
         mtw->activateWindow();
     }
+
+    if (!vlc_p->loaded_tracks.empty())
+        ui->start_compact_mode_mbtn->setEnabled(true);
 }
 
 void MainWindow::set_track_info(const track& track)
@@ -1038,6 +1041,8 @@ void MainWindow::on_open_folder_triggered()
 
         index++;
     }
+    if (!vlc_p->loaded_tracks.empty())
+        ui->start_compact_mode_mbtn->setEnabled(true);
     update_selected_sidebar_list_item(-1, true);
 }
 
@@ -1080,6 +1085,8 @@ void MainWindow::on_open_files_triggered()
         index++;
     }
     update_selected_sidebar_list_item(-1, true);
+    if (!vlc_p->loaded_tracks.empty())
+        ui->start_compact_mode_mbtn->setEnabled(true);
 }
 
 void MainWindow::on_quit_mbtn_triggered()
@@ -1154,6 +1161,7 @@ bool MainWindow::on_clear_opened_mbtn_triggered()
     ui->media_plays->setText("0 plays");
     ui->current_track_pos->setText("00:00");
     ui->total_track_length->setText("99:59");
+    ui->start_compact_mode_mbtn->setEnabled(false);
     return true;
 }
 
@@ -1704,6 +1712,22 @@ void MainWindow::sync_ui_from_player()
 
 void MainWindow::set_compact_mode(bool enable)
 {
+    const bool has_media = vlc_p && (vlc_p->loaded_playlist || !vlc_p->loaded_tracks.empty());
+    if (ui && ui->start_compact_mode_mbtn) {
+        ui->start_compact_mode_mbtn->setEnabled(has_media || is_compact_mode);
+    }
+
+    if (enable && !has_media)
+    {
+        QMessageBox box(this);
+        box.setText("No playlist/files loaded!");
+        box.setInformativeText("To use compact mode, please load a playlist or open files first!");
+        box.setIcon(QMessageBox::Warning);
+        box.setStandardButtons(QMessageBox::Ok);
+        box.exec();
+        return;
+    }
+
     if (enable == is_compact_mode) {
         if (enable && compact_win) {
             compact_win->setWindowFlag(Qt::WindowStaysOnTopHint, compact_always_on_top);
@@ -1732,9 +1756,9 @@ void MainWindow::set_compact_mode(bool enable)
     stop_seekbar_updating();
     stop_title_updating();
 
-    compact_win = new compact_window(this, vlc_p);
+    compact_win = new compact_window(nullptr, vlc_p, compact_always_on_top);
     compact_win->setAttribute(Qt::WA_DeleteOnClose);
-    compact_win->setWindowFlag(Qt::WindowStaysOnTopHint, compact_always_on_top);
+    compact_win->show();
 
     connect(compact_win, &QObject::destroyed, this, [this]() {
         compact_win = nullptr;
@@ -1745,7 +1769,10 @@ void MainWindow::set_compact_mode(bool enable)
             if (vlc_p && !vlc_p->is_paused()) start_seekbar_updating();
         }
     });
+    this->hide();
+}
 
-    compact_win->show();
-    hide();
+void MainWindow::on_start_compact_mode_mbtn_triggered()
+{
+    set_compact_mode(true);
 }

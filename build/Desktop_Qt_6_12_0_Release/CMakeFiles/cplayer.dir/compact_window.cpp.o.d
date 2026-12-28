@@ -469,4 +469,8 @@ CMakeFiles/cplayer.dir/compact_window.cpp.o: \
  /home/alex/Qt/6.12.0/gcc_64/include/QtCore/qrandom.h \
  /usr/include/c++/14/random /usr/include/c++/14/bits/random.h \
  /usr/include/x86_64-linux-gnu/c++/14/bits/opt_random.h \
- /usr/include/c++/14/bits/random.tcc
+ /usr/include/c++/14/bits/random.tcc \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/QMessageBox \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qmessagebox.h \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qdialog.h \
+ /home/alex/Qt/6.12.0/gcc_64/include/QtWidgets/qdialogbuttonbox.h
