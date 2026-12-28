@@ -212,7 +212,7 @@ float vlc_player::get_playback_speed() const {
 
 increment_return vlc_player::increment_play()
 {
-    if (opened_outside_playlist)
+    if (opened_outside_playlist == true)
         return {.res = true};
 
     if (this->current_track == nullptr || this->incremented_current)
@@ -231,6 +231,13 @@ increment_return vlc_player::increment_play()
             increment_track_plays(fetched_data.song_path, fetched_data.track_plays);
             current_track_plays++;
             this->incremented_current = true;
+            for (track& t : original_loaded_tracks)
+            {
+                auto& d = const_cast<track_data&>(t.get_track_data());
+                if (d.song_path == fetched_data.song_path)
+                    d.track_plays = fetched_data.track_plays;
+            }
+
             return {.res = true, ._track = fetched_track};
         }
     }

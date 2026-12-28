@@ -173,32 +173,26 @@ void MainWindow::load_playlist(std::unique_ptr<playlist> playlist_to_load)
     vlc_p->opened_outside_playlist = false;
 
     std::vector<track> tracks = std::move(get_tracks());
-    std::unordered_set<std::string> library_paths;
-    library_paths.reserve(tracks.size());
-    for (const track& main_track : tracks)
-        library_paths.insert(main_track.get_track_data().song_path);
-
-    auto track_exists = [&library_paths](const track& _track)
-    {
-        const track_data& data = _track.get_track_data();
-        std::error_code ec;
-        const bool on_disk = std::filesystem::is_regular_file(data.song_path, ec);
-        const bool in_library = (library_paths.find(data.song_path) != library_paths.end());
-
-        return on_disk && in_library;
-    };
+    std::unordered_map<std::string, track> library;
+    for (const track& t : tracks)
+        library.insert_or_assign(t.get_track_data().song_path, t);
 
     std::vector<std::string> missing_tracks;
-    for (const track& _track : playlist_tracks)
+    for (const track& entry : playlist_tracks)
     {
-        const track_data& data = _track.get_track_data();
-        if (!track_exists(_track))
+        const track_data& saved = entry.get_track_data();
+        const auto found = library.find(saved.song_path);
+        std::error_code ec;
+
+        if (found == library.end() || !std::filesystem::is_regular_file(saved.song_path, ec))
         {
-            std::string missing_text = data.title + " - " + data.song_path;
-            missing_tracks.emplace_back(missing_text);
+            missing_tracks.emplace_back(saved.title + " - " + saved.song_path);
             continue;
         }
-        vlc_p->loaded_tracks.emplace_back(_track);
+
+        vlc_p->loaded_tracks.push_back(found->second); // has the current play count
+
+        const track_data& data = found->second.get_track_data();
         QStandardItem* item = new QStandardItem(QString::fromStdString(data.title));
         item->setData(QString::fromStdString(data.song_path), Qt::UserRole);
         sidebar_model->appendRow(item);
@@ -507,7 +501,6 @@ bool MainWindow::save_all()
         failed = true;
     }
 
-    if (!vlc_p->loaded_tracks.empty()) failed = !update_tracks(vlc_p->loaded_tracks);
     if (vlc_p->loaded_playlist) failed = !update_playlist(vlc_p->loaded_playlist->p_name(), *vlc_p->loaded_playlist);
 
     return !failed;
@@ -537,7 +530,6 @@ void MainWindow::closeEvent(QCloseEvent *event)
         vlc_p->stat_handler->stop_tracking();
     }
 
-    if (!vlc_p->opened_outside_playlist && !vlc_p->loaded_tracks.empty()) update_tracks(vlc_p->loaded_tracks);
     if (!vlc_p->opened_outside_playlist && vlc_p->loaded_playlist) update_playlist(vlc_p->loaded_playlist->p_name(), *vlc_p->loaded_playlist);
     if (vlc_p) vlc_p->stop();
 
@@ -1118,20 +1110,6 @@ bool MainWindow::on_clear_opened_mbtn_triggered()
             box.setIcon(QMessageBox::Critical);
             if (box.exec() != QMessageBox::Ok) return false;
         }
-        if (!vlc_p->loaded_tracks.empty())
-        {
-            const bool suc2 = update_tracks(vlc_p->loaded_tracks);
-            if (!suc2)
-            {
-                QMessageBox box(this);
-                box.setStandardButtons(QMessageBox::Ok | QMessageBox::Cancel);
-                box.setIcon(QMessageBox::Critical);
-                box.setInformativeText("Could not save tracks! If you continue, tracks play count will not be saved! Continue?");
-                box.setText("Could not save tracks!");
-                if (box.exec() != QMessageBox::Ok) return false;
-            }
-        }
-
         vlc_p->loaded_playlist.reset();
     }
 
@@ -1153,6 +1131,7 @@ bool MainWindow::on_clear_opened_mbtn_triggered()
     active_bold_item = nullptr;
     vlc_p->current_track = nullptr;
     vlc_p->incremented_current = false;
+    vlc_p->opened_outside_playlist = false;
 
     ui->sidebar_list->clearSelection();
     ui->title_box->clear();
