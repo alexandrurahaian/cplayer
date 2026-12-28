@@ -212,6 +212,9 @@ float vlc_player::get_playback_speed() const {
 
 increment_return vlc_player::increment_play()
 {
+    if (opened_outside_playlist)
+        return {.res = true};
+
     if (this->current_track == nullptr || this->incremented_current)
         return {.res = false};
 

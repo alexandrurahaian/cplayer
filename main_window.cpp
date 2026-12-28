@@ -43,7 +43,6 @@ static bool editing_tracks = false;
 static bool adding_tracks = false;
 static bool creating_playlist = false;
 static bool added_play_for_playlist = false;
-static bool opened_outside_playlist = false;
 
 static int TITLE_UPDATE_SPEED = 250; // in miliseconds
 
@@ -110,7 +109,7 @@ void MainWindow::increment_play()
 {
     if (!vlc_p) return;
 
-    if (opened_outside_playlist) {
+    if (vlc_p->opened_outside_playlist) {
         ui->media_plays->setText("- plays");
         return;
     }
@@ -171,7 +170,7 @@ void MainWindow::load_playlist(std::unique_ptr<playlist> playlist_to_load)
     std::vector<track> playlist_tracks = vlc_p->loaded_playlist->get_tracks();
     vlc_p->loaded_tracks.clear();
     added_play_for_playlist = false;
-    opened_outside_playlist = false;
+    vlc_p->opened_outside_playlist = false;
 
     std::vector<track> tracks = std::move(get_tracks());
     std::unordered_set<std::string> library_paths;
@@ -538,8 +537,8 @@ void MainWindow::closeEvent(QCloseEvent *event)
         vlc_p->stat_handler->stop_tracking();
     }
 
-    if (!opened_outside_playlist && !vlc_p->loaded_tracks.empty()) update_tracks(vlc_p->loaded_tracks);
-    if (!opened_outside_playlist && vlc_p->loaded_playlist) update_playlist(vlc_p->loaded_playlist->p_name(), *vlc_p->loaded_playlist);
+    if (!vlc_p->opened_outside_playlist && !vlc_p->loaded_tracks.empty()) update_tracks(vlc_p->loaded_tracks);
+    if (!vlc_p->opened_outside_playlist && vlc_p->loaded_playlist) update_playlist(vlc_p->loaded_playlist->p_name(), *vlc_p->loaded_playlist);
     if (vlc_p) vlc_p->stop();
 
     event->accept();
@@ -1019,7 +1018,7 @@ void MainWindow::on_open_folder_triggered()
     int index = 0;
     vlc_p->loaded_tracks.clear();
     vlc_p->incremented_current = false;
-    opened_outside_playlist = true;
+    vlc_p->opened_outside_playlist = true;
     vlc_p->current_track = nullptr;
     ui->media_plays->setText("0 plays");
     for (const QFileInfo &fileInfo : fileList) {
@@ -1060,7 +1059,7 @@ void MainWindow::on_open_files_triggered()
     sidebar_model->clear();
     vlc_p->loaded_tracks.clear();
     vlc_p->current_track = nullptr;
-    opened_outside_playlist = true;
+    vlc_p->opened_outside_playlist = true;
     ui->media_plays->setText("0 plays");
     vlc_p->incremented_current = false;
     int index = 0;
@@ -1189,7 +1188,7 @@ void MainWindow::reset_for_db_change()
     vlc_p->current_track = nullptr;
     added_play_for_playlist = false;
     vlc_p->incremented_current = false;
-    opened_outside_playlist = false;
+    vlc_p->opened_outside_playlist = false;
 
     ui->sidebar_list->clearSelection();
     ui->title_box->clear();

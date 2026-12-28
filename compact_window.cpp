@@ -27,6 +27,7 @@ void compact_window::refresh_ui()
     ui->song_title_display->setText(QString::fromStdString(vlc_p->ui_title));
     ui->play_count->setText(QString::number(vlc_p->current_track_plays) + " plays");
     ui->playback_speed_combo->setCurrentText(QString::number(vlc_p->selected_playback_speed) + 'x');
+    if (vlc_p->opened_outside_playlist) ui->play_count->setText("- plays");
 }
 
 compact_window::compact_window(QWidget *parent, vlc_player* vlc_player, bool always_on_top) :

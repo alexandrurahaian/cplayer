@@ -52,7 +52,7 @@ public:
     void set_new_position(double new_val);
 
     std::string ui_title, ui_artist, ui_album, current_state = "[ N O N E ]";
-    bool is_repeating_all = true, is_repeating_1 = false, is_shuffled = false, incremented_current = false;
+    bool is_repeating_all = true, is_repeating_1 = false, is_shuffled = false, incremented_current = false, opened_outside_playlist = false;;
     int current_track_plays = 0, selected_volume = 100;
     float selected_playback_speed = 1.0;
 
