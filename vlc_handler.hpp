@@ -32,6 +32,10 @@ public:
     int64_t get_music_length();
     double get_current_positon();
     void set_new_position(double new_val);
+
+    std::string ui_title, ui_artist, ui_album, current_state = "[ N O N E ]";
+    bool is_repeating_all = true, is_repeating_1 = false, is_shuffled = false;
+    int current_track_plays = 0;
 private:
     libvlc_instance_t *vlc_instance;
     libvlc_media_player_t *vlc_media_player;

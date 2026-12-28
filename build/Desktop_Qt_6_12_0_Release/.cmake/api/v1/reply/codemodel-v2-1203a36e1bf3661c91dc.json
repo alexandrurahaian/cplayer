@@ -11,7 +11,7 @@
 						1
 					],
 					"hasInstallRule" : true,
-					"jsonFile" : "directory-.-Release-ac5c87a72413ea475d8f.json",
+					"jsonFile" : "directory-.-Release-1d333990d5ca52b1b5cb.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.16"
@@ -131,7 +131,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "cplayer::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-cplayer-Release-b426816ee55193230df2.json",
+					"jsonFile" : "target-cplayer-Release-0ef5f6ab9e0f4c783042.json",
 					"name" : "cplayer",
 					"projectIndex" : 0
 				},
@@ -152,7 +152,7 @@
 				{
 					"directoryIndex" : 2,
 					"id" : "sqlite3::@7bb24b3eac3ba40d74cd",
-					"jsonFile" : "target-sqlite3-Release-2e4159fc649bb21b5184.json",
+					"jsonFile" : "target-sqlite3-Release-51a507973e179e5f0f6f.json",
 					"name" : "sqlite3",
 					"projectIndex" : 1
 				},

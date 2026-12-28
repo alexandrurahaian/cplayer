@@ -62,6 +62,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         versions.h
         README.md
         missing_tracks_window.h missing_tracks_window.cpp missing_tracks_window.ui
+        compact_window.h compact_window.cpp compact_window.ui
 
     )
 else()

@@ -72,19 +72,19 @@
 			{
 				"command" : 4,
 				"file" : 1,
-				"line" : 97,
+				"line" : 99,
 				"parent" : 0
 			},
 			{
 				"command" : 5,
 				"file" : 1,
-				"line" : 74,
+				"line" : 76,
 				"parent" : 0
 			},
 			{
 				"command" : 5,
 				"file" : 1,
-				"line" : 151,
+				"line" : 153,
 				"parent" : 0
 			},
 			{
@@ -361,8 +361,10 @@
 				40,
 				45,
 				52,
-				67,
-				68
+				57,
+				60,
+				75,
+				76
 			]
 		}
 	],
@@ -503,8 +505,10 @@
 				40,
 				45,
 				52,
-				67,
-				68
+				57,
+				60,
+				75,
+				76
 			]
 		},
 		{
@@ -531,15 +535,19 @@
 				51,
 				54,
 				56,
-				57,
-				58,
 				59,
-				60,
-				61,
 				62,
 				63,
 				64,
-				65
+				65,
+				66,
+				67,
+				68,
+				69,
+				70,
+				71,
+				72,
+				73
 			]
 		},
 		{
@@ -555,7 +563,9 @@
 				30,
 				33,
 				36,
-				53
+				53,
+				58,
+				61
 			]
 		},
 		{
@@ -577,16 +587,16 @@
 			[
 				47,
 				55,
-				66
+				74
 			]
 		},
 		{
 			"name" : "CMake Rules",
 			"sourceIndexes" : 
 			[
-				69,
-				70,
-				71
+				77,
+				78,
+				79
 			]
 		}
 	],
@@ -892,6 +902,38 @@
 			"sourceGroupIndex" : 4
 		},
 		{
+			"backtrace" : 4,
+			"path" : "missing_tracks_window.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 4,
+			"compileGroupIndex" : 0,
+			"path" : "missing_tracks_window.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 4,
+			"path" : "missing_tracks_window.ui",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 4,
+			"path" : "overlay_window.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 4,
+			"compileGroupIndex" : 0,
+			"path" : "overlay_window.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 4,
+			"path" : "overlay_window.ui",
+			"sourceGroupIndex" : 2
+		},
+		{
 			"backtrace" : 0,
 			"isGenerated" : true,
 			"path" : "build/Desktop_Qt_6_12_0_Release/cplayer_autogen/include/ui_main_window.h",
@@ -949,6 +991,18 @@
 			"backtrace" : 0,
 			"isGenerated" : true,
 			"path" : "build/Desktop_Qt_6_12_0_Release/cplayer_autogen/include/ui_help_window.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_Release/cplayer_autogen/include/ui_missing_tracks_window.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_0_Release/cplayer_autogen/include/ui_overlay_window.h",
 			"sourceGroupIndex" : 1
 		},
 		{

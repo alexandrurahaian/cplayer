@@ -42,11 +42,7 @@ static bool editing_playlists = false;
 static bool editing_tracks = false;
 static bool adding_tracks = false;
 static bool creating_playlist = false;
-static bool repeat_current = false;
-static bool repeat_all = true;
-static bool shuffled = false;
 static bool added_play_for_playlist = false;
-static bool muted = false;
 static bool opened_outside_playlist = false;
 
 static bool user_wants_paused = false;
@@ -106,7 +102,7 @@ void MainWindow::start_title_updating()
                 },
                 Qt::QueuedConnection
                 );
-
+            if (vlc_p) vlc_p->ui_title = window.toStdString();
             std::this_thread::sleep_for(std::chrono::milliseconds(TITLE_UPDATE_SPEED));
         }
     });
@@ -143,6 +139,7 @@ void MainWindow::increment_play()
             fetched_data.track_plays++;
             current_track->edit_track_data(fetched_data);
             increment_track_plays(fetched_data.song_path, fetched_data.track_plays);
+            if (vlc_p) vlc_p->current_track_plays++;
             incremented_current = true;
             ui->media_plays->setText(QString::number(fetched_data.track_plays) + " plays");
             break;
@@ -248,12 +245,20 @@ void MainWindow::set_track_info(const track& track)
     ui->title_box->setText(QString::fromStdString(data.title));
     ui->artist_box->setText(QString::fromStdString(data.artist));
     ui->media_plays->setText(QString::number(data.track_plays) + " plays");
+    if (vlc_p)
+    {
+        vlc_p->ui_title = data.title;
+        vlc_p->ui_artist = data.artist;
+        vlc_p->ui_album = data.album;
+    }
 }
 
 void MainWindow::set_status(QString new_status)
 {
     ui->player_status_display->setText(new_status);
     this->setWindowTitle("cplayer | " + new_status);
+    if (vlc_p)
+        vlc_p->current_state = new_status.toStdString();
 }
 
 void MainWindow::start_seekbar_updating()
@@ -559,6 +564,7 @@ void MainWindow::closeEvent(QCloseEvent *event)
 
     if (!opened_outside_playlist && !loaded_tracks.empty()) update_tracks(loaded_tracks);
     if (!opened_outside_playlist && loaded_playlist) update_playlist(loaded_playlist->p_name(), *loaded_playlist);
+    if (vlc_p) vlc_p->stop();
 
     event->accept();
 }
@@ -566,6 +572,7 @@ void MainWindow::closeEvent(QCloseEvent *event)
 MainWindow::~MainWindow()
 {
     delete stat_handler;
+    delete vlc_p;
     stat_handler = nullptr;
     current_track = nullptr;
     delete ui;
@@ -899,7 +906,7 @@ void MainWindow::on_view_statistics_triggered()
 
 void MainWindow::on_edit_preferences_triggered()
 {
-    preferences_window *phw = new preferences_window();
+    preferences_window *phw = new preferences_window(this);
     phw->setAttribute(Qt::WA_DeleteOnClose);
     phw->setWindowModality(Qt::ApplicationModal);
     save_settings(settings);
@@ -956,7 +963,7 @@ void MainWindow::on_volume_dial_valueChanged(int value)
 {
     ui->volume_bar->setValue(value);
     selected_volume = value;
-    if (vlc_p && !muted) {
+    if (vlc_p && !vlc_p->is_muted()) {
         vlc_p->set_volume(value);
         set_status("[ PLAYING AT: " + QString::number(value) + "% ]");
     }
@@ -1151,7 +1158,15 @@ bool MainWindow::on_clear_opened_mbtn_triggered()
 
     stop_seekbar_updating();
     stop_title_updating();
-    if (vlc_p) vlc_p->stop();
+    if (vlc_p)
+    {
+        vlc_p->stop();
+        vlc_p->ui_title.clear();
+        vlc_p->ui_artist.clear();
+        vlc_p->ui_album.clear();
+        vlc_p->current_state.clear();
+        vlc_p->current_track_plays = 0;
+    }
 
     sidebar_model->clear();
     loaded_tracks.clear();
@@ -1176,7 +1191,15 @@ void MainWindow::reset_for_db_change()
     on_clear_opened_mbtn_triggered();
     stop_seekbar_updating();
     stop_title_updating();
-    if (vlc_p) vlc_p->stop();
+    if (vlc_p)
+    {
+        vlc_p->stop();
+        vlc_p->ui_title.clear();
+        vlc_p->ui_artist.clear();
+        vlc_p->ui_album.clear();
+        vlc_p->current_state.clear();
+        vlc_p->current_track_plays = 0;
+    }
 
     sidebar_model->clear();
     loaded_tracks.clear();
@@ -1211,7 +1234,7 @@ void MainWindow::on_pause_play_btn_clicked()
 
         user_wants_paused = false;
         on_sidebar_list_clicked(sidebar_proxy->index(0, 0));
-        start_seekbar_updating();
+        if (!is_compact_mode) start_seekbar_updating();
         set_status("[ PLAYING AT : " + QString::number(selected_volume) + " % ]");
         return;
     }
@@ -1222,7 +1245,7 @@ void MainWindow::on_pause_play_btn_clicked()
     if (!user_wants_paused)
     {
         if (!incremented_current) increment_play();
-        start_seekbar_updating();
+        if (!is_compact_mode) start_seekbar_updating();
         set_status("[ PLAYING AT : " + QString::number(selected_volume) + " % ]");
         if (stat_handler)
             stat_handler->begin_tracking_listening_time();
@@ -1284,8 +1307,8 @@ void MainWindow::on_prev_btn_clicked()
 
 void MainWindow::on_shuffle_btn_clicked()
 {
-    shuffled = !shuffled;
-    ui->shuffle_status_display->setVisible(shuffled);
+    vlc_p->is_shuffled = !vlc_p->is_shuffled;
+    ui->shuffle_status_display->setVisible(vlc_p->is_shuffled);
 
     std::string active_path;
     std::string active_title;
@@ -1296,7 +1319,7 @@ void MainWindow::on_shuffle_btn_clicked()
         active_title = active_data.title;
     }
 
-    if (shuffled)
+    if (vlc_p->is_shuffled)
     {
         if (loaded_tracks.size() <= 1) return;
 
@@ -1344,24 +1367,33 @@ void MainWindow::on_shuffle_btn_clicked()
 
 void MainWindow::on_repeat_btn_clicked()
 {
-    if (!repeat_all && repeat_current)
+    if (!vlc_p->is_repeating_all && vlc_p->is_repeating_1)
     {
-        repeat_all = true;
-        repeat_current = false;
+        if (vlc_p)
+        {
+            vlc_p->is_repeating_1 = false;
+            vlc_p->is_repeating_all = true;
+        }
         ui->loop_status_display->setVisible(true);
         ui->loop_status_display2->setVisible(true);
     }
-    else if (repeat_all)
+    else if (vlc_p->is_repeating_all)
     {
-        repeat_all = false;
-        repeat_current = false;
+        if (vlc_p)
+        {
+            vlc_p->is_repeating_1 = false;
+            vlc_p->is_repeating_all = false;
+        }
         ui->loop_status_display->setVisible(false);
         ui->loop_status_display2->setVisible(false);
     }
-    else if (!repeat_current)
+    else if (!vlc_p->is_repeating_1)
     {
-        repeat_all = false;
-        repeat_current = true;
+        if (vlc_p)
+        {
+            vlc_p->is_repeating_1 = true;
+            vlc_p->is_repeating_all = false;
+        }
         ui->loop_status_display->setVisible(true);
         ui->loop_status_display2->setVisible(false);
     }
@@ -1393,7 +1425,7 @@ void MainWindow::on_skip_btn_clicked()
                              ? (current_idx + 1)
                              : 0;
 
-    if (current_idx != 0 && next_idx == 0 && !repeat_all) return;
+    if (current_idx != 0 && next_idx == 0 && !vlc_p->is_repeating_all) return;
 
     ui->total_track_length->setText("99:59");
     track& next_track = loaded_tracks[next_idx];
@@ -1419,7 +1451,7 @@ void MainWindow::on_skip_btn_clicked()
 
 void MainWindow::on_track_ended()
 {
-    if (!repeat_current) on_skip_btn_clicked();
+    if (!vlc_p->is_repeating_1) on_skip_btn_clicked();
     else
     {
         vlc_p->stop();
@@ -1509,7 +1541,7 @@ void MainWindow::on_sidebar_list_clicked(const QModelIndex &index)
             {
                 vlc_p->play();
                 increment_play();
-                start_seekbar_updating();
+                if (!is_compact_mode) start_seekbar_updating();
                 set_status("[   PLAYING AT : " + QString::number(selected_volume) + " %");
                 if (stat_handler)
                     stat_handler->begin_tracking_listening_time();
@@ -1573,24 +1605,24 @@ void MainWindow::on_actionShuffle_triggered()
 void MainWindow::on_actionall_triggerd()
 {
     qDebug() << "actioned all";
-    repeat_current = false;
-    repeat_all = true;
+    vlc_p->is_repeating_1 = false;
+    vlc_p->is_repeating_all = true;
     ui->loop_status_display->setVisible(true);
     ui->loop_status_display2->setVisible(true);
 }
 
 void MainWindow::on_actioncurrent_triggered()
 {
-    repeat_current = true;
-    repeat_all = false;
+    vlc_p->is_repeating_1 = true;
+    vlc_p->is_repeating_all = false;
     ui->loop_status_display->setVisible(true);
     ui->loop_status_display2->setVisible(false);
 }
 
 void MainWindow::on_actionNone_triggered()
 {
-    repeat_current = false;
-    repeat_all = false;
+    vlc_p->is_repeating_1 = false;
+    vlc_p->is_repeating_all = false;
     ui->loop_status_display->setVisible(false);
     ui->loop_status_display2->setVisible(false);
 }
@@ -1609,15 +1641,15 @@ void MainWindow::on_seek_slider_sliderReleased()
     if (!user_wants_paused)
     {
         vlc_p->play();
-        start_seekbar_updating();
+        if (!is_compact_mode) start_seekbar_updating();
     }
 }
 
 
 void MainWindow::on_mute_unmute_btn_clicked()
 {
-    muted = !muted;
-    if (muted)
+    vlc_p->set_mute(!vlc_p->is_muted());
+    if (vlc_p->is_muted())
     {
         ui->mute_unmute_btn->setIcon(QIcon(":/icons/Icons/speaker_crossed_white.png"));
         ui->volume_bar->setEnabled(false);
@@ -1630,13 +1662,10 @@ void MainWindow::on_mute_unmute_btn_clicked()
         set_status("[ PLAYING AT " + QString::number(ui->volume_bar->value()) + "% ]");
         vlc_p->set_volume(ui->volume_bar->value());
     }
-
-    vlc_p->set_mute(muted);
 }
 
 void MainWindow::on_help_mbtn_triggered()
 {
-    qDebug() << "ran";
     help_window *hwd = new help_window();
     hwd->setAttribute(Qt::WA_DeleteOnClose);
     hwd->setWindowModality(Qt::ApplicationModal);
@@ -1654,4 +1683,31 @@ void MainWindow::on_open_bkp_folder_mbtn_triggered()
     }
 
     QDesktopServices::openUrl(QUrl::fromLocalFile(QString::fromStdString(settings.backup_dir_path)));
+}
+
+void MainWindow::handle_compact_mode()
+{
+    if (is_compact_mode)
+    {
+        if (compact_win) compact_win->close();
+        compact_win = nullptr;
+        is_compact_mode = false;
+
+        if (this->isHidden()) this->show();
+        if (!vlc_p->is_paused()) start_seekbar_updating();
+    }
+    else
+    {
+        is_compact_mode = true;
+        compact_win = new compact_window(this, vlc_p);
+        compact_win->setAttribute(Qt::WA_DeleteOnClose);
+        compact_win->setWindowFlag(Qt::WindowStaysOnTopHint, compact_always_on_top);
+        compact_win->show();
+        stop_seekbar_updating();
+        connect(compact_win, &QObject::destroyed, this, [this]()
+        {
+            handle_compact_mode();
+        });
+        this->hide();
+    }
 }

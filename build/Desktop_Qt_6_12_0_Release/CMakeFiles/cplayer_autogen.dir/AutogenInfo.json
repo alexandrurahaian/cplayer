@@ -623,6 +623,12 @@
 			null
 		],
 		[
+			"/home/alex/Programming/Qt Projects/cplayer/compact_window.h",
+			"MU",
+			"EWIEGA46WW/moc_compact_window.cpp",
+			null
+		],
+		[
 			"/home/alex/Programming/Qt Projects/cplayer/database_handler.hpp",
 			"MU",
 			"EWIEGA46WW/moc_database_handler.cpp",
@@ -806,6 +812,11 @@
 		],
 		[
 			"/home/alex/Programming/Qt Projects/cplayer/backup_handler.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/alex/Programming/Qt Projects/cplayer/compact_window.cpp",
 			"MU",
 			null
 		],

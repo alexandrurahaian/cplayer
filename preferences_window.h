@@ -2,6 +2,7 @@
 #define PREFERENCES_WINDOW_H
 
 #include <QWidget>
+#include "main_window.h"
 
 namespace Ui {
 class preferences_window;
@@ -12,7 +13,7 @@ class preferences_window : public QWidget
     Q_OBJECT
 
 public:
-    explicit preferences_window(QWidget *parent = nullptr);
+    explicit preferences_window(MainWindow *parent = nullptr);
     ~preferences_window();
 
 private slots:
@@ -27,6 +28,8 @@ private slots:
     void on_db_path_btn_clicked();
 
     void on_open_backup_folder_btn_clicked();
+
+    void on_compact_mode_box_toggled(bool checked);
 
 private:
     Ui::preferences_window *ui;

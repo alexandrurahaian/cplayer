@@ -13,6 +13,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/alex/Programming/Qt Projects/cplayer/add_tracks_window.cpp" "CMakeFiles/cplayer.dir/add_tracks_window.cpp.o" "gcc" "CMakeFiles/cplayer.dir/add_tracks_window.cpp.o.d"
   "/home/alex/Programming/Qt Projects/cplayer/album_art_display.cpp" "CMakeFiles/cplayer.dir/album_art_display.cpp.o" "gcc" "CMakeFiles/cplayer.dir/album_art_display.cpp.o.d"
   "/home/alex/Programming/Qt Projects/cplayer/backup_handler.cpp" "CMakeFiles/cplayer.dir/backup_handler.cpp.o" "gcc" "CMakeFiles/cplayer.dir/backup_handler.cpp.o.d"
+  "/home/alex/Programming/Qt Projects/cplayer/compact_window.cpp" "CMakeFiles/cplayer.dir/compact_window.cpp.o" "gcc" "CMakeFiles/cplayer.dir/compact_window.cpp.o.d"
   "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp" "CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.o" "gcc" "CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.o.d"
   "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp" "CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.o" "gcc" "CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.o.d"
   "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/mocs_compilation.cpp" "CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.o" "gcc" "CMakeFiles/cplayer.dir/cplayer_autogen/mocs_compilation.cpp.o.d"

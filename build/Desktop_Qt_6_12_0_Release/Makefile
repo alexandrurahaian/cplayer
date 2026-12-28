@@ -374,6 +374,30 @@ backup_handler.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/cplayer.dir/build.make CMakeFiles/cplayer.dir/backup_handler.cpp.s
 .PHONY : backup_handler.cpp.s
 
+compact_window.o: compact_window.cpp.o
+.PHONY : compact_window.o
+
+# target to build an object file
+compact_window.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cplayer.dir/build.make CMakeFiles/cplayer.dir/compact_window.cpp.o
+.PHONY : compact_window.cpp.o
+
+compact_window.i: compact_window.cpp.i
+.PHONY : compact_window.i
+
+# target to preprocess a source file
+compact_window.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cplayer.dir/build.make CMakeFiles/cplayer.dir/compact_window.cpp.i
+.PHONY : compact_window.cpp.i
+
+compact_window.s: compact_window.cpp.s
+.PHONY : compact_window.s
+
+# target to generate assembly for a file
+compact_window.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cplayer.dir/build.make CMakeFiles/cplayer.dir/compact_window.cpp.s
+.PHONY : compact_window.cpp.s
+
 cplayer_autogen/EWIEGA46WW/qrc_fonts.o: cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.o
 .PHONY : cplayer_autogen/EWIEGA46WW/qrc_fonts.o
 
@@ -815,6 +839,9 @@ help:
 	@echo "... backup_handler.o"
 	@echo "... backup_handler.i"
 	@echo "... backup_handler.s"
+	@echo "... compact_window.o"
+	@echo "... compact_window.i"
+	@echo "... compact_window.s"
 	@echo "... cplayer_autogen/EWIEGA46WW/qrc_fonts.o"
 	@echo "... cplayer_autogen/EWIEGA46WW/qrc_fonts.i"
 	@echo "... cplayer_autogen/EWIEGA46WW/qrc_fonts.s"

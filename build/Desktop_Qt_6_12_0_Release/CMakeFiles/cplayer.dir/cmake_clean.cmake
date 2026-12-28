@@ -10,6 +10,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/cplayer.dir/album_art_display.cpp.o.d"
   "CMakeFiles/cplayer.dir/backup_handler.cpp.o"
   "CMakeFiles/cplayer.dir/backup_handler.cpp.o.d"
+  "CMakeFiles/cplayer.dir/compact_window.cpp.o"
+  "CMakeFiles/cplayer.dir/compact_window.cpp.o.d"
   "CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.o"
   "CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_fonts.cpp.o.d"
   "CMakeFiles/cplayer.dir/cplayer_autogen/EWIEGA46WW/qrc_icons.cpp.o"

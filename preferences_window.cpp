@@ -1,5 +1,6 @@
 #include "preferences_window.h"
 #include "ui_preferences_window.h"
+#include "main_window.h"
 #include "database_handler.hpp"
 #include <QMessageBox>
 #include <filesystem>
@@ -9,6 +10,7 @@
 #include "backup_handler.h"
 
 namespace {
+MainWindow* mother;
 saved_settings g_settings;
 } // namespace
 
@@ -25,19 +27,34 @@ void preferences_window::setupCheckboxes()
     ui->backup_folder_path_box->setText(QString::fromStdString(g_settings.backup_dir_path));
     ui->backup_age_spinb->setValue(g_settings.backup_remove_time);
     ui->db_path_text->setText(QString::fromStdString(get_db_path()));
+    if (mother)
+    {
+        ui->compact_mode_box->setChecked(mother->is_compact_mode);
+        if (mother->is_compact_mode)
+            ui->compact_mode_always_on_top_box->setChecked(mother->is_compact_mode);
+    }
 }
 
-preferences_window::preferences_window(QWidget *parent)
+preferences_window::preferences_window(MainWindow *parent)
     : QWidget(parent)
     , ui(new Ui::preferences_window)
 {
     ui->setupUi(this);
     g_settings = get_settings();
     setupCheckboxes();
+    mother = parent;
 }
 
 preferences_window::~preferences_window()
 {
+    if (mother)
+    {
+        mother->is_compact_mode = ui->compact_mode_box->isChecked();
+        mother->compact_always_on_top = ui->compact_mode_always_on_top_box->isChecked();
+        mother->handle_compact_mode();
+    }
+
+    mother = nullptr;
     delete ui;
 }
 
@@ -168,6 +185,13 @@ void preferences_window::on_reset_to_default_btn_clicked()
     reset.setStandardButtons(QMessageBox::Ok);
     reset.setDefaultButton(QMessageBox::Ok);
     reset.exec();
+
+    if (mother)
+    {
+        mother->is_compact_mode = false;
+        mother->compact_always_on_top = false;
+        mother->handle_compact_mode();
+    }
 }
 
 void preferences_window::on_auto_remove_backup_box_toggled(bool checked)
@@ -290,4 +314,8 @@ void preferences_window::on_open_backup_folder_btn_clicked()
     }
 
     ui->backup_folder_path_box->setText(chosenPath);
+}
+void preferences_window::on_compact_mode_box_toggled(bool checked)
+{
+    ui->compact_mode_always_on_top_box->setEnabled(checked);
 }

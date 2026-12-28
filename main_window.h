@@ -6,6 +6,7 @@
 #include <thread>
 #include <atomic>
 #include "database_handler.hpp"
+#include "compact_window.h"
 #include <mutex>
 
 class playlist;
@@ -24,6 +25,9 @@ class MainWindow : public QMainWindow
 public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow() override;
+    bool is_compact_mode = false;
+    bool compact_always_on_top = false;
+    void handle_compact_mode();
 
 private slots:
     void on_playlist_display_btn_clicked(bool checked);
@@ -85,6 +89,7 @@ private slots:
 
 private:
     Ui::MainWindow *ui;
+    compact_window* compact_win = nullptr;
     std::mutex title_mutex;
     std::thread seekbar_thread, title_thread;
     std::atomic<bool> is_updating_seekbar{false}, is_updating_title{false}, set_title_text_by_thread{false};
@@ -106,6 +111,7 @@ private:
     void reset_for_db_change();
 
     QStandardItemModel* sidebar_model = new QStandardItemModel(this);
+    void apply_compact_mode_states();
 protected:
     void closeEvent(QCloseEvent *event) override;
 };
