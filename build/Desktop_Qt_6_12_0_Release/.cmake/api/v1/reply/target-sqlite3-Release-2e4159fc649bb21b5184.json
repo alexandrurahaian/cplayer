@@ -197,11 +197,11 @@
 	"dependencies" : 
 	[
 		{
-			"backtrace" : 0,
-			"id" : "sqlite3_autogen::@7bb24b3eac3ba40d74cd"
+			"id" : "sqlite3_autogen_timestamp_deps::@7bb24b3eac3ba40d74cd"
 		},
 		{
-			"id" : "sqlite3_autogen_timestamp_deps::@7bb24b3eac3ba40d74cd"
+			"backtrace" : 0,
+			"id" : "sqlite3_autogen::@7bb24b3eac3ba40d74cd"
 		}
 	],
 	"id" : "sqlite3::@7bb24b3eac3ba40d74cd",

@@ -1,7 +1,5 @@
 <RCC>
     <qresource prefix="/icons">
-        <file>Icons/speaker.png</file>
-        <file>Icons/speaker_crossed.png</file>
         <file>Icons/speaker_crossed_white.png</file>
         <file>Icons/speaker_white.png</file>
         <file>Icons/icon.png</file>
@@ -11,5 +9,7 @@
         <file>Icons/shuffle.png</file>
         <file>Icons/skip.png</file>
         <file>Icons/stop.png</file>
+        <file>Icons/speaker.png</file>
+        <file>Icons/speaker_crossed.png</file>
     </qresource>
 </RCC>

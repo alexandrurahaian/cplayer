@@ -78,16 +78,16 @@ cplayer_autogen/timestamp: CMakeFiles/cplayer.dir/compiler_depend.ts
 
 cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/icons.qrc
 cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: CMakeFiles/cplayer_autogen.dir/AutoRcc_icons_EWIEGA46WW_Info.json
-cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Icons/speaker.png
 cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Icons/stop.png
+cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Icons/speaker.png
 cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Icons/repeat.png
 cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Icons/previous.png
 cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Icons/skip.png
 cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Icons/play_pause.png
 cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Icons/shuffle.png
 cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Icons/speaker_white.png
-cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Icons/speaker_crossed.png
 cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Icons/icon.png
+cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Icons/speaker_crossed.png
 cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Programming/Qt\ Projects/cplayer/Icons/speaker_crossed_white.png
 cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Qt/6.12.0/gcc_64/libexec/rcc
 cplayer_autogen/EWIEGA46WW/qrc_icons.cpp: /home/alex/Qt/6.12.0/gcc_64/libexec/rcc

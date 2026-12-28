@@ -443,13 +443,8 @@ void MainWindow::updateMuteIcon()
     const bool dark = isDarkThemeActive();
 
     QString path;
-    if (dark) {
-        path = muted ? QStringLiteral(":/icons/Icons/speaker_white.png")
-                     : QStringLiteral(":/icons/Icons/speaker_crossed_white.png");
-    } else {
-        path = muted ? QStringLiteral(":/icons/Icons/speaker.png")
-                     : QStringLiteral(":/icons/Icons/speaker_crossed.png");
-    }
+    path = muted ? QStringLiteral(":/icons/Icons/speaker.png")
+                 : QStringLiteral(":/icons/Icons/speaker_crossed.png");
 
     ui->mute_unmute_btn->setIcon(QIcon(path));
 }

@@ -144,7 +144,7 @@
      <number>125</number>
     </property>
     <property name="value">
-     <number>15</number>
+     <number>100</number>
     </property>
     <property name="format">
      <string>%v%</string>
@@ -165,8 +165,11 @@
     <property name="maximum">
      <number>125</number>
     </property>
+    <property name="value">
+     <number>100</number>
+    </property>
     <property name="sliderPosition">
-     <number>0</number>
+     <number>100</number>
     </property>
    </widget>
    <widget class="QListView" name="sidebar_list">
@@ -681,16 +684,25 @@ selection-color: transparent;</string>
      <rect>
       <x>440</x>
       <y>250</y>
-      <width>41</width>
+      <width>40</width>
       <height>23</height>
      </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">border: none</string>
     </property>
     <property name="text">
      <string/>
     </property>
     <property name="icon">
      <iconset resource="icons.qrc">
-      <normaloff>:/icons/Icons/speaker_white.png</normaloff>:/icons/Icons/speaker_white.png</iconset>
+      <normaloff>:/icons/Icons/speaker.png</normaloff>:/icons/Icons/speaker.png</iconset>
+    </property>
+    <property name="iconSize">
+     <size>
+      <width>40</width>
+      <height>23</height>
+     </size>
     </property>
    </widget>
   </widget>

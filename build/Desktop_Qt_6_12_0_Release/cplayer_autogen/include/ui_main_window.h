@@ -389,10 +389,12 @@ public:
         loop_status_display2->setFrameShadow(QFrame::Shadow::Plain);
         mute_unmute_btn = new QPushButton(centralwidget);
         mute_unmute_btn->setObjectName("mute_unmute_btn");
-        mute_unmute_btn->setGeometry(QRect(440, 250, 41, 23));
+        mute_unmute_btn->setGeometry(QRect(440, 250, 40, 23));
+        mute_unmute_btn->setStyleSheet(QString::fromUtf8("border: none"));
         QIcon icon7;
-        icon7.addFile(QString::fromUtf8(":/icons/Icons/speaker_white.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        icon7.addFile(QString::fromUtf8(":/icons/Icons/speaker.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
         mute_unmute_btn->setIcon(icon7);
+        mute_unmute_btn->setIconSize(QSize(40, 23));
         MainWindow->setCentralWidget(centralwidget);
         menubar = new QMenuBar(MainWindow);
         menubar->setObjectName("menubar");

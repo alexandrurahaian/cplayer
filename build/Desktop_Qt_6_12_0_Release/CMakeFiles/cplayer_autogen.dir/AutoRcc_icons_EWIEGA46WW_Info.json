@@ -9,16 +9,16 @@
 	"INCLUDE_DIR" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_autogen/include",
 	"INPUTS" : 
 	[
-		"/home/alex/Programming/Qt Projects/cplayer/Icons/speaker.png",
 		"/home/alex/Programming/Qt Projects/cplayer/Icons/stop.png",
+		"/home/alex/Programming/Qt Projects/cplayer/Icons/speaker.png",
 		"/home/alex/Programming/Qt Projects/cplayer/Icons/repeat.png",
 		"/home/alex/Programming/Qt Projects/cplayer/Icons/previous.png",
 		"/home/alex/Programming/Qt Projects/cplayer/Icons/skip.png",
 		"/home/alex/Programming/Qt Projects/cplayer/Icons/play_pause.png",
 		"/home/alex/Programming/Qt Projects/cplayer/Icons/shuffle.png",
 		"/home/alex/Programming/Qt Projects/cplayer/Icons/speaker_white.png",
-		"/home/alex/Programming/Qt Projects/cplayer/Icons/speaker_crossed.png",
 		"/home/alex/Programming/Qt Projects/cplayer/Icons/icon.png",
+		"/home/alex/Programming/Qt Projects/cplayer/Icons/speaker_crossed.png",
 		"/home/alex/Programming/Qt Projects/cplayer/Icons/speaker_crossed_white.png"
 	],
 	"LOCK_FILE" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Release/CMakeFiles/cplayer_autogen.dir/AutoRcc_icons_EWIEGA46WW_Lock.lock",
