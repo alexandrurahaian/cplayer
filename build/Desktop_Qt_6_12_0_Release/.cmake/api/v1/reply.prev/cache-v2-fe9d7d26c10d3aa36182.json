@@ -1087,7 +1087,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "3"
+			"value" : "4"
 		},
 		{
 			"name" : "CMAKE_OBJCOPY",
@@ -8572,6 +8572,42 @@
 			],
 			"type" : "STATIC",
 			"value" : "/home/alex/Programming/Qt Projects/cplayer"
+		},
+		{
+			"name" : "cplayer_installer_BINARY_DIR",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Value Computed by CMake"
+				}
+			],
+			"type" : "STATIC",
+			"value" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Release/cplayer_installer"
+		},
+		{
+			"name" : "cplayer_installer_IS_TOP_LEVEL",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Value Computed by CMake"
+				}
+			],
+			"type" : "STATIC",
+			"value" : "OFF"
+		},
+		{
+			"name" : "cplayer_installer_SOURCE_DIR",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Value Computed by CMake"
+				}
+			],
+			"type" : "STATIC",
+			"value" : "/home/alex/Programming/Qt Projects/cplayer/cplayer_installer"
 		},
 		{
 			"name" : "pkgcfg_lib_VLC_vlc",

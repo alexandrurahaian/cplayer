@@ -165,3 +165,6 @@ else()
         BUILD_WITH_INSTALL_RPATH TRUE
     )
 endif()
+if (LINUX)
+    add_subdirectory(cplayer_installer)
+endif()

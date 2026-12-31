@@ -39,7 +39,7 @@
 				"SQLiteCpp/sqlite3/libsqlite3.a"
 			],
 			"targetId" : "sqlite3::@7bb24b3eac3ba40d74cd",
-			"targetIndex" : 6,
+			"targetIndex" : 9,
 			"type" : "target"
 		},
 		{

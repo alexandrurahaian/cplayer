@@ -1,0 +1,242 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1,
+						3
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Release-1d333990d5ca52b1b5cb.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						3,
+						4,
+						5
+					]
+				},
+				{
+					"build" : "SQLiteCpp",
+					"childIndexes" : 
+					[
+						2
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-SQLiteCpp-Release-1b415ec0c77d1cd88df5.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.5"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 1,
+					"source" : "SQLiteCpp",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				},
+				{
+					"build" : "SQLiteCpp/sqlite3",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-SQLiteCpp.sqlite3-Release-911ba299c5b099077f42.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.5"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 1,
+					"source" : "SQLiteCpp/sqlite3",
+					"targetIndexes" : 
+					[
+						9,
+						10,
+						11
+					]
+				},
+				{
+					"build" : "cplayer_installer",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-cplayer_installer-Release-db838c25fcb3b81df7c4.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 2,
+					"source" : "cplayer_installer",
+					"targetIndexes" : 
+					[
+						6,
+						7,
+						8
+					]
+				}
+			],
+			"name" : "Release",
+			"projects" : 
+			[
+				{
+					"childIndexes" : 
+					[
+						1,
+						2
+					],
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "cplayer",
+					"targetIndexes" : 
+					[
+						3,
+						4,
+						5
+					]
+				},
+				{
+					"directoryIndexes" : 
+					[
+						1,
+						2
+					],
+					"name" : "SQLiteCpp",
+					"parentIndex" : 0,
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						9,
+						10,
+						11
+					]
+				},
+				{
+					"directoryIndexes" : 
+					[
+						3
+					],
+					"name" : "cplayer_installer",
+					"parentIndex" : 0,
+					"targetIndexes" : 
+					[
+						6,
+						7,
+						8
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 1,
+					"id" : "SQLiteCpp::@962873412d7fadcc09ba",
+					"jsonFile" : "target-SQLiteCpp-Release-85c4b582b74d1c9cff15.json",
+					"name" : "SQLiteCpp",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "SQLiteCpp_autogen::@962873412d7fadcc09ba",
+					"jsonFile" : "target-SQLiteCpp_autogen-Release-264e51b191f18d0bf896.json",
+					"name" : "SQLiteCpp_autogen",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "SQLiteCpp_autogen_timestamp_deps::@962873412d7fadcc09ba",
+					"jsonFile" : "target-SQLiteCpp_autogen_timestamp_deps-Release-381ff5b312eac6f7cc12.json",
+					"name" : "SQLiteCpp_autogen_timestamp_deps",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "cplayer::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-cplayer-Release-0ef5f6ab9e0f4c783042.json",
+					"name" : "cplayer",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "cplayer_autogen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-cplayer_autogen-Release-d8f0bab7e5414c6a7de3.json",
+					"name" : "cplayer_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "cplayer_autogen_timestamp_deps::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-cplayer_autogen_timestamp_deps-Release-c32407ac79c4afdcc37b.json",
+					"name" : "cplayer_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "cplayer_installer::@0dd9f69ab6ba80f00785",
+					"jsonFile" : "target-cplayer_installer-Release-696136a551a8f954aff6.json",
+					"name" : "cplayer_installer",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "cplayer_installer_autogen::@0dd9f69ab6ba80f00785",
+					"jsonFile" : "target-cplayer_installer_autogen-Release-d2b16478de5bc1e0c118.json",
+					"name" : "cplayer_installer_autogen",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "cplayer_installer_autogen_timestamp_deps::@0dd9f69ab6ba80f00785",
+					"jsonFile" : "target-cplayer_installer_autogen_timestamp_deps-Release-c6047859e310562a2797.json",
+					"name" : "cplayer_installer_autogen_timestamp_deps",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "sqlite3::@7bb24b3eac3ba40d74cd",
+					"jsonFile" : "target-sqlite3-Release-2e4159fc649bb21b5184.json",
+					"name" : "sqlite3",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "sqlite3_autogen::@7bb24b3eac3ba40d74cd",
+					"jsonFile" : "target-sqlite3_autogen-Release-79df93b910b6f910f436.json",
+					"name" : "sqlite3_autogen",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "sqlite3_autogen_timestamp_deps::@7bb24b3eac3ba40d74cd",
+					"jsonFile" : "target-sqlite3_autogen_timestamp_deps-Release-ad63c84e4ca47367ee8f.json",
+					"name" : "sqlite3_autogen_timestamp_deps",
+					"projectIndex" : 1
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/alex/Programming/Qt Projects/cplayer/build/Desktop_Qt_6_12_0_Release",
+		"source" : "/home/alex/Programming/Qt Projects/cplayer"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 7
+	}
+}

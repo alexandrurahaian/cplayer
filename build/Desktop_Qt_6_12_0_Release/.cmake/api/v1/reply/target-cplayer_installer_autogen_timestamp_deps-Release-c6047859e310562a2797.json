@@ -1,0 +1,27 @@
+{
+	"backtrace" : 0,
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : 
+		[
+			"cplayer_installer/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			}
+		]
+	},
+	"id" : "cplayer_installer_autogen_timestamp_deps::@0dd9f69ab6ba80f00785",
+	"isGeneratorProvided" : true,
+	"name" : "cplayer_installer_autogen_timestamp_deps",
+	"paths" : 
+	{
+		"build" : "cplayer_installer",
+		"source" : "cplayer_installer"
+	},
+	"sources" : [],
+	"type" : "UTILITY"
+}

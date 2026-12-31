@@ -8,7 +8,8 @@
 					"build" : ".",
 					"childIndexes" : 
 					[
-						1
+						1,
+						3
 					],
 					"hasInstallRule" : true,
 					"jsonFile" : "directory-.-Release-1d333990d5ca52b1b5cb.json",
@@ -32,7 +33,7 @@
 						2
 					],
 					"hasInstallRule" : true,
-					"jsonFile" : "directory-SQLiteCpp-Release-d3423ca6b2c6c10970d6.json",
+					"jsonFile" : "directory-SQLiteCpp-Release-1b415ec0c77d1cd88df5.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.5"
@@ -50,7 +51,7 @@
 				{
 					"build" : "SQLiteCpp/sqlite3",
 					"hasInstallRule" : true,
-					"jsonFile" : "directory-SQLiteCpp.sqlite3-Release-382fe4261719b11ceeb1.json",
+					"jsonFile" : "directory-SQLiteCpp.sqlite3-Release-911ba299c5b099077f42.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.5"
@@ -58,6 +59,24 @@
 					"parentIndex" : 1,
 					"projectIndex" : 1,
 					"source" : "SQLiteCpp/sqlite3",
+					"targetIndexes" : 
+					[
+						9,
+						10,
+						11
+					]
+				},
+				{
+					"build" : "cplayer_installer",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-cplayer_installer-Release-db838c25fcb3b81df7c4.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 2,
+					"source" : "cplayer_installer",
 					"targetIndexes" : 
 					[
 						6,
@@ -72,7 +91,8 @@
 				{
 					"childIndexes" : 
 					[
-						1
+						1,
+						2
 					],
 					"directoryIndexes" : 
 					[
@@ -99,6 +119,20 @@
 						0,
 						1,
 						2,
+						9,
+						10,
+						11
+					]
+				},
+				{
+					"directoryIndexes" : 
+					[
+						3
+					],
+					"name" : "cplayer_installer",
+					"parentIndex" : 0,
+					"targetIndexes" : 
+					[
 						6,
 						7,
 						8
@@ -131,7 +165,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "cplayer::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-cplayer-Release-c22987d5c92e842ce029.json",
+					"jsonFile" : "target-cplayer-Release-0ef5f6ab9e0f4c783042.json",
 					"name" : "cplayer",
 					"projectIndex" : 0
 				},
@@ -148,6 +182,27 @@
 					"jsonFile" : "target-cplayer_autogen_timestamp_deps-Release-c32407ac79c4afdcc37b.json",
 					"name" : "cplayer_autogen_timestamp_deps",
 					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "cplayer_installer::@0dd9f69ab6ba80f00785",
+					"jsonFile" : "target-cplayer_installer-Release-696136a551a8f954aff6.json",
+					"name" : "cplayer_installer",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "cplayer_installer_autogen::@0dd9f69ab6ba80f00785",
+					"jsonFile" : "target-cplayer_installer_autogen-Release-d2b16478de5bc1e0c118.json",
+					"name" : "cplayer_installer_autogen",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "cplayer_installer_autogen_timestamp_deps::@0dd9f69ab6ba80f00785",
+					"jsonFile" : "target-cplayer_installer_autogen_timestamp_deps-Release-c6047859e310562a2797.json",
+					"name" : "cplayer_installer_autogen_timestamp_deps",
+					"projectIndex" : 2
 				},
 				{
 					"directoryIndex" : 2,

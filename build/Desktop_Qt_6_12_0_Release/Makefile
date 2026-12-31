@@ -278,6 +278,45 @@ sqlite3_autogen/fast:
 	$(MAKE) $(MAKESILENT) -f SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen.dir/build.make SQLiteCpp/sqlite3/CMakeFiles/sqlite3_autogen.dir/build
 .PHONY : sqlite3_autogen/fast
 
+#=============================================================================
+# Target rules for targets named cplayer_installer
+
+# Build rule for target.
+cplayer_installer: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 cplayer_installer
+.PHONY : cplayer_installer
+
+# fast build rule for target.
+cplayer_installer/fast:
+	$(MAKE) $(MAKESILENT) -f cplayer_installer/CMakeFiles/cplayer_installer.dir/build.make cplayer_installer/CMakeFiles/cplayer_installer.dir/build
+.PHONY : cplayer_installer/fast
+
+#=============================================================================
+# Target rules for targets named cplayer_installer_autogen_timestamp_deps
+
+# Build rule for target.
+cplayer_installer_autogen_timestamp_deps: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 cplayer_installer_autogen_timestamp_deps
+.PHONY : cplayer_installer_autogen_timestamp_deps
+
+# fast build rule for target.
+cplayer_installer_autogen_timestamp_deps/fast:
+	$(MAKE) $(MAKESILENT) -f cplayer_installer/CMakeFiles/cplayer_installer_autogen_timestamp_deps.dir/build.make cplayer_installer/CMakeFiles/cplayer_installer_autogen_timestamp_deps.dir/build
+.PHONY : cplayer_installer_autogen_timestamp_deps/fast
+
+#=============================================================================
+# Target rules for targets named cplayer_installer_autogen
+
+# Build rule for target.
+cplayer_installer_autogen: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 cplayer_installer_autogen
+.PHONY : cplayer_installer_autogen
+
+# fast build rule for target.
+cplayer_installer_autogen/fast:
+	$(MAKE) $(MAKESILENT) -f cplayer_installer/CMakeFiles/cplayer_installer_autogen.dir/build.make cplayer_installer/CMakeFiles/cplayer_installer_autogen.dir/build
+.PHONY : cplayer_installer_autogen/fast
+
 add_playlist_window.o: add_playlist_window.cpp.o
 .PHONY : add_playlist_window.o
 
@@ -822,10 +861,13 @@ help:
 	@echo "... SQLiteCpp_autogen_timestamp_deps"
 	@echo "... cplayer_autogen"
 	@echo "... cplayer_autogen_timestamp_deps"
+	@echo "... cplayer_installer_autogen"
+	@echo "... cplayer_installer_autogen_timestamp_deps"
 	@echo "... sqlite3_autogen"
 	@echo "... sqlite3_autogen_timestamp_deps"
 	@echo "... SQLiteCpp"
 	@echo "... cplayer"
+	@echo "... cplayer_installer"
 	@echo "... sqlite3"
 	@echo "... add_playlist_window.o"
 	@echo "... add_playlist_window.i"
